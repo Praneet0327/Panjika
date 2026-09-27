@@ -1,0 +1,48 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# IDE configurations
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+eggs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Raw planetary science binaries and archives
+*.img
+*.qub
+*.zip
+*.tar.gz
+*.rar
+
+# Output verification images (tracking JSON/CSV telemetry while avoiding large binary bloat)
+results/**/*.png
+!results/**/.gitkeep
+
+# Large dataset raw arrays and scratch checkpoints
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+!weights/selen_loftr_best.pt

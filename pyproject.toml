@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moonx"
+version = "2.0.0"
+description = "Universal Sub-Pixel Lunar Co-Registration Engine for Chandrayaan-2 Planetary Imagery (ISRO Problem 26166)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Praneet Singh"}
+]
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "numpy>=1.22.0",
+    "scipy>=1.9.0",
+    "opencv-python>=4.7.0",
+    "scikit-image>=0.20.0",
+    "pandas>=1.5.0",
+    "shapely>=2.0.0",
+    "matplotlib>=3.6.0",
+    "streamlit>=1.20.0",
+    "tqdm>=4.65.0",
+]

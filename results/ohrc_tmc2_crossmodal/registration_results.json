@@ -1,0 +1,19 @@
+{
+  "status": "failed",
+  "best_rotation_deg": -30.0,
+  "matching_gsd": 5.0,
+  "total_matches": 0,
+  "uniform_matches": 0,
+  "inlier_count": 0,
+  "inlier_ratio": 0.0,
+  "affine_matrix": null,
+  "affine_rmse_px": Infinity,
+  "affine_median_px": Infinity,
+  "held_out_validation": {
+    "status": "insufficient_matches",
+    "inlier_count": 0
+  },
+  "pts_A": [],
+  "pts_B": [],
+  "inlier_mask": []
+}

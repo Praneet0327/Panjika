@@ -1,0 +1,57 @@
+{
+  "fixed_master_reference": {
+    "sensor": "CH1_TMC",
+    "product_id": "ch1_tmc_ndn_20090801T0238015563_d_oth_apl",
+    "native_gsd_m": 5.051870180663304,
+    "heading": "Descending",
+    "solar_incidence_deg": 44.253512,
+    "lat_bounds": [
+      -16.090353,
+      -15.924824
+    ],
+    "lon_bounds": [
+      15.278819,
+      15.450507
+    ]
+  },
+  "moving_source_image": {
+    "sensor": "CH2_TMC2",
+    "product_id": "ch2_tmc_ndn_20210720T2333035757_d_oth_d32",
+    "native_gsd_m": 5.051870180663304,
+    "heading": "Descending",
+    "solar_incidence_deg": 28.16709,
+    "lat_bounds": [
+      -16.090353,
+      -15.924824
+    ],
+    "lon_bounds": [
+      15.278819,
+      15.450507
+    ]
+  },
+  "registration_results": {
+    "status": "success",
+    "target_threshold_m": 0.095,
+    "matching_gsd_m": 5.0519,
+    "achieved_median_error_m": 3.5229,
+    "achieved_rmse_m": 4.6802,
+    "target_met": false,
+    "sub_pixel_precision_native_pixels": 0.6973,
+    "inlier_count": 434,
+    "total_matches": 500,
+    "affine_matrix": [
+      [
+        0.998641471616226,
+        0.00203028408196764,
+        -6.161764846677589
+      ],
+      [
+        -0.0017807582501915972,
+        1.006598981149372,
+        40.6161754697715
+      ]
+    ],
+    "error_method": "held_out_10split_70_30",
+    "has_overlap": true
+  }
+}

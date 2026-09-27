@@ -1,0 +1,57 @@
+{
+  "fixed_master_reference": {
+    "sensor": "OHRC",
+    "product_id": "urn:isro:isda:ch2_cho.ohr:data_calibrated:ch2_ohr_ncp_20220914t0835371412_d_img_d32",
+    "native_gsd_m": 0.25,
+    "heading": "Descending",
+    "solar_incidence_deg": 81.571541,
+    "lat_bounds": [
+      4.740757,
+      5.556866
+    ],
+    "lon_bounds": [
+      234.396774,
+      234.528638
+    ]
+  },
+  "moving_source_image": {
+    "sensor": "OHRC",
+    "product_id": "urn:isro:isda:ch2_cho.ohr:data_calibrated:ch2_ohr_ncp_20220914t1033119094_d_img_d32",
+    "native_gsd_m": 0.25,
+    "heading": "Descending",
+    "solar_incidence_deg": 81.670336,
+    "lat_bounds": [
+      4.695362,
+      5.510032
+    ],
+    "lon_bounds": [
+      234.399628,
+      234.531158
+    ]
+  },
+  "registration_results": {
+    "status": "success",
+    "target_threshold_m": 0.095,
+    "matching_gsd_m": 0.25,
+    "achieved_median_error_m": 0.0759,
+    "achieved_rmse_m": 0.1299,
+    "target_met": true,
+    "sub_pixel_precision_native_pixels": 0.3036,
+    "inlier_count": 1327,
+    "total_matches": 336,
+    "affine_matrix": [
+      [
+        1.029872500529035,
+        -0.0074766984416967715,
+        -17.954656102742504
+      ],
+      [
+        0.006839265414765594,
+        0.9949721925359634,
+        -19.723446061343562
+      ]
+    ],
+    "error_method": "native_tps_held_out_10split_70_30",
+    "has_overlap": true
+  }
+}

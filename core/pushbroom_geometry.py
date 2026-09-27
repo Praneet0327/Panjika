@@ -1,0 +1,200 @@
+"""
+Pushbroom Line-Scan Geometry & Robust Coarse Displacement / Rotation Estimator.
+Solves the ~1.8 km pointing error and 34-41 degree track rotation via Log-Polar Fourier-Mellin cross-correlation.
+"""
+
+import math
+import numpy as np
+import cv2
+from typing import Tuple, Dict, Any, Optional
+
+
+class PushbroomGeometryModel:
+    """
+    Models the geometry of along-track orbital pushbroom line-scan cameras (OHRC, TMC-2, LRO NAC).
+    """
+
+    @staticmethod
+    def compute_track_bearing(corners: Dict[str, Tuple[float, float]]) -> float:
+        """
+        Computes the along-track heading / bearing angle in degrees from corner coordinates:
+        Vector from bottom center (LL+LR)/2 to top center (UL+UR)/2.
+        """
+        if not corners:
+            return 0.0
+
+        ul = corners.get("UL")
+        ur = corners.get("UR")
+        ll = corners.get("LL")
+        lr = corners.get("LR")
+
+        if not (ul and ur and ll and lr):
+            return 0.0
+
+        top_lat = 0.5 * (ul[0] + ur[0])
+        top_lon = 0.5 * (ul[1] + ur[1])
+        bot_lat = 0.5 * (ll[0] + lr[0])
+        bot_lon = 0.5 * (ll[1] + lr[1])
+
+        # Delta lat, lon
+        d_lat = top_lat - bot_lat
+        # Longitude scale by cos(lat)
+        mean_lat_rad = math.radians(0.5 * (top_lat + bot_lat))
+        d_lon = (top_lon - bot_lon) * math.cos(mean_lat_rad)
+
+        bearing_rad = math.atan2(d_lon, d_lat)
+        return math.degrees(bearing_rad) % 360.0
+
+
+class CoarseDisplacementEstimator:
+    """
+    Recovers relative rotation, scale, and (dx, dy) ground offset between source and reference
+    using Log-Polar Fourier-Mellin transform on downsampled structural representations.
+    
+    This directly cures the failure mode where ~1.8 km label error and 40° rotation caused
+    earlier pipelines to slice the wrong terrain.
+    """
+
+    def __init__(self, coarse_size: int = 512):
+        self.coarse_size = coarse_size
+
+    def _prepare_coarse(self, img: np.ndarray) -> np.ndarray:
+        """Resizes to square power-of-2 and applies Hann window to reduce boundary artifacts."""
+        h, w = img.shape[:2]
+        resized = cv2.resize(img.astype(np.float32), (self.coarse_size, self.coarse_size), interpolation=cv2.INTER_AREA)
+        # Normalize
+        resized = (resized - resized.mean()) / (resized.std() + 1e-6)
+        # Hann window
+        hann_y = cv2.createHanningWindow((self.coarse_size, self.coarse_size), cv2.CV_32F)
+        return resized * hann_y
+
+    def estimate_rotation_and_scale(self, img_src: np.ndarray, img_ref: np.ndarray) -> Tuple[float, float]:
+        """
+        Computes relative rotation (degrees) and scale factor between two images
+        invariant to spatial translation.
+        """
+        f_src = self._prepare_coarse(img_src)
+        f_ref = self._prepare_coarse(img_ref)
+
+        # 2D FFT and magnitude spectrum
+        fft_src = np.fft.fftshift(np.abs(np.fft.fft2(f_src)))
+        fft_ref = np.fft.fftshift(np.abs(np.fft.fft2(f_ref)))
+
+        # Log transform of magnitude
+        mag_src = np.log(fft_src + 1.0)
+        mag_ref = np.log(fft_ref + 1.0)
+
+        # Log-polar warp
+        center = (self.coarse_size / 2.0, self.coarse_size / 2.0)
+        max_radius = self.coarse_size / 2.0
+        m = self.coarse_size / math.log(max_radius)
+
+        lp_src = cv2.warpPolar(
+            mag_src,
+            (self.coarse_size, self.coarse_size),
+            center,
+            max_radius,
+            cv2.WARP_POLAR_LOG + cv2.INTER_LINEAR,
+        )
+        lp_ref = cv2.warpPolar(
+            mag_ref,
+            (self.coarse_size, self.coarse_size),
+            center,
+            max_radius,
+            cv2.WARP_POLAR_LOG + cv2.INTER_LINEAR,
+        )
+
+        # Phase correlate the log-polar images
+        shift, response = cv2.phaseCorrelate(lp_src, lp_ref)
+        delta_r, delta_theta = shift
+
+        # Angle: 360 degrees mapped across coarse_size
+        recovered_angle_deg = (delta_theta * 360.0) / self.coarse_size
+
+        # Wrap angle to [-180, 180]
+        if recovered_angle_deg > 180.0:
+            recovered_angle_deg -= 360.0
+        elif recovered_angle_deg < -180.0:
+            recovered_angle_deg += 360.0
+
+        recovered_scale = math.exp(delta_r / m)
+
+        # Sanity check: if scale or angle is absurdly noisy, return 0
+        if math.isnan(recovered_angle_deg) or response < 0.01:
+            recovered_angle_deg = 0.0
+            recovered_scale = 1.0
+
+        return recovered_angle_deg, recovered_scale
+
+    def estimate_translation(
+        self,
+        img_src: np.ndarray,
+        img_ref: np.ndarray,
+        rotation_deg: float = 0.0,
+    ) -> Tuple[float, float, float]:
+        """
+        Rotates img_src by rotation_deg and estimates (dx, dy) translation shift in pixels
+        along with correlation confidence.
+        """
+        h, w = img_src.shape[:2]
+        center = (w / 2.0, h / 2.0)
+
+        if abs(rotation_deg) > 0.05:
+            rot_mat = cv2.getRotationMatrix2D(center, rotation_deg, 1.0)
+            rotated_src = cv2.warpAffine(img_src, rot_mat, (w, h), flags=cv2.INTER_LINEAR)
+        else:
+            rotated_src = img_src
+
+        c_src = self._prepare_coarse(rotated_src)
+        c_ref = self._prepare_coarse(img_ref)
+
+        shift, response = cv2.phaseCorrelate(c_src, c_ref)
+        dx_coarse, dy_coarse = shift
+
+        # Scale back from coarse grid to original pixel frame
+        scale_x = w / float(self.coarse_size)
+        scale_y = h / float(self.coarse_size)
+
+        dx_orig = dx_coarse * scale_x
+        dy_orig = dy_coarse * scale_y
+
+        return dx_orig, dy_orig, float(response)
+
+    def solve_full_alignment(
+        self,
+        img_src: np.ndarray,
+        img_ref: np.ndarray,
+        src_gsd: float,
+        ref_gsd: float,
+    ) -> Dict[str, Any]:
+        """
+        Full coarse geometric registration:
+        Returns:
+            {
+                'rotation_deg': float,
+                'scale_ratio': float,
+                'dx_px': float,
+                'dy_px': float,
+                'dx_meters': float,
+                'dy_meters': float,
+                'confidence': float,
+            }
+        """
+        # First estimate rotation
+        rot_deg, scale_ratio = self.estimate_rotation_and_scale(img_src, img_ref)
+
+        # Then estimate translation under that rotation
+        dx_px, dy_px, conf = self.estimate_translation(img_src, img_ref, rotation_deg=rot_deg)
+
+        dx_m = dx_px * ref_gsd
+        dy_m = dy_px * ref_gsd
+
+        return {
+            "rotation_deg": rot_deg,
+            "scale_ratio": scale_ratio,
+            "dx_px": dx_px,
+            "dy_px": dy_px,
+            "dx_meters": dx_m,
+            "dy_meters": dy_m,
+            "confidence": conf,
+        }

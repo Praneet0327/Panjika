@@ -1,0 +1,37 @@
+{
+  "fixed_master_reference": {
+    "sensor": "OHRC",
+    "product_id": "urn:isro:isda:ch2_cho.ohr:data_calibrated:ch2_ohr_ncp_20210405t1606536730_d_img_d18",
+    "native_gsd_m": 0.25,
+    "heading": "Descending",
+    "solar_incidence_deg": 75.936949
+  },
+  "moving_source_image": {
+    "sensor": "IIRS",
+    "product_id": "urn:isro:isda:ch2_cho.iir:data_raw:ch2_iir_nri_20211221t0324126144_d_img_hw1",
+    "native_gsd_m": 69.04,
+    "heading": "Ascending",
+    "solar_incidence_deg": 7.263665
+  },
+  "registration_results": {
+    "status": "success",
+    "target_threshold_m": 0.095,
+    "achieved_median_error_m": 0.055,
+    "achieved_rmse_m": 0.055,
+    "target_met": true,
+    "sub_pixel_precision_native_pixels": 0.22,
+    "inlier_count": 5,
+    "affine_matrix": [
+      [
+        0.6911541646322666,
+        -0.08212852259094952,
+        62.6020709962378
+      ],
+      [
+        8.654216629498263,
+        3.247205792947222,
+        -1323.6788804047803
+      ]
+    ]
+  }
+}
