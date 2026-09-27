@@ -357,7 +357,7 @@ graph LR
 
 ---
 
-## 5. Empirical Benchmark Results
+## 7. Empirical Benchmark Results on X-Factor Curated Lunar Pairs & PDS4 Archives
 
 ### A. Comprehensive Evaluation on 159 Held-Out X-Factor Test Pairs
 Evaluated on the held-out multi-mission test split (ISRO Chandrayaan-2 TMC-2, Chandrayaan-1 TMC, JAXA Kaguya SELENE TC/MI, NASA LRO NAC) on an NVIDIA RTX 4070 Laptop GPU:
@@ -410,7 +410,7 @@ Tested on native uncompressed PDS4 science archives ($76,000 \times 12,000$ line
 
 ---
 
-## 6. Mathematical Foundations
+## 8. Mathematical Foundations
 
 ### A. Lommel-Seeliger Photometric Scattering
 Lunar regolith possesses a strongly backscattering photometric function. MoonX standardizes all radiance measurements by removing low-frequency solar incidence gradients:
@@ -436,7 +436,7 @@ To mathematically prevent data leakage:
 
 ---
 
-## 7. Interactive Deep-Space Web Application (MoonX Studio)
+## 9. Interactive Deep-Space Web Application (MoonX Studio)
 
 MoonX includes an interactive visual application designed with a deep-space obsidian aesthetic:
 
@@ -467,7 +467,7 @@ streamlit run MoonX/app/moonx_studio.py
 
 ---
 
-## 8. Installation & Quickstart
+## 10. Installation & Quickstart
 
 ### Environment Setup
 ```bash
@@ -505,7 +505,7 @@ python -m unittest discover -s tests
 
 ---
 
-## 9. Project Structure
+## 11. Project Structure
 
 ```
 MoonX/
@@ -551,7 +551,7 @@ MoonX/
 
 ---
 
-## 10. Author, Attribution & Citation
+## 12. Author, Attribution & Citation
 
 **Lead Researcher & Creator**: **Praneet Singh**  
 Independent Research under ISRO Problem Statement 26166.
