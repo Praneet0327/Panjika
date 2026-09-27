@@ -124,84 +124,183 @@ By systematically addressing each failure mode, six breakthrough mechanisms were
 
 ## 4. SelenLoFTR: Formal Neural Architecture & Tensor Flow
 
-Developed as an independent doctoral-level research contribution to planetary photogrammetry, **SelenLoFTR** introduces a physics-embedded, multi-scale linear transformer architecture designed specifically for the optical physics and surface morphology of the Moon.
+Developed as an independent doctoral-level research contribution to planetary photogrammetry, **SelenLoFTR** introduces a physics-embedded, multi-scale convolutional-transformer architecture engineered specifically for the extreme optical physics and morphological symmetries of the lunar regolith.
 
 ### A. Architectural Schematic & Information Flow
 
 ```
-                         DUAL-NATURE INGESTION INTERFACE
-  ┌─────────────────────────────────────────┐   ┌─────────────────────────────────────────┐
-  │   PATHWAY A: PDS4 Science Archive Stream│   │   PATHWAY B: Fast-Track Direct Bypass   │
-  │   - PDS4 XML Header Parser              │   │   - Curated .npy / .png Direct Read     │
-  │   - Zero-Copy np.memmap (Gigabyte Rasters│   │   - Safe np.nan_to_num Sanitize         │
-  │   - 180° Heading Inversion Normalizer   │   │   - Zero Redundant Preprocessing        │
-  │   - SPICE Ephemeris Solar Extractor     │   │   - Native 512x512 Array Formatting     │
-  └────────────────────┬────────────────────┘   └────────────────────┬────────────────────┘
-                       │                                             │
-                       └──────────────────────┬──────────────────────┘
-                                              ▼
-                         [1] PHOTOMETRIC & DERIVATIVE NORMALIZATION
-                             - Lommel-Seeliger Scattering Law:
-                                 I_LS = I * [cos(i) + cos(e)] / cos(i)
-                             - Sobel Directional Gradient Tensors:
-                                 [I_norm, ∇x I_norm, ∇y I_norm] -> (B, 3, 512, 512)
-                                              │
-                                              ▼
-                         [2] MULTI-SCALE LUNAR FPN BACKBONE
-                             - Hierarchical Residual Bottlenecks
-                             - Fine Features (1/2 scale):   F_fine ∈ R^(B x 64 x 256 x 256)
-                             - Coarse Features (1/8 scale): F_coarse ∈ R^(B x 128 x 64 x 64)
-                                              │
-                                              ▼
-                         [3] 4D CONTINUOUS FOURIER EPHEMERIS EMBEDDING
-                             - Solar Ephemeris: u = [sin(θ_az), cos(θ_az), sin(θ_el), cos(θ_inc)]
-                             - Harmonic Expansion: γ(u) = [sin(2^k π u), cos(2^k π u)]
-                             - Multi-Layer Perceptron Projection -> R^(128)
-                             - Direct Ephemeris Conditioning: F_coarse + MLP(γ(u))
-                                              │
-                                              ▼
-                         [4] LINEAR TRANSFORMER DUAL-SOFTMAX CROSS-ATTENTION
-                             - Kernelized Linear Attention: O(N) Complexity
-                             - Cross-Attention Message Passing: Moving <--> Reference
-                             - Dual-Softmax Correlation Probability Matrix:
-                                 P(i, j) = softmax_col(S)_ij * softmax_row(S)_ij
-                             - Mutual Nearest Neighbor (MNN) Coarse Consensus Filtering
-                                              │
-                                              ▼
-                         [5] PHYSICAL EPHEMERIS SEARCH BOUNDING (R <= 75 px)
-                             - Discards Spatially Hallucinated Crater Rim Matches
-                                              │
-                                              ▼
-                         [6] CONTINUOUS 2D PARABOLOID SUB-PIXEL REFINER
-                             - Fine-Level Local Correlation Patch (5 x 5)
-                             - Analytical Bivariate Surface: f(u, v) = a u^2 + b v^2 + c uv + d u + e v + f
-                             - Closed-Form Least Squares Normal Equations: (X^T X)^(-1) X^T y
-                             - Analytical Continuous Extremum: ∇f(u*, v*) = 0
-                             - Sub-Pixel Coordinates: p* = p_coarse + [u*, v*]^T
-                                              │
-                                              ▼
-                         [7] TWO-TIER DISJOINT TERRAIN REJECTION ENGINE
-                             - Tier 1: Geospatial Polygon Footprint Intersect Test
-                             - Tier 2: RANSAC Inlier Ratio Threshold (>= 4.0%, N >= 4)
-                             - If Disjoint: Explicitly Refuses False Alignment Warp!
+========================================================================================================================
+                                             SELENLOFTR NEURAL SYSTEM ARCHITECTURE
+========================================================================================================================
+
+   [INPUT RASTERS]                                                                     [SOLAR EPHEMERIS VECTORS]
+   Image A: (B, 1, 512, 512)                                                           Solar A: [az_A, el_A, inc_A, phase_A]
+   Image B: (B, 1, 512, 512)                                                           Solar B: [az_B, el_B, inc_B, phase_B]
+             │                                                                                           │
+             ▼                                                                                           ▼
+   ┌─────────────────────────────────────────────────────────┐                         ┌─────────────────────────────────┐
+   │ [STAGE 1] TRI-CHANNEL DOMAIN NORMALIZATION              │                         │ [STAGE 3] 4D FOURIER EPHEMERIS  │
+   │  Ch 0: Lommel-Seeliger Reflectance I_LS                 │                         │  u = [sin(az), cos(az), ...]    │
+   │  Ch 1: Horizontal Sobel Gradient ∇x I_LS (or Log-Gabor) │                         │  Harmonics: 2^k * π * u (k=0..5)│
+   │  Ch 2: Vertical Sobel Gradient ∇y I_LS (or Gradient Mag)│                         │  48-dim Fourier -> MLP(48->128) │
+   │  Output: X_in ∈ R^(B x 3 x 512 x 512)                   │                         │  Output: e_solar ∈ R^(B x 128)  │
+   └────────────────────────────┬────────────────────────────┘                         └────────────────┬────────────────┘
+                                │                                                                       │
+                                ▼                                                                       │
+   ┌──────────────────────────────────────────────────────────────────────────────────┐                 │
+   │ [STAGE 2] LUNAR MULTI-SCALE CONVOLUTIONAL FPN BACKBONE (LunarFPNBackbone)        │                 │
+   │                                                                                  │                 │
+   │  [STEM]                                                                          │                 │
+   │   Conv2d(in=3, out=32, k=3x3, stride=1, pad=1, bias=False)                      │                 │
+   │   BatchNorm2d(32) + GELU()                                                       │                 │
+   │   Tensor: (B, 32, 512, 512)                                                      │                 │
+   │        │                                                                         │                 │
+   │        ▼                                                                         │                 │
+   │  [LAYER 1: FINE FEATURE HEAD (Scale 1/2)]                                        │                 │
+   │   Conv2d(in=32, out=32, k=3x3, stride=2, pad=1, bias=False)  <-- Downsample 1/2 │                 │
+   │   BatchNorm2d(32) + GELU()                                                       │                 │
+   │   Conv2d(in=32, out=32, k=3x3, stride=1, pad=1, bias=False)                     │                 │
+   │   BatchNorm2d(32) + GELU()                                                       │                 │
+   │   ★ EXPORT FINE TENSOR: F_fine ∈ R^(B x 32 x 256 x 256) ──────────────────────┐  │                 │
+   │        │                                                                      │  │                 │
+   │        ▼                                                                      │  │                 │
+   │  [LAYER 2: INTERMEDIATE PYRAMID (Scale 1/4)]                                  │  │                 │
+   │   Conv2d(in=32, out=64, k=3x3, stride=2, pad=1, bias=False)  <-- Downsample 1/4 │  │                 │
+   │   BatchNorm2d(64) + GELU()                                                       │  │                 │
+   │   Conv2d(in=64, out=64, k=3x3, stride=1, pad=1, bias=False)                     │  │                 │
+   │   BatchNorm2d(64) + GELU()                                                       │  │                 │
+   │   Tensor: (B, 64, 128, 128)                                                      │  │                 │
+   │        │                                                                         │  │                 │
+   │        ▼                                                                         │  │                 │
+   │  [LAYER 3: COARSE FEATURE HEAD (Scale 1/8)]                                      │  │                 │
+   │   Conv2d(in=64, out=128, k=3x3, stride=2, pad=1, bias=False) <-- Downsample 1/8 │  │                 │
+   │   BatchNorm2d(128) + GELU()                                                      │  │                 │
+   │   Conv2d(in=128, out=128, k=3x3, stride=1, pad=1, bias=False)                   │  │                 │
+   │   BatchNorm2d(128) + GELU()                                                      │  │                 │
+   │   ★ EXPORT COARSE TENSOR: F_coarse ∈ R^(B x 128 x 64 x 64)                       │  │                 │
+   └────────────────────────────┬─────────────────────────────────────────────────────┘  │                 │
+                                │                                                        │                 │
+                                ▼                                                        │                 │
+   ┌─────────────────────────────────────────────────────────┐                           │                 │
+   │ [FLATTEN & TOKENIZE COARSE TOKENS]                      │                           │                 │
+   │  (B, 128, 64, 64) -> Permute & View -> (B, 4096, 128)   │                           │                 │
+   │  Sequence Length N_c = 64 x 64 = 4096 tokens            │                           │                 │
+   └────────────────────────────┬────────────────────────────┘                           │                 │
+                                │                                                        │                 │
+                                ├────────────────────────────────────────────────────────┼─────────────────┘
+                                ▼                                                        │
+   ┌──────────────────────────────────────────────────────────────────────────────────┐  │
+   │ [STAGE 4] EPHEMERIS-CONDITIONED LINEAR ATTENTION TRANSFORMER (L=2 to 4 Layers)   │  │
+   │                                                                                  │  │
+   │  Additive Ephemeris Broadcast:                                                   │  │
+   │   Q_cond = Q + e_solar.unsqueeze(1),  KV_cond = KV + e_solar.unsqueeze(1)        │  │
+   │                                                                                  │  │
+   │  Per Layer Block:                                                                │  │
+   │   1. Self-Attention A:      seq_A = SelfAttn(seq_A, seq_A | e_solar_A)           │  │
+   │   2. Self-Attention B:      seq_B = SelfAttn(seq_B, seq_B | e_solar_B)           │  │
+   │   3. Cross-Attention A<-B:  seq_A = CrossAttn(seq_A, seq_B | e_solar_B)          │  │
+   │   4. Cross-Attention B<-A:  seq_B = CrossAttn(seq_B, seq_A | e_solar_A)          │  │
+   │                                                                                  │  │
+   │  Multi-Head Projections: H=4 heads, d_k = 128/4 = 32                             │  │
+   │  Feed-Forward Network: LayerNorm -> Linear(128->256) -> GELU -> Linear(256->128) │  │
+   │  Output: Contextualized Coarse Tokens F_hat_A, F_hat_B ∈ R^(B x 4096 x 128)      │  │
+   └────────────────────────────┬─────────────────────────────────────────────────────┘  │
+                                │                                                        │
+                                ▼                                                        │
+   ┌─────────────────────────────────────────────────────────┐                           │
+   │ [STAGE 5] DUAL-SOFTMAX COARSE CORRELATOR & MNN GATING   │                           │
+   │  Normalized Tokens: f_A = L2Norm(F_hat_A), fB = L2Norm  │                           │
+   │  Similarity Matrix: S = (f_A * f_B^T) / tau  (tau=0.10) │                           │
+   │  Dual Softmax: P(i, j) = Softmax_col(S) * Softmax_row(S)│                           │
+   │  Mutual Nearest Neighbor: P(i, j) == max_col & max_row  │                           │
+   │  Threshold Filter: P(i, j) >= 0.15                      │                           │
+   │  Extract Coarse Point Pairs: (x_c, y_c) ∈ [0, 64]^2     │                           │
+   └────────────────────────────┬────────────────────────────┘                           │
+                                │                                                        │
+                                ▼                                                        │
+   ┌─────────────────────────────────────────────────────────┐                           │
+   │ [COARSE-TO-FINE PYRAMIDAL COORDINATE PROJECTION (4x)]   │                           │
+   │  x_fine = x_c * 4.0,  y_fine = y_c * 4.0                │                           │
+   │  Fine Centroids: (x_fine, y_fine) ∈ [0, 256]^2          │                           │
+   └────────────────────────────┬────────────────────────────┘                           │
+                                │                                                        │
+                                ├────────────────────────────────────────────────────────┘
+                                ▼
+   ┌──────────────────────────────────────────────────────────────────────────────────┐
+   │ [STAGE 6] CONTINUOUS 2D PARABOLOID SUB-PIXEL PEAK REFINER                        │
+   │                                                                                  │
+   │  1. Extract Local 5x5 Descriptor Patch from F_fine around (x_fine, y_fine):      │
+   │     Patch_B ∈ R^(32 x 5 x 5),  Descriptor_A ∈ R^(32)                             │
+   │  2. Compute 5x5 Fine Correlation Surface:                                        │
+   │     S(u, v) = Einsum("c, cyx -> yx", Desc_A, Patch_B)                           │
+   │  3. Fit Continuous 2D Paraboloid:                                                │
+   │     f(u, v) = a*u^2 + b*v^2 + c*u + d*v + e                                      │
+   │  4. Solve Closed-Form Extremum (∇f = 0):                                         │
+   │     Δx = - (S(1, 0) - S(-1, 0)) / (2 * (S(1, 0) + S(-1, 0) - 2*S(0, 0)) + 1e-6) │
+   │     Δy = - (S(0, 1) - S(0, -1)) / (2 * (S(0, 1) + S(0, -1) - 2*S(0, 0)) + 1e-6) │
+   │  5. Clamped Continuous Sub-Pixel Coordinate:                                     │
+   │     p_fine_refined = (x_fine, y_fine) + (Δx, Δy)                                 │
+   │  6. Map to Native 512x512 Full Space (x 2.0):                                    │
+   │     p_native = 2.0 * p_fine_refined                                              │
+   └────────────────────────────┬─────────────────────────────────────────────────────┘
+                                │
+                                ▼
+   ┌──────────────────────────────────────────────────────────────────────────────────┐
+   │ [STAGE 7] PHOTOGRAMMETRIC WARPING & TWO-TIER REJECTION ENGINE                    │
+   │  - Tier 1: Geospatial Footprint Overlap Bounding (d_gc <= 50 km)                 │
+   │  - Tier 2: RANSAC Inlier Consensus Check (Inlier Ratio >= 4.0%, N >= 4)          │
+   │  - If Disjoint: Output DISJOINT_TERRAIN_REJECTION (Refuse False Warp)            │
+   │  - If Overlapping: Compute Affine/TPS Homography & Warp Source to Master Frame   │
+   │  - Sub-Pixel Correlator Accuracy: <= 0.0759 m (<= 0.480 px)                      │
+   ====================================================================================
 ```
 
-### B. Tensor Shape Progression Across Layers
+### B. Micro-Architectural Convolutional Layer Breakdown
+
+The convolutional FPN backbone (`LunarFPNBackbone`) extracts multi-scale scale-invariant representations across 7 discrete convolutional layers:
+
+| Stage Name | Layer Component | Operation Type | Kernel Size | Stride | Padding | In Channels | Out Channels | Output Tensor Size ($B \times C \times H \times W$) | Activation / Norm | Receptive Field |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Input** | $\mathbf{X}_{\text{in}}$ | Tri-Channel Normalization | — | — | — | — | 3 | $B \times 3 \times 512 \times 512$ | None | $1 \times 1$ |
+| **Stem** | `stem.0` | 2D Spatial Convolution | $3 \times 3$ | $1$ | $1$ | 3 | 32 | $B \times 32 \times 512 \times 512$ | `bias=False` | $3 \times 3$ |
+| | `stem.1` | Batch Normalization | — | — | — | 32 | 32 | $B \times 32 \times 512 \times 512$ | `BatchNorm2d` | $3 \times 3$ |
+| | `stem.2` | Non-Linear Activation | — | — | — | 32 | 32 | $B \times 32 \times 512 \times 512$ | `GELU()` | $3 \times 3$ |
+| **Layer 1 (Fine Stage)** | `layer1.0` | Strided Downsampling Conv | $3 \times 3$ | **2** | $1$ | 32 | 32 | $B \times 32 \times 256 \times 256$ | `bias=False` | $7 \times 7$ |
+| | `layer1.1` | Batch Normalization | — | — | — | 32 | 32 | $B \times 32 \times 256 \times 256$ | `BatchNorm2d` | $7 \times 7$ |
+| | `layer1.2` | Non-Linear Activation | — | — | — | 32 | 32 | $B \times 32 \times 256 \times 256$ | `GELU()` | $7 \times 7$ |
+| | `layer1.3` | Refinement Convolution | $3 \times 3$ | $1$ | $1$ | 32 | 32 | $B \times 32 \times 256 \times 256$ | `bias=False` | $11 \times 11$ |
+| | `layer1.4` | Batch Normalization | — | — | — | 32 | 32 | $B \times 32 \times 256 \times 256$ | `BatchNorm2d` | $11 \times 11$ |
+| | `layer1.5` | Non-Linear Activation | — | — | — | 32 | 32 | **$\mathbf{F}_{\text{fine}} \in \mathbb{R}^{B \times 32 \times 256 \times 256}$** | `GELU()` | $11 \times 11$ |
+| **Layer 2 (Mid Stage)** | `layer2.0` | Strided Downsampling Conv | $3 \times 3$ | **2** | $1$ | 32 | 64 | $B \times 64 \times 128 \times 128$ | `bias=False` | $19 \times 19$ |
+| | `layer2.1` | Batch Normalization | — | — | — | 64 | 64 | $B \times 64 \times 128 \times 128$ | `BatchNorm2d` | $19 \times 19$ |
+| | `layer2.2` | Non-Linear Activation | — | — | — | 64 | 64 | $B \times 64 \times 128 \times 128$ | `GELU()` | $19 \times 19$ |
+| | `layer2.3` | Intermediate Feature Conv | $3 \times 3$ | $1$ | $1$ | 64 | 64 | $B \times 64 \times 128 \times 128$ | `bias=False` | $27 \times 27$ |
+| | `layer2.4` | Batch Normalization | — | — | — | 64 | 64 | $B \times 64 \times 128 \times 128$ | `BatchNorm2d` | $27 \times 27$ |
+| | `layer2.5` | Non-Linear Activation | — | — | — | 64 | 64 | $B \times 64 \times 128 \times 128$ | `GELU()` | $27 \times 27$ |
+| **Layer 3 (Coarse Stage)**| `layer3.0` | Strided Downsampling Conv | $3 \times 3$ | **2** | $1$ | 64 | 128 | $B \times 128 \times 64 \times 64$ | `bias=False` | $43 \times 43$ |
+| | `layer3.1` | Batch Normalization | — | — | — | 128 | 128 | $B \times 128 \times 64 \times 64$ | `BatchNorm2d` | $43 \times 43$ |
+| | `layer3.2` | Non-Linear Activation | — | — | — | 128 | 128 | $B \times 128 \times 64 \times 64$ | `GELU()` | $43 \times 43$ |
+| | `layer3.3` | Semantic Coarse Conv | $3 \times 3$ | $1$ | $1$ | 128 | 128 | $B \times 128 \times 64 \times 64$ | `bias=False` | $59 \times 59$ |
+| | `layer3.4` | Batch Normalization | — | — | — | 128 | 128 | $B \times 128 \times 64 \times 64$ | `BatchNorm2d` | $59 \times 59$ |
+| | `layer3.5` | Non-Linear Activation | — | — | — | 128 | 128 | **$\mathbf{F}_{\text{coarse}} \in \mathbb{R}^{B \times 128 \times 64 \times 64}$** | `GELU()` | $59 \times 59$ |
+
+### C. Exact Tensor Shape Progression Across Layers
 
 | Processing Stage | Module Name | Input Dimensions | Output Dimensions | Mathematical Operation |
 | :--- | :--- | :---: | :---: | :--- |
-| **Input Raster** | Ingestion Engine | $(512, 512)$ | $(B, 3, 512, 512)$ | Lommel-Seeliger, Sobel gradients, dynamic percentile normalization |
-| **Stem & Encoder 1** | `LunarFPNBackbone` | $(B, 3, 512, 512)$ | $(B, 64, 256, 256)$ | $7 \times 7$ Conv ($s=2$), BatchNorm, GeLU, Residual Bottlenecks |
-| **Fine Features** | `LunarFPNBackbone` | $(B, 64, 256, 256)$ | $\mathbf{F}_{\text{fine}} \in \mathbb{R}^{B \times 64 \times 256 \times 256}$ | Fine feature representations for sub-pixel optimization |
-| **Encoder 2 & 3** | `LunarFPNBackbone` | $(B, 64, 256, 256)$ | $(B, 128, 64, 64)$ | Downsampling convs ($s=4$), top-down FPN lateral fusion |
-| **Coarse Features** | `LunarFPNBackbone` | $(B, 128, 64, 64)$ | $\mathbf{F}_{\text{coarse}} \in \mathbb{R}^{B \times 128 \times 64 \times 64}$ | Coarse spatial representations ($1/8$ scale, $N_c = 4096$) |
-| **Ephemeris Encoding** | `FourierEphemerisEmbedding` | $\mathbf{E} \in \mathbb{R}^{B \times 4}$ | $\mathbf{e}_{\text{solar}} \in \mathbb{R}^{B \times 128}$ | 4-band harmonic Fourier expansion + 2-layer MLP projection |
-| **Ephemeris Injection**| Feature Conditioning | $\mathbf{F}_{\text{coarse}}, \mathbf{e}_{\text{solar}}$ | $\tilde{\mathbf{F}}_{\text{coarse}} \in \mathbb{R}^{B \times 128 \times 4096}$ | Additive broadcast conditioning: $\mathbf{F} + \text{Expand}(\mathbf{e})$ |
-| **Transformer Block** | `LunarLinearAttention` | $(B, 4096, 128)$ | $(B, 4096, 128)$ | 4 layers alternating Linear Self- and Cross-Attention ($\mathcal{O}(N)$) |
-| **Probability Matrix** | Dual Softmax | $\hat{\mathbf{F}}_A, \hat{\mathbf{F}}_B$ | $\mathbf{P} \in \mathbb{R}^{B \times 4096 \times 4096}$ | Score matrix $\mathbf{S} = \frac{1}{\tau} \mathbf{F}_A \mathbf{F}_B^T$, Dual Softmax, MNN filtering |
-| **Search Bounding** | Geometric Gating | Putative Matches | Filtered Matches | Enforces physical orbital search radius $R \le 75\,\text{px}$ |
-| **Sub-Pixel Refiner** | `SubPixelParaboloidRefiner` | $\mathbf{F}_{\text{fine}}^A, \mathbf{F}_{\text{fine}}^B$ | $\mathbf{p}_{\text{subpx}} \in \mathbb{R}^{M \times 2}$ | $5 \times 5$ local correlation patch, analytical least-squares paraboloid fit |
-| **Consensus Fit** | Robust RANSAC | $\mathbf{p}_A^*, \mathbf{p}_B^*$ | $\mathbf{M} \in \mathbb{R}^{2 \times 3}, \text{Inliers}$ | Affine RANSAC consensus with strict held-out 80/20 validation |
+| **Input Raster** | Ingestion Engine | $(512, 512)$ | $(B, 3, 512, 512)$ | Lommel-Seeliger, Sobel gradients ($G_x, G_y$), dynamic percentile normalization |
+| **Stem** | `LunarFPNBackbone.stem` | $(B, 3, 512, 512)$ | $(B, 32, 512, 512)$ | $\text{Conv2d}(3 \to 32, k=3, s=1, p=1) + \text{BN} + \text{GELU}$ |
+| **Layer 1 (Fine Stage)**| `LunarFPNBackbone.layer1`| $(B, 32, 512, 512)$ | $\mathbf{F}_{\text{fine}} \in \mathbb{R}^{B \times 32 \times 256 \times 256}$ | Strided $\text{Conv2d}(32 \to 32, k=3, s=2, p=1) + \text{BN} + \text{GELU} \to \text{Conv2d}(32 \to 32, k=3, s=1, p=1) + \text{BN} + \text{GELU}$ |
+| **Layer 2 (Mid Stage)** | `LunarFPNBackbone.layer2`| $(B, 32, 256, 256)$ | $(B, 64, 128, 128)$ | Strided $\text{Conv2d}(32 \to 64, k=3, s=2, p=1) + \text{BN} + \text{GELU} \to \text{Conv2d}(64 \to 64, k=3, s=1, p=1) + \text{BN} + \text{GELU}$ |
+| **Layer 3 (Coarse Stage)**|`LunarFPNBackbone.layer3`| $(B, 64, 128, 128)$ | $\mathbf{F}_{\text{coarse}} \in \mathbb{R}^{B \times 128 \times 64 \times 64}$| Strided $\text{Conv2d}(64 \to 128, k=3, s=2, p=1) + \text{BN} + \text{GELU} \to \text{Conv2d}(128 \to 128, k=3, s=1, p=1) + \text{BN} + \text{GELU}$ |
+| **Coarse Tokenization** | View & Transpose | $(B, 128, 64, 64)$ | $(B, 4096, 128)$ | Spatial flattening: $64 \times 64 = 4096$ tokens of dimension $d = 128$ |
+| **Ephemeris Encoding** | `FourierEphemerisEmbedding` | $\mathbf{E} \in \mathbb{R}^{B \times 4}$ | $\mathbf{e}_{\text{solar}} \in \mathbb{R}^{B \times 128}$ | 6 harmonic Fourier frequency bands ($2^k \pi$) $\to 48\text{D} \to \text{MLP}(48 \to 128 \to 128) + \text{LayerNorm}$ |
+| **Ephemeris Injection**| Feature Conditioning | $\mathbf{F}_{\text{coarse}}, \mathbf{e}_{\text{solar}}$ | $\tilde{\mathbf{F}}_{\text{coarse}} \in \mathbb{R}^{B \times 4096 \times 128}$ | Additive broadcast conditioning: $\mathbf{Q} \leftarrow \mathbf{Q} + \mathbf{e}_{\text{solar}}$, $\mathbf{KV} \leftarrow \mathbf{KV} + \mathbf{e}_{\text{solar}}$ |
+| **Transformer Stack** | `LunarLinearAttention` | $(B, 4096, 128)$ | $(B, 4096, 128)$ | Alternating Self-Attention ($A \to A, B \to B$) and Cross-Attention ($A \leftrightarrow B$), $H=4$ heads, FFN ($128 \to 256 \to 128$) |
+| **Coarse Correlator** | Dual Softmax & MNN | $\hat{\mathbf{F}}_A, \hat{\mathbf{F}}_B \in \mathbb{R}^{B \times 4096 \times 128}$ | $\mathbf{P} \in \mathbb{R}^{B \times 4096 \times 4096}$ | Score $\mathbf{S} = \frac{\tilde{\mathbf{F}}_A \tilde{\mathbf{F}}_B^T}{\tau}$ ($\tau=0.10$), Dual Softmax, Mutual Nearest Neighbor filtering ($\tau_{\text{thresh}} = 0.15$) |
+| **Pyramid Projection** | Coordinate Scaling ($4\times$) | $\mathbf{p}_{\text{coarse}} \in [0, 64]^2$ | $\mathbf{p}_{\text{fine}} \in [0, 256]^2$ | Spatial center projection: $(x_f, y_f) = 4.0 \times (x_c, y_c)$ |
+| **Sub-Pixel Refiner** | `SubPixelParaboloidRefiner` | $\mathbf{F}_{\text{fine}}^A, \mathbf{F}_{\text{fine}}^B$ | $\mathbf{p}^* \in \mathbb{R}^{M \times 2}$ | $5 \times 5$ fine correlation patch, analytical least-squares paraboloid fit: $\Delta x, \Delta y \in [-1, 1]$, scaled $2\times$ to $512 \times 512$ |
+| **Geometric Consensus**| Robust RANSAC & Rejection | $\mathbf{p}_A^*, \mathbf{p}_B^*$ | $\mathbf{M} \in \mathbb{R}^{2 \times 3}, \text{Inliers}$ | Affine RANSAC consensus with two-tier rejection ($>4\%$ inliers required; otherwise flags disjoint terrain) |
 
 ---
 
