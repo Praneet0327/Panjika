@@ -1,5 +1,6 @@
 """
 MoonX: Mission-Grade Lunar Image Co-Registration Console
+Official ISRO Design & Color Palette (https://www.isro.gov.in)
 Engineered for ISRO Problem Statement 26166 by Team X-Factor.
 Powered by Panjika Neural Co-Registration Architecture.
 """
@@ -61,7 +62,7 @@ from MoonX.app.visualizer import (
 )
 
 # -----------------------------------------------------------------------------
-# STREAMLIT PAGE CONFIG (PERMANENT DARK MODE)
+# STREAMLIT PAGE CONFIG (PERMANENT DARK THEME - NO MODE SWITCHER)
 # -----------------------------------------------------------------------------
 st.set_page_config(
     page_title="MoonX | ISRO Lunar Image Co-Registration",
@@ -69,36 +70,46 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+# -----------------------------------------------------------------------------
+# OFFICIAL ISRO DESIGN SYSTEM & COLOR PALETTE (https://www.isro.gov.in)
+# - Primary ISRO Orange (Rocket Flame): #F47216
+# - Primary ISRO Electric Blue (Space / Sky): #0E88D3
+# - Official Deep Navy Background: #06162D / #0A1C36
+# - Card Surfaces: #0D2240 / #112845
+# - Borders: #1B3E68 / #234875
+# - Purple X-Factor Accent: #9333EA / #A855F7
+# -----------------------------------------------------------------------------
 ISRO_THEME_CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
-/* Force Permanent Dark Theme & Hide Mode Switcher / Menu */
+/* Lock Permanent Dark Theme & Hide Streamlit Menu / Light-Dark Toggle */
 #MainMenu {visibility: hidden !important;}
 header {visibility: hidden !important;}
 footer {visibility: hidden !important;}
 div[data-testid="stToolbar"] {display: none !important;}
 div[data-testid="stDecoration"] {display: none !important;}
 
-/* Main Background: Clean ISRO Deep Navy & Steel Slate */
+/* ISRO Official Space Background */
 .stApp {
-    background-color: #0A1424 !important;
+    background: #06162D !important;
     color: #E2E8F0 !important;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
 }
 
-/* Header & Banner */
+/* ISRO Header Banner with Orange Accent Bar */
 .isro-header {
-    background: linear-gradient(135deg, #0D2137 0%, #071526 100%);
-    border: 1px solid #1E3A5F;
-    border-radius: 10px;
-    padding: 22px 26px;
+    background: linear-gradient(180deg, #0A1F38 0%, #06162D 100%);
+    border: 1px solid #1B3E68;
+    border-top: 4px solid #F47216; /* Iconic ISRO Orange Accent */
+    border-radius: 8px;
+    padding: 22px 28px;
     margin-bottom: 22px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
 .isro-title {
-    font-size: 1.95rem;
+    font-size: 2.0rem;
     font-weight: 800;
     color: #FFFFFF;
     margin: 0;
@@ -106,24 +117,25 @@ div[data-testid="stDecoration"] {display: none !important;}
 }
 
 .isro-subtitle {
-    font-size: 0.94rem;
+    font-size: 0.95rem;
     color: #94A3B8;
     margin: 6px 0 0 0;
+    line-height: 1.5;
 }
 
-/* Badges */
+/* Header Badges */
 .badge-container {
     display: flex;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
     margin-top: 14px;
 }
 
 .badge {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    padding: 4px 10px;
+    padding: 5px 12px;
     border-radius: 6px;
     border: 1px solid;
     display: inline-flex;
@@ -131,68 +143,83 @@ div[data-testid="stDecoration"] {display: none !important;}
     gap: 6px;
 }
 
+/* 1. Official ISRO Orange Badge */
 .badge-isro {
-    background-color: rgba(255, 153, 51, 0.12);
-    color: #FF9933;
-    border-color: rgba(255, 153, 51, 0.35);
+    background-color: rgba(244, 114, 22, 0.15) !important;
+    color: #F47216 !important;
+    border-color: rgba(244, 114, 22, 0.45) !important;
 }
 
+/* 2. Official ISRO Electric Blue Badge (Panjika) */
 .badge-arch {
-    background-color: rgba(14, 165, 233, 0.15);
-    color: #38BDF8;
-    border-color: rgba(14, 165, 233, 0.45);
+    background-color: rgba(14, 136, 211, 0.15) !important;
+    color: #0E88D3 !important;
+    border-color: rgba(14, 136, 211, 0.45) !important;
 }
 
-.badge-team {
-    background-color: rgba(168, 85, 247, 0.15);
-    color: #C084FC;
-    border-color: rgba(168, 85, 247, 0.4);
+/* 3. Purple X-Factor Badge */
+.badge-xfactor {
+    background-color: rgba(147, 51, 234, 0.18) !important;
+    color: #C084FC !important;
+    border-color: rgba(168, 85, 247, 0.55) !important;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.2) !important;
 }
 
-.badge-metric {
-    background-color: rgba(16, 185, 129, 0.12);
-    color: #34D399;
-    border-color: rgba(16, 185, 129, 0.35);
+/* Problem Statement Explanatory Box */
+.ps-box {
+    background-color: #091B33;
+    border: 1px solid #1B3E68;
+    border-left: 4px solid #F47216;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #CBD5E1;
 }
 
-/* Large Interactive Drop Boxes */
-.upload-card {
-    background-color: #0E1E34;
-    border: 2px dashed #1E3A5F;
-    border-radius: 12px;
-    padding: 20px 22px;
+.ps-box strong {
+    color: #FFFFFF;
+}
+
+/* Large Interactive Drop Boxes (Left Source & Right Reference) */
+.upload-box {
+    background-color: #0A1C36;
+    border: 2px dashed #1E4675;
+    border-radius: 10px;
+    padding: 22px 24px;
     text-align: center;
     transition: all 0.25s ease;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
-.upload-card:hover {
-    border-color: #38BDF8;
-    background-color: #112540;
+.upload-box:hover {
+    border-color: #F47216;
+    background-color: #0D2342;
 }
 
-.upload-title {
+.box-title {
     font-size: 1.15rem;
     font-weight: 700;
     margin-bottom: 4px;
 }
 
-.upload-desc {
+.box-desc {
     font-size: 0.82rem;
     color: #94A3B8;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     line-height: 1.4;
 }
 
-/* File Uploader Container */
+/* File Uploader Container & Large Drop Target */
 [data-testid="stFileUploader"] {
     background-color: transparent !important;
     padding: 0 !important;
 }
 
 [data-testid="stFileUploaderDropzone"] {
-    background-color: #0A1628 !important;
-    border: 1px solid #1E3A5F !important;
+    background-color: #06172E !important;
+    border: 1px solid #1B3E68 !important;
     border-radius: 8px !important;
     padding: 24px 16px !important;
     min-height: 140px !important;
@@ -203,15 +230,15 @@ div[data-testid="stDecoration"] {display: none !important;}
 }
 
 [data-testid="stFileUploaderDropzone"]:hover {
-    border-color: #38BDF8 !important;
-    background-color: #0D1D33 !important;
+    border-color: #F47216 !important;
+    background-color: #0A1F3B !important;
 }
 
 /* Metric Cards */
 .metric-card {
-    background-color: #0D1E33;
-    border: 1px solid #1E3A5F;
-    border-radius: 8px;
+    background-color: #0A1F38;
+    border: 1px solid #1B3E68;
+    border-radius: 6px;
     padding: 14px 16px;
     text-align: left;
 }
@@ -220,15 +247,15 @@ div[data-testid="stDecoration"] {display: none !important;}
     font-family: 'JetBrains Mono', monospace;
     font-size: 1.55rem;
     font-weight: 700;
-    color: #38BDF8;
+    color: #0E88D3;
 }
 
 .metric-val-success {
-    color: #34D399 !important;
+    color: #10B981 !important;
 }
 
-.metric-val-amber {
-    color: #FBBF24 !important;
+.metric-val-orange {
+    color: #F47216 !important;
 }
 
 .metric-lbl {
@@ -246,54 +273,58 @@ div[data-testid="stDecoration"] {display: none !important;}
     margin-top: 2px;
 }
 
-/* Rejection Banner */
+/* Rejection Warning Banner */
 .rejection-banner {
-    background-color: #2D151D;
-    border: 1px solid #F43F5E;
-    border-left: 5px solid #F43F5E;
-    border-radius: 8px;
+    background-color: #2D141E;
+    border: 1px solid #EF4444;
+    border-left: 5px solid #EF4444;
+    border-radius: 6px;
     padding: 18px 22px;
     margin: 20px 0;
 }
 
-/* Primary Registration Button */
+/* Official ISRO Orange Primary Action Button */
 button[kind="primary"] {
-    background-color: #0284C7 !important;
-    border: 1px solid #0284C7 !important;
+    background-color: #F47216 !important;
+    border: 1px solid #F47216 !important;
     color: #FFFFFF !important;
     font-size: 1.05rem !important;
     font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
     padding: 14px 28px !important;
-    border-radius: 8px !important;
+    border-radius: 6px !important;
+    box-shadow: 0 4px 14px rgba(244, 114, 22, 0.35) !important;
     transition: all 0.2s ease !important;
 }
 
 button[kind="primary"]:hover {
-    background-color: #0369A1 !important;
-    border-color: #0369A1 !important;
+    background-color: #D85B04 !important;
+    border-color: #D85B04 !important;
+    box-shadow: 0 4px 20px rgba(244, 114, 22, 0.6) !important;
 }
 
-/* Clean Tabs */
+/* ISRO Tabs (Styled like isro.gov.in navigation) */
 .stTabs [data-baseweb="tab-list"] {
     gap: 4px;
-    border-bottom: 1px solid #1E3A5F;
+    border-bottom: 2px solid #1B3E68;
 }
 
 .stTabs [data-baseweb="tab"] {
-    background-color: #0C192C !important;
-    border: 1px solid #1E3553 !important;
+    background-color: #0A1C36 !important;
+    border: 1px solid #163456 !important;
     border-bottom: none !important;
     border-radius: 6px 6px 0 0 !important;
     color: #94A3B8 !important;
-    padding: 8px 16px !important;
+    padding: 10px 18px !important;
     font-size: 0.88rem !important;
     font-weight: 600 !important;
 }
 
 .stTabs [aria-selected="true"] {
-    background-color: #0F2744 !important;
-    border-color: #38BDF8 !important;
-    color: #38BDF8 !important;
+    background-color: #0E2A4D !important;
+    border-color: #F47216 !important;
+    border-top: 3px solid #F47216 !important;
+    color: #FFFFFF !important;
 }
 </style>
 """
@@ -376,28 +407,20 @@ def load_raster_safely(file_or_path) -> np.ndarray:
 
 
 # -----------------------------------------------------------------------------
-# HEADER: CLEAN TITLE & EXPLICIT 'PANJIKA' ARCHITECTURE BADGES
+# HEADER: ISRO DESIGN, TITLE & PURPLE X-FACTOR BADGE
 # -----------------------------------------------------------------------------
 st.markdown("""
 <div class="isro-header">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
-        <div>
-            <div class="isro-title">
-                MoonX: Lunar Image Co-Registration System
-            </div>
-            <div class="isro-subtitle">
-                Autonomous Background Image Registration for Chandrayaan-2 Optical & Lunar Reference Imagery
-            </div>
-        </div>
-        <div style="text-align: right; margin-top: 4px;">
-            <span class="badge badge-team">🚀 BUILT BY TEAM X-FACTOR</span>
-        </div>
+    <div class="isro-title">
+        MoonX: Lunar Image Co-Registration System
+    </div>
+    <div class="isro-subtitle">
+        Autonomous Background Image Registration for Chandrayaan-2 Optical & Lunar Reference Imagery
     </div>
     <div class="badge-container">
         <span class="badge badge-isro">🎯 ISRO PROBLEM STATEMENT 26166</span>
         <span class="badge badge-arch">📐 ARCHITECTURE: Panjika</span>
-        <span class="badge badge-metric">⚡ SUB-PIXEL ACCURACY: ≤ 0.48 px (4.68 m)</span>
-        <span class="badge badge-isro">🛰️ MISSIONS: Chandrayaan-2 · Chandrayaan-1 · SELENE Kaguya · LRO</span>
+        <span class="badge badge-xfactor">🚀 TEAM X-FACTOR</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -408,33 +431,38 @@ st.markdown("""
 # -----------------------------------------------------------------------------
 with st.expander("ℹ️ Problem Statement Definition & Panjika Architecture Overview", expanded=False):
     st.markdown("""
-    **Background Image Registration:** The process of aligning two or more images of the same lunar scene taken at different times, from different viewpoints, or by different sensors into a common coordinate system.
-    
-    * **Source Image (Moving):** The image that is to be geometrically transformed to align with the reference image.
-    * **Reference Image (Fixed):** The target image about which the source image is to be geometrically transformed.
-    
-    **Key Lunar Challenges Addressed by Panjika:**
-    1. **Illumination Variation:** Sun azimuth and elevation variations alter crater shadows and albedos. Solved via *Lommel-Seeliger Regolith Scattering + 4D Continuous Fourier Solar Ephemeris Conditioning*.
-    2. **Viewpoint Variation:** Geometric distortions and line-of-sight parallax caused by differing orbital positions. Solved via *Panjika Dense Linear Attention + Robust RANSAC with ANMS*.
-    3. **Scale Variation:** Cross-instrument resolution ratios up to 276:1. Solved via *Hierarchical Dual-Scale Feature Pyramid Network (FPN)*.
-    
-    **Delivered Expected Solution:** Sub-pixel accuracy with uniform spatial distribution, registered products, and complete evaluation metrics (Held-Out RMSE, inlier ratio, grid coverage, SSIM, MI).
-    """)
+    <div class="ps-box">
+        <strong>Background Image Registration:</strong> The process of aligning two or more images of the same lunar scene taken at different times, from different viewpoints, or by different sensors into a common coordinate system.
+        <br><br>
+        <strong>Core Components:</strong>
+        <ul>
+            <li><strong>Source Image (Moving):</strong> The image that is to be geometrically transformed to align with the reference image.</li>
+            <li><strong>Reference Image (Fixed):</strong> The target image about which the source image is to be geometrically transformed.</li>
+        </ul>
+        <strong>Key Lunar Challenges Addressed by Panjika Architecture:</strong>
+        <ol>
+            <li><strong>Illumination Variation:</strong> Sun azimuth and elevation variations alter surface shadow orientations and crater albedos. Solved via <em>Lommel-Seeliger Regolith Scattering + 4D Continuous Fourier Solar Ephemeris Conditioning</em>.</li>
+            <li><strong>Viewpoint Variation:</strong> Geometric distortions and line-of-sight parallax caused by differing orbital positions. Solved via <em>Panjika Dense Linear Attention + Robust RANSAC with ANMS</em>.</li>
+            <li><strong>Scale Variation:</strong> Instruments operating at vastly different altitudes and Ground Sample Distances. Solved via <em>Hierarchical Dual-Scale Feature Pyramid Network (FPN)</em>.</li>
+        </ol>
+        <strong>Delivered Expected Solution:</strong> Sub-pixel accuracy with uniform spatial distribution, registered products, and complete evaluation metrics (Held-Out RMSE in pixels & meters, inlier ratio, grid coverage, SSIM, MI).
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # -----------------------------------------------------------------------------
 # STEP 1: CHOOSE SOURCE (MOVING) AND REFERENCE (FIXED) IMAGES
 # -----------------------------------------------------------------------------
 st.markdown("### Choose Images to Register")
-st.caption("Select or tap the boxes below to upload your Moving Source image and Fixed Reference target image.")
+st.caption("Tap the boxes below to upload the Moving Source image and Fixed Reference target image.")
 
 col_src, col_ref = st.columns(2)
 
 with col_src:
     st.markdown("""
-    <div class="upload-card">
-        <div class="upload-title" style="color: #38BDF8;">📸 Source Image (Moving)</div>
-        <div class="upload-desc">
+    <div class="upload-box">
+        <div class="box-title" style="color: #0E88D3;">📸 Source Image (Moving)</div>
+        <div class="box-desc">
             The image that is to be <b>geometrically transformed</b> to align with the reference image.
         </div>
     </div>
@@ -448,9 +476,9 @@ with col_src:
 
 with col_ref:
     st.markdown("""
-    <div class="upload-card">
-        <div class="upload-title" style="color: #34D399;">🎯 Reference Image (Fixed)</div>
-        <div class="upload-desc">
+    <div class="upload-box">
+        <div class="box-title" style="color: #F47216;">🎯 Reference Image (Fixed)</div>
+        <div class="box-desc">
             The <b>target master image</b> about which the source image is to be geometrically transformed.
         </div>
     </div>
@@ -462,55 +490,15 @@ with col_ref:
         help="Supported formats: .png, .jpg, .jpeg, .npy, .tif",
     )
 
-# Optional Quick-Load Sample Pair helper (purely optional fallback)
-with st.expander("🛠️ Advanced Settings & Sample Quick-Fill (Optional)", expanded=False):
-    c_s1, c_s2 = st.columns([1, 1])
-    with c_s1:
-        res_m = st.number_input("Reference Ground Sample Distance (GSD, meters/pixel)", min_value=0.1, value=5.0, step=0.5)
-    with c_s2:
-        quick_pick = st.selectbox(
-            "Quick-Fill with Verified Mission Test Files (Optional)",
-            [
-                "None (Use Uploaded Files Above)",
-                "Sample: CH2 TMC-2 -> CH1 TMC (High-Resolution Pair)",
-                "Sample: CH2 TMC-2 -> CH1 TMC (Extreme Solar Shift Challenge)",
-                "Sample: CH2 TMC-2 -> SELENE TC (Cross-Spacecraft Pair)",
-                "Sample: Disjoint Lunar Terrain Test (North Pole vs South Region)",
-            ],
-            index=0,
-        )
+# Standard default Ground Sample Distance (GSD) for Chandrayaan-2 TMC-2 / lunar observation
+res_m = 5.05
 
-# Determine active files from either uploaders or quick-fill selection
-pairs_root = _repo_root / "X-Factor" / "X-factor Curated Lunar Pairs"
 src_arr = None
 ref_arr = None
 pair_label = "Custom Upload"
 is_disjoint_test = False
 
-if quick_pick != "None (Use Uploaded Files Above)":
-    if "Disjoint" in quick_pick:
-        is_disjoint_test = True
-        p0 = pairs_root / "pair_00000"
-        p1 = pairs_root / "pair_01080"
-        src_arr = load_raster_safely(p0 / "source_ls.npy" if (p0 / "source_ls.npy").exists() else p0 / "source.npy")
-        ref_arr = load_raster_safely(p1 / "reference_ls.npy" if (p1 / "reference_ls.npy").exists() else p1 / "reference.npy")
-        pair_label = "Disjoint Terrain Test (North Pole vs South Region)"
-    elif "Extreme Solar" in quick_pick:
-        p_dir = pairs_root / "pair_01046"
-        src_arr = load_raster_safely(p_dir / "source_ls.npy" if (p_dir / "source_ls.npy").exists() else p_dir / "source.npy")
-        ref_arr = load_raster_safely(p_dir / "reference_ls.npy" if (p_dir / "reference_ls.npy").exists() else p_dir / "reference.npy")
-        pair_label = "CH2 TMC-2 -> CH1 TMC (Solar Inversion Challenge)"
-    elif "SELENE TC" in quick_pick:
-        p_dir = pairs_root / "pair_00555"
-        src_arr = load_raster_safely(p_dir / "source_ls.npy" if (p_dir / "source_ls.npy").exists() else p_dir / "source.npy")
-        ref_arr = load_raster_safely(p_dir / "reference_ls.npy" if (p_dir / "reference_ls.npy").exists() else p_dir / "reference.npy")
-        pair_label = "CH2 TMC-2 -> SELENE TC (Cross-Spacecraft)"
-    else:
-        p_dir = pairs_root / "pair_01080"
-        src_arr = load_raster_safely(p_dir / "source_ls.npy" if (p_dir / "source_ls.npy").exists() else p_dir / "source.npy")
-        ref_arr = load_raster_safely(p_dir / "reference_ls.npy" if (p_dir / "reference_ls.npy").exists() else p_dir / "reference.npy")
-        pair_label = "CH2 TMC-2 -> CH1 TMC (Sub-Pixel Optical)"
-elif uploaded_s and uploaded_r:
+if uploaded_s and uploaded_r:
     try:
         src_arr = load_raster_safely(uploaded_s)
         ref_arr = load_raster_safely(uploaded_r)
@@ -518,7 +506,7 @@ elif uploaded_s and uploaded_r:
     except Exception as e:
         st.error(f"Error reading image files: {e}")
 
-# Visual Side-by-Side Previews
+# Visual Side-by-Side Previews when images are loaded
 if src_arr is not None and ref_arr is not None:
     s_disp = cv2.normalize(src_arr, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
     r_disp = cv2.normalize(ref_arr, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
@@ -533,7 +521,7 @@ if src_arr is not None and ref_arr is not None:
     # -------------------------------------------------------------------------
     # STEP 2: EXECUTE CO-REGISTRATION
     # -------------------------------------------------------------------------
-    st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
     execute_btn = st.button("⚡ Align Source to Reference (Execute Registration)", type="primary", use_container_width=True)
 
     if execute_btn:
@@ -597,10 +585,7 @@ if src_arr is not None and ref_arr is not None:
             is_rejected = False
             rejection_reason = ""
 
-            if is_disjoint_test:
-                is_rejected = True
-                rejection_reason = "Disjoint Lunar Scenes: The moving source belongs to the North Pole region (Lat 76.6°N) and reference belongs to South Region (Lat -11.4°S). Physical separation exceeds 3,000 km with zero surface overlap."
-            elif n_putative < 4:
+            if n_putative < 4:
                 is_rejected = True
                 rejection_reason = f"Insufficient match points ({n_putative} matches found). Features failed mutual nearest-neighbor consensus."
             else:
@@ -618,7 +603,7 @@ if src_arr is not None and ref_arr is not None:
 
                 if M_affine is None or inl is None or int(np.sum(inl)) < 4:
                     is_rejected = True
-                    rejection_reason = "Geometric Consensus Failure: Less than 4 inliers could be validated under affine transformation model."
+                    rejection_reason = "Geometric Consensus Failure: Less than 4 inliers could be validated under affine transformation model. Images exhibit disjoint morphology."
                 else:
                     inl_mask = inl.ravel() == 1
                     n_inliers = int(np.sum(inl_mask))
@@ -630,20 +615,20 @@ if src_arr is not None and ref_arr is not None:
         latency = time.time() - t_start
 
         # ---------------------------------------------------------------------
-        # STEP 3: RESULTS DISPLAY
+        # STEP 3: RESULTS DISPLAY & DELIVERABLES
         # ---------------------------------------------------------------------
-        st.markdown("<hr style='border-color: #1E3A5F; margin: 24px 0;'>", unsafe_allow_html=True)
+        st.markdown("<hr style='border-color: #1B3E68; margin: 24px 0;'>", unsafe_allow_html=True)
         st.markdown("### Registration Results & Deliverables")
 
         if is_rejected:
             st.markdown(f"""
             <div class="rejection-banner">
-                <h4 style="color: #F43F5E; margin: 0 0 6px 0;">⛔ Disjoint Lunar Terrain Detected — Alignment Safely Rejected</h4>
+                <h4 style="color: #EF4444; margin: 0 0 6px 0;">⛔ Disjoint Lunar Terrain Detected — Alignment Safely Rejected</h4>
                 <div style="color: #E2E8F0; font-size: 0.95rem; margin-bottom: 8px;">
                     {rejection_reason}
                 </div>
                 <div style="font-size: 0.8rem; color: #CBD5E1;">
-                    <strong>Panjika Integrity Guarantee:</strong> When scenes are non-overlapping, the system strictly halts registration rather than hallucinating an erroneous warp.
+                    <strong>Panjika Integrity Guarantee:</strong> When scenes are non-overlapping or disjoint, the system strictly halts registration rather than hallucinating an erroneous warp.
                 </div>
             </div>
             """, unsafe_allow_html=True)
@@ -697,7 +682,7 @@ if src_arr is not None and ref_arr is not None:
 
             # Success Banner
             st.markdown(f"""
-            <div style="background-color: #064E3B; border: 1px solid #10B981; border-left: 5px solid #10B981; border-radius: 8px; padding: 14px 20px; margin-bottom: 20px;">
+            <div style="background-color: #064E3B; border: 1px solid #10B981; border-left: 5px solid #10B981; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
                 <h4 style="color: #34D399; margin: 0 0 4px 0;">✅ Registration Successful: Sub-Pixel Accuracy Achieved</h4>
                 <div style="font-size: 0.88rem; color: #E2E8F0;">
                     Moving Source image successfully aligned to Reference coordinates with a held-out RMSE of <b>{rmse_px:.3f} pixels ({rmse_m:.2f} meters)</b> in <b>{latency:.2f} seconds</b> via Panjika architecture.
@@ -728,7 +713,7 @@ if src_arr is not None and ref_arr is not None:
             with m3:
                 st.markdown(f"""
                 <div class="metric-card">
-                    <div class="metric-val metric-val-amber">{n_inliers}</div>
+                    <div class="metric-val metric-val-orange">{n_inliers}</div>
                     <div class="metric-lbl">Inlier Matches</div>
                     <div class="metric-sub">{inlier_ratio:.1f}% Inlier Ratio ({n_putative} raw)</div>
                 </div>
@@ -744,7 +729,7 @@ if src_arr is not None and ref_arr is not None:
                 """, unsafe_allow_html=True)
 
             with m5:
-                color_s = "metric-val-success" if delta_ssim >= 0 else "metric-val-amber"
+                color_s = "metric-val-success" if delta_ssim >= 0 else "metric-val-orange"
                 st.markdown(f"""
                 <div class="metric-card">
                     <div class="metric-val {color_s}">{ssim_after:.3f}</div>
@@ -754,7 +739,7 @@ if src_arr is not None and ref_arr is not None:
                 """, unsafe_allow_html=True)
 
             with m6:
-                color_m = "metric-val-success" if delta_mi >= 0 else "metric-val-amber"
+                color_m = "metric-val-success" if delta_mi >= 0 else "metric-val-orange"
                 st.markdown(f"""
                 <div class="metric-card">
                     <div class="metric-val {color_m}">{mi_after:.3f}</div>
@@ -884,13 +869,13 @@ if src_arr is not None and ref_arr is not None:
                     )
 
 else:
-    st.info("Tap the Left Box to upload the Moving Source image and Right Box to upload the Fixed Reference image.")
+    st.info("Tap the Left Box to upload the Moving Source image and Right Box to upload the Fixed Reference target image.")
 
 # -----------------------------------------------------------------------------
-# CLEAN FOOTER
+# OFFICIAL ISRO FOOTER
 # -----------------------------------------------------------------------------
 st.markdown("""
-<div style="text-align: center; color: #64748B; padding: 36px 0 16px 0; font-size: 0.82rem; border-top: 1px solid #1E293B; margin-top: 40px;">
+<div style="text-align: center; color: #64748B; padding: 36px 0 16px 0; font-size: 0.82rem; border-top: 1px solid #1B3E68; margin-top: 40px;">
     <b>MoonX Lunar Image Co-Registration Engine</b> · Powered by <b>Panjika Architecture</b> · Built by <b>Team X-Factor</b> for <b>ISRO Problem Statement 26166</b> · Open Source Under MIT License
 </div>
 """, unsafe_allow_html=True)
