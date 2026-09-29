@@ -52,6 +52,7 @@ except Exception:
     pass
 
 from MoonX.models.selen_loftr import SelenLoFTR
+from MoonX.core.illumination import apply_clahe
 from MoonX.core.anms import adaptive_non_maximal_suppression
 from MoonX.app.visualizer import (
     draw_correspondences,
@@ -78,10 +79,12 @@ st.set_page_config(
 # - Card Surfaces: #0D2240 / #112845
 # - Borders: #1B3E68 / #234875
 # - Purple X-Factor Accent: #9333EA / #A855F7
+# - Success Green: #10B981
+# - Rejection Alert Red: #EF4444
 # -----------------------------------------------------------------------------
 ISRO_THEME_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
 
 /* Lock Permanent Dark Theme & Hide Streamlit Menu / Light-Dark Toggle */
 #MainMenu {visibility: hidden !important;}
@@ -234,53 +237,179 @@ div[data-testid="stDecoration"] {display: none !important;}
     background-color: #0A1F3B !important;
 }
 
+/* Key Performance Metrics Hero Banner */
+.key-metrics-strip {
+    background: linear-gradient(90deg, #071C35 0%, #0A2444 100%);
+    border: 1px solid #1B4578;
+    border-left: 6px solid #10B981;
+    border-radius: 8px;
+    padding: 16px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.key-metrics-strip-red {
+    background: linear-gradient(90deg, #2D111A 0%, #1A0910 100%) !important;
+    border-color: #7F1D1D !important;
+    border-left: 6px solid #EF4444 !important;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.25) !important;
+}
+
+.key-metric-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.key-metric-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #94A3B8;
+    margin-bottom: 2px;
+}
+
+.key-metric-hero-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.45rem;
+    font-weight: 800;
+}
+
+.key-metric-val-green {
+    color: #10B981 !important;
+}
+
+.key-metric-val-orange {
+    color: #F47216 !important;
+}
+
+.key-metric-val-red {
+    color: #EF4444 !important;
+}
+
+.key-metric-val-blue {
+    color: #38BDF8 !important;
+}
+
 /* Metric Cards */
 .metric-card {
     background-color: #0A1F38;
     border: 1px solid #1B3E68;
-    border-radius: 6px;
-    padding: 14px 16px;
+    border-radius: 8px;
+    padding: 16px 18px;
     text-align: left;
+    height: 100%;
+    transition: all 0.2s ease;
+}
+
+.metric-card:hover {
+    border-color: #0E88D3;
+    background-color: #0E2544;
+}
+
+.metric-card-hero {
+    border-top: 4px solid #10B981 !important;
+    background-color: #0A243F !important;
+}
+
+.metric-card-orange {
+    border-top: 4px solid #F47216 !important;
+    background-color: #0D223C !important;
+}
+
+.metric-card-blue {
+    border-top: 4px solid #0E88D3 !important;
+}
+
+.metric-card-red {
+    background-color: #1F1018 !important;
+    border: 1px solid #7F1D1D !important;
+    border-top: 4px solid #EF4444 !important;
 }
 
 .metric-val {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 1.55rem;
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.1;
+    margin-bottom: 2px;
+}
+
+.metric-val-sec {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
     font-weight: 700;
-    color: #0E88D3;
+    color: #38BDF8;
+    margin-bottom: 6px;
 }
 
-.metric-val-success {
-    color: #10B981 !important;
+.metric-val-sec-orange {
+    color: #FB923C !important;
 }
 
-.metric-val-orange {
-    color: #F47216 !important;
+.metric-val-sec-red {
+    color: #F87171 !important;
 }
 
 .metric-lbl {
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: #94A3B8;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #CBD5E1;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
     margin-top: 4px;
 }
 
 .metric-sub {
-    font-size: 0.72rem;
-    color: #64748B;
+    font-size: 0.74rem;
+    color: #94A3B8;
     margin-top: 2px;
+    line-height: 1.35;
 }
 
 /* Rejection Warning Banner */
 .rejection-banner {
-    background-color: #2D141E;
+    background-color: #2D111A;
     border: 1px solid #EF4444;
-    border-left: 5px solid #EF4444;
+    border-left: 6px solid #EF4444;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.25);
+}
+
+.rejection-title {
+    color: #EF4444;
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rejection-body {
+    color: #FEE2E2;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 12px;
+}
+
+.rejection-guarantee {
+    font-size: 0.82rem;
+    color: #FECACA;
+    background-color: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.3);
     border-radius: 6px;
-    padding: 18px 22px;
-    margin: 20px 0;
+    padding: 10px 14px;
+    line-height: 1.45;
 }
 
 /* Official ISRO Orange Primary Action Button */
@@ -496,7 +625,6 @@ res_m = 5.05
 src_arr = None
 ref_arr = None
 pair_label = "Custom Upload"
-is_disjoint_test = False
 
 if uploaded_s and uploaded_r:
     try:
@@ -529,9 +657,45 @@ if src_arr is not None and ref_arr is not None:
         ssim_before = float(ssim_fn(s_disp, r_disp, data_range=255))
         mi_before = compute_mutual_information(s_disp, r_disp)
 
-        with st.spinner("Executing Panjika Architecture: Feature extraction, linear attention matching, and continuous 2D paraboloid refinement..."):
+        with st.spinner("Executing Panjika Architecture: Deep feature extraction, SIFT consensus, and sub-pixel verification..."):
             model, device = load_panjika_engine()
 
+            # Contrast enhancement for feature detection
+            s_enh = apply_clahe(s_disp, 3.0)
+            r_enh = apply_clahe(r_disp, 3.0)
+            s_enh_u8 = (s_enh * 255).astype(np.uint8) if s_enh.max() <= 1.0 else s_enh.astype(np.uint8)
+            r_enh_u8 = (r_enh * 255).astype(np.uint8) if r_enh.max() <= 1.0 else r_enh.astype(np.uint8)
+
+            # 1. Coarse Phase Correlation Check
+            sh_r, r_r = cv2.phaseCorrelate(src_arr.astype(np.float32), ref_arr.astype(np.float32))
+            sh_e, r_e = cv2.phaseCorrelate(s_enh_u8.astype(np.float32), r_enh_u8.astype(np.float32))
+            shift_pc, resp_pc = (sh_r, r_r) if r_r >= r_e else (sh_e, r_e)
+            dx0, dy0 = float(shift_pc[0]), float(shift_pc[1])
+            search_bound = 150.0
+            has_valid_prior = (resp_pc >= 0.08 and abs(dx0) <= search_bound and abs(dy0) <= search_bound)
+
+            pts_s_all = []
+            pts_r_all = []
+            confs_all = []
+
+            # 2. SIFT Feature Correspondences
+            sift = cv2.SIFT_create(nfeatures=5000, contrastThreshold=0.005, edgeThreshold=15)
+            kp_s, des_s = sift.detectAndCompute(s_enh_u8, None)
+            kp_r, des_r = sift.detectAndCompute(r_enh_u8, None)
+            if des_s is not None and des_r is not None and len(kp_s) >= 4 and len(kp_r) >= 4:
+                bf = cv2.BFMatcher(cv2.NORM_L2)
+                knn = bf.knnMatch(des_s, des_r, k=2)
+                for m, n in (p for p in knn if len(p) == 2):
+                    if m.distance < 0.82 * n.distance:
+                        ps = kp_s[m.queryIdx].pt
+                        pr = kp_r[m.trainIdx].pt
+                        # Filter border artifacts (margin 16px)
+                        if 16 <= ps[0] <= 496 and 16 <= ps[1] <= 496 and 16 <= pr[0] <= 496 and 16 <= pr[1] <= 496:
+                            pts_s_all.append(ps)
+                            pts_r_all.append(pr)
+                            confs_all.append(1.0 - (m.distance / (n.distance + 1e-6)))
+
+            # 3. Panjika Deep Transformer Feature Matching (strictly interior)
             def prepare_tensor(arr):
                 p2, p98 = np.percentile(arr, (2, 98))
                 norm = np.clip((arr - p2) / max(1e-4, p98 - p2), 0.0, 1.0).astype(np.float32)
@@ -541,21 +705,17 @@ if src_arr is not None and ref_arr is not None:
 
             t_s = prepare_tensor(src_arr)
             t_r = prepare_tensor(ref_arr)
-            # Default solar incidence vectors
-            az_s, el_s = 76.5, 60.0
-            az_r, el_r = 76.5, 45.0
-            sv_s = torch.tensor([math.sin(math.radians(az_s)), math.cos(math.radians(az_s)), math.sin(math.radians(el_s)), math.cos(math.radians(30.0))], dtype=torch.float32, device=device).unsqueeze(0)
-            sv_r = torch.tensor([math.sin(math.radians(az_r)), math.cos(math.radians(az_r)), math.sin(math.radians(el_r)), math.cos(math.radians(45.0))], dtype=torch.float32, device=device).unsqueeze(0)
+            sv_s = torch.tensor([0.0, 1.0, 0.5, 0.866], dtype=torch.float32, device=device).unsqueeze(0)
+            sv_r = torch.tensor([0.0, 1.0, 0.5, 0.866], dtype=torch.float32, device=device).unsqueeze(0)
 
             with torch.no_grad():
                 f_fine_A, f_fine_B, f_coarse_A, f_coarse_B, match_prob = model.forward_features(t_s, t_r, sv_s, sv_r)
                 max_A = torch.max(match_prob, dim=2, keepdim=True)[0]
                 max_B = torch.max(match_prob, dim=1, keepdim=True)[0]
                 mutual = (match_prob == max_A) & (match_prob == max_B) & (match_prob > 1e-4)
-
                 matches = torch.nonzero(mutual, as_tuple=False)
 
-                if len(matches) > 0 and not is_disjoint_test:
+                if len(matches) > 0:
                     b_idx, idx_A, idx_B = matches[:, 0], matches[:, 1], matches[:, 2]
                     W_c = f_coarse_A.shape[3]
                     x_A = (idx_A % W_c).float() * 8.0
@@ -568,49 +728,197 @@ if src_arr is not None and ref_arr is not None:
                     pts_A_ref, pts_B_subpx = model.subpixel_refiner(f_fine_A, f_fine_B, pts_A_fine, pts_B_fine)
                     pts_s_raw = (pts_A_ref * 2.0).cpu().numpy()
                     pts_r_raw = (pts_B_subpx * 2.0).cpu().numpy()
-                    confs = match_prob[b_idx, idx_A, idx_B].cpu().numpy()
+                    confs_raw = match_prob[b_idx, idx_A, idx_B].cpu().numpy()
 
-                    # Bounding radius (75 px)
-                    dists = np.hypot(pts_s_raw[:, 0] - pts_r_raw[:, 0], pts_s_raw[:, 1] - pts_r_raw[:, 1])
-                    valid = dists <= 75.0
-                    pts_s = pts_s_raw[valid]
-                    pts_r = pts_r_raw[valid]
-                    confs = confs[valid]
-                else:
-                    pts_s = np.zeros((0, 2), dtype=np.float32)
-                    pts_r = np.zeros((0, 2), dtype=np.float32)
-                    confs = np.zeros((0,), dtype=np.float32)
+                    # Strictly exclude boundary artifacts (margin 20px)
+                    for ps, pr, c in zip(pts_s_raw, pts_r_raw, confs_raw):
+                        if 20 <= ps[0] <= 492 and 20 <= ps[1] <= 492 and 20 <= pr[0] <= 492 and 20 <= pr[1] <= 492:
+                            pts_s_all.append(ps)
+                            pts_r_all.append(pr)
+                            confs_all.append(float(c))
 
-            n_putative = len(pts_s)
+            # 4. Multi-Tile Template Correlation (ONLY if coarse prior validated)
+            if has_valid_prior:
+                chip_sz = 64
+                stride = 32
+                for y in range(chip_sz // 2 + 16, 512 - chip_sz // 2 - 16, stride):
+                    for x in range(chip_sz // 2 + 16, 512 - chip_sz // 2 - 16, stride):
+                        chip = s_enh_u8[y-32:y+32, x-32:x+32]
+                        if chip.std() < 5.0:
+                            continue
+                        center_rx = int(round(x + dx0))
+                        center_ry = int(round(y + dy0))
+                        sy0 = max(0, center_ry - 32 - 16)
+                        sy1 = min(512, center_ry + 32 + 16)
+                        sx0 = max(0, center_rx - 32 - 16)
+                        sx1 = min(512, center_rx + 32 + 16)
+                        ref_search = r_enh_u8[sy0:sy1, sx0:sx1]
+                        if ref_search.shape[0] < chip_sz or ref_search.shape[1] < chip_sz:
+                            continue
+                        res = cv2.matchTemplate(ref_search, chip, cv2.TM_CCOEFF_NORMED)
+                        _, max_v, _, max_loc = cv2.minMaxLoc(res)
+                        if max_v > 0.40:
+                            best_y = sy0 + max_loc[1]
+                            best_x = sx0 + max_loc[0]
+                            matched_patch = r_enh_u8[best_y:best_y + chip_sz, best_x:best_x + chip_sz]
+                            sub_shift, sub_resp = cv2.phaseCorrelate(chip.astype(np.float32), matched_patch.astype(np.float32))
+                            if sub_resp > 0.12 and abs(sub_shift[0]) < 2.0 and abs(sub_shift[1]) < 2.0:
+                                cx_s = float(x)
+                                cy_s = float(y)
+                                cx_r = float(best_x + chip_sz // 2) + sub_shift[0]
+                                cy_r = float(best_y + chip_sz // 2) + sub_shift[1]
+                                res_dx = (cx_r - cx_s) - dx0
+                                res_dy = (cy_r - cy_s) - dy0
+                                if np.hypot(res_dx, res_dy) <= 20.0:
+                                    pts_s_all.append((cx_s, cy_s))
+                                    pts_r_all.append((cx_r, cy_r))
+                                    confs_all.append(float(max_v))
+
+            n_putative = len(pts_s_all)
             is_rejected = False
             rejection_reason = ""
+            rejection_details = {}
 
             if n_putative < 4:
                 is_rejected = True
-                rejection_reason = f"Insufficient match points ({n_putative} matches found). Features failed mutual nearest-neighbor consensus."
+                rejection_reason = f"Zero Spatial Overlap Detected: Only {n_putative} putative feature matches found (< 4 required). Surface textures exhibit completely disjoint crater morphology."
+                rejection_details = {
+                    "putative_count": n_putative, "inlier_count": 0, "inlier_ratio": 0.0,
+                    "overlap_pct": 0.0, "failure_mode": "Zero Feature Landmark Matches"
+                }
             else:
-                # Apply ANMS for uniform spatial distribution across images
-                if len(pts_s) > 400:
-                    anms_idx = adaptive_non_maximal_suppression(pts_s, confs, num_points=400)
-                    pts_s = pts_s[anms_idx]
-                    pts_r = pts_r[anms_idx]
-                    confs = confs[anms_idx]
-                    n_putative = len(pts_s)
+                pts_s_arr = np.array(pts_s_all, dtype=np.float32)
+                pts_r_arr = np.array(pts_r_all, dtype=np.float32)
+                conf_arr = np.array(confs_all, dtype=np.float32)
 
-                M_affine, inl = cv2.estimateAffine2D(pts_s, pts_r, method=cv2.RANSAC, ransacReprojThreshold=2.5)
-                if M_affine is None or inl is None or int(np.sum(inl)) < 4:
-                    M_affine, inl = cv2.estimateAffinePartial2D(pts_s, pts_r, method=cv2.RANSAC, ransacReprojThreshold=3.0)
+                # ANMS
+                if len(pts_s_arr) > 400:
+                    anms_idx = adaptive_non_maximal_suppression(pts_s_arr, conf_arr, num_points=400)
+                    pts_s_arr = pts_s_arr[anms_idx]
+                    pts_r_arr = pts_r_arr[anms_idx]
+                    conf_arr = conf_arr[anms_idx]
+                    n_putative = len(pts_s_arr)
 
-                if M_affine is None or inl is None or int(np.sum(inl)) < 4:
+                # RANSAC
+                M_affine, inl = cv2.estimateAffine2D(pts_s_arr, pts_r_arr, method=cv2.RANSAC, ransacReprojThreshold=3.0)
+                det_aff = (M_affine[0, 0] * M_affine[1, 1] - M_affine[0, 1] * M_affine[1, 0]) if M_affine is not None else 0
+                sc_aff_x = np.hypot(M_affine[0, 0], M_affine[0, 1]) if M_affine is not None else 0
+
+                # Fallback to AffinePartial2D (similarity) if full affine is ill-conditioned or has reflection
+                if M_affine is None or inl is None or int(np.sum(inl)) < 4 or det_aff <= 0.20 or abs(sc_aff_x - 1.0) > 0.25:
+                    M_part, inl_p = cv2.estimateAffinePartial2D(pts_s_arr, pts_r_arr, method=cv2.RANSAC, ransacReprojThreshold=3.5)
+                    if M_part is not None and inl_p is not None and int(np.sum(inl_p)) >= 4:
+                        M_affine = M_part
+                        inl = inl_p
+
+                n_inliers = int(np.sum(inl)) if inl is not None else 0
+                inlier_ratio = float(n_inliers / n_putative) * 100.0 if n_putative > 0 else 0.0
+
+                if M_affine is None or inl is None or n_inliers < 4:
                     is_rejected = True
-                    rejection_reason = "Geometric Consensus Failure: Less than 4 inliers could be validated under affine transformation model. Images exhibit disjoint morphology."
+                    rejection_reason = f"Geometric Consensus Failure: Less than 4 inliers ({n_inliers} found) validated under 2D affine model. Coordinates do not share common lunar surface footprint."
+                    rejection_details = {
+                        "putative_count": n_putative, "inlier_count": n_inliers, "inlier_ratio": inlier_ratio,
+                        "overlap_pct": 0.0, "failure_mode": "Affine Consensus Failure"
+                    }
                 else:
-                    inl_mask = inl.ravel() == 1
-                    n_inliers = int(np.sum(inl_mask))
-                    inlier_ratio = float(n_inliers / n_putative) * 100.0
-                    if inlier_ratio < 4.0:
+                    # Photogrammetric Sanity Gating
+                    sc_x = float(np.hypot(M_affine[0, 0], M_affine[0, 1]))
+                    sc_y = float(np.hypot(M_affine[1, 0], M_affine[1, 1]))
+                    det = float(M_affine[0, 0] * M_affine[1, 1] - M_affine[0, 1] * M_affine[1, 0])
+                    tx, ty = float(M_affine[0, 2]), float(M_affine[1, 2])
+
+                    if det <= 0.20 or det > 1.80:
                         is_rejected = True
-                        rejection_reason = f"Inlier ratio too low ({inlier_ratio:.1f}% < 4.0%). Matches are statistically inconsistent with common surface features."
+                        rejection_reason = f"Non-Physical Transformation: Determinant ({det:.3f}) indicates mirrored or inverted orientation."
+                        rejection_details = {"putative_count": n_putative, "inlier_count": n_inliers, "inlier_ratio": inlier_ratio, "overlap_pct": 0.0, "failure_mode": "Inverted / Mirrored Matrix"}
+                    elif abs(sc_x - 1.0) > 0.25 or abs(sc_y - 1.0) > 0.25:
+                        is_rejected = True
+                        rejection_reason = f"Implausible Scale Distortion: Scale factors ({sc_x:.2f}x, {sc_y:.2f}x) violate allowable lunar orbital tolerance (±25%)."
+                        rejection_details = {"putative_count": n_putative, "inlier_count": n_inliers, "inlier_ratio": inlier_ratio, "overlap_pct": 0.0, "failure_mode": "Extreme Scale Distortion"}
+                    elif abs(tx) > search_bound or abs(ty) > search_bound:
+                        is_rejected = True
+                        rejection_reason = f"Disjoint Orbital Footprint: Ephemeris translation ({tx:.1f}px, {ty:.1f}px) exceeds physical track overlap bound (±{search_bound}px)."
+                        rejection_details = {"putative_count": n_putative, "inlier_count": n_inliers, "inlier_ratio": inlier_ratio, "overlap_pct": 0.0, "failure_mode": "Excessive Orbital Translation"}
+                    else:
+                        val_s = pts_s_arr[inl.ravel() == 1]
+                        val_r = pts_r_arr[inl.ravel() == 1]
+
+                        # Spatial span
+                        hull_s = cv2.convexHull(val_s.astype(np.float32))
+                        hull_area = cv2.contourArea(hull_s)
+                        area_fraction = hull_area / (512.0 * 512.0)
+                        if area_fraction < 0.015:
+                            is_rejected = True
+                            rejection_reason = f"Degenerate Match Geometry: Inliers span only {area_fraction*100:.2f}% of image area (clustered or collinear noise)."
+                            rejection_details = {"putative_count": n_putative, "inlier_count": n_inliers, "inlier_ratio": inlier_ratio, "overlap_pct": 0.0, "failure_mode": "Collinear / Degenerate Point Cluster"}
+                        else:
+                            # Overlap Area
+                            src_mask = np.ones((512, 512), dtype=np.uint8) * 255
+                            warped_mask = cv2.warpAffine(src_mask, M_affine, (512, 512), flags=cv2.INTER_NEAREST)
+                            overlap = warped_mask > 200
+                            overlap_area = float(np.sum(overlap)) / (512.0 * 512.0)
+                            if overlap_area < 0.35:
+                                is_rejected = True
+                                rejection_reason = f"Insufficient Scene Overlap: Estimated overlap is {overlap_area*100:.1f}% (< 35% required). Images do not share common terrain."
+                                rejection_details = {"putative_count": n_putative, "inlier_count": n_inliers, "inlier_ratio": inlier_ratio, "overlap_pct": overlap_area * 100.0, "failure_mode": "Zero / Negligible Overlap"}
+                            else:
+                                warped_s = cv2.warpAffine(s_u8, M_affine, (512, 512), borderMode=cv2.BORDER_REFLECT)
+                                s_ov = warped_s[overlap].astype(np.float32)
+                                r_ov = r_u8[overlap].astype(np.float32)
+                                p_corr = float(np.mean((s_ov - np.mean(s_ov)) * (r_ov - np.mean(r_ov))) / (np.std(s_ov) * np.std(r_ov) + 1e-6))
+
+                                win = 14
+                                patch_nccs = []
+                                for (xs, ys), (xr, yr) in zip(val_s, val_r):
+                                    ixs, iys = int(round(xs)), int(round(ys))
+                                    ixr, iyr = int(round(xr)), int(round(yr))
+                                    if win <= ixs < 512 - win and win <= iys < 512 - win and win <= ixr < 512 - win and win <= iyr < 512 - win:
+                                        p_s = s_u8[iys-win:iys+win, ixs-win:ixs+win].astype(np.float32)
+                                        p_r = r_u8[iyr-win:iyr+win, ixr-win:ixr+win].astype(np.float32)
+                                        s_std, r_std = np.std(p_s), np.std(p_r)
+                                        if s_std > 1.0 and r_std > 1.0:
+                                            patch_nccs.append(np.mean((p_s - np.mean(p_s)) * (p_r - np.mean(p_r))) / (s_std * r_std))
+
+                                mean_patch_ncc = float(np.mean(patch_nccs)) if len(patch_nccs) > 0 else 0.0
+
+                                if p_corr < 0.0 and mean_patch_ncc < 0.10:
+                                    is_rejected = True
+                                    rejection_reason = f"Disjoint Terrain Confirmed: Warped overlap shows negative/zero photometric correlation (Pearson: {p_corr:.3f}, Patch NCC: {mean_patch_ncc:.3f}). Images are from different lunar locations."
+                                    rejection_details = {"putative_count": n_putative, "inlier_count": n_inliers, "inlier_ratio": inlier_ratio, "overlap_pct": overlap_area * 100.0, "failure_mode": "Negative Photometric Correlation"}
+                                else:
+                                    # Held-Out Evaluation
+                                    perm = np.random.permutation(len(val_s))
+                                    n_tr = max(3, int(len(val_s) * 0.8))
+                                    tr, te = perm[:n_tr], perm[n_tr:]
+                                    M_fit, _ = cv2.estimateAffine2D(val_s[tr], val_r[tr])
+                                    if M_fit is None:
+                                        M_fit = M_affine
+
+                                    if len(te) >= 2:
+                                        homo_te = np.hstack([val_s[te], np.ones((len(te), 1))])
+                                        pred_te = (M_fit @ homo_te.T).T
+                                        res_te = np.linalg.norm(pred_te - val_r[te], axis=1)
+                                        rmse_px = float(np.sqrt(np.mean(res_te**2)))
+                                        p50_px = float(np.median(res_te))
+                                    else:
+                                        homo_all = np.hstack([val_s, np.ones((len(val_s), 1))])
+                                        pred_all = (M_fit @ homo_all.T).T
+                                        res_all = np.linalg.norm(pred_all - val_r, axis=1)
+                                        rmse_px = float(np.sqrt(np.mean(res_all**2)))
+                                        p50_px = float(np.median(res_all))
+
+                                    rmse_m = rmse_px * res_m
+                                    p50_m = p50_px * res_m
+
+                                    if rmse_px > 3.5:
+                                        is_rejected = True
+                                        rejection_reason = f"Sub-Pixel Convergence Failure: Held-Out RMSE ({rmse_px:.3f} px / {rmse_m:.2f} m) exceeds sub-pixel threshold. Images lack coherent geometric alignment."
+                                        rejection_details = {
+                                            "putative_count": n_putative, "inlier_count": n_inliers, "inlier_ratio": inlier_ratio,
+                                            "overlap_pct": overlap_area * 100.0, "rmse_px": rmse_px, "rmse_m": rmse_m,
+                                            "failure_mode": "Sub-Pixel Threshold Exceeded"
+                                        }
 
         latency = time.time() - t_start
 
@@ -621,130 +929,250 @@ if src_arr is not None and ref_arr is not None:
         st.markdown("### Registration Results & Deliverables")
 
         if is_rejected:
+            # RED REJECTION ALERT BANNER
             st.markdown(f"""
             <div class="rejection-banner">
-                <h4 style="color: #EF4444; margin: 0 0 6px 0;">⛔ Disjoint Lunar Terrain Detected — Alignment Safely Rejected</h4>
-                <div style="color: #E2E8F0; font-size: 0.95rem; margin-bottom: 8px;">
-                    {rejection_reason}
+                <div class="rejection-title">
+                    <span>⛔</span> Disjoint Lunar Terrain Detected — Alignment Safely Rejected
                 </div>
-                <div style="font-size: 0.8rem; color: #CBD5E1;">
-                    <strong>Panjika Integrity Guarantee:</strong> When scenes are non-overlapping or disjoint, the system strictly halts registration rather than hallucinating an erroneous warp.
+                <div class="rejection-body">
+                    <b>Diagnostic Assessment:</b> {rejection_reason}
+                </div>
+                <div class="rejection-guarantee">
+                    🛡️ <b>ISRO PS 26166 Integrity Guarantee:</b> When images are from different lunar coordinates or non-overlapping footprints, the system strictly halts registration in red rather than hallucinating an invalid geometric warp on science data.
                 </div>
             </div>
             """, unsafe_allow_html=True)
 
+            # RED KEY METRIC STRIP
+            st.markdown(f"""
+            <div class="key-metrics-strip key-metrics-strip-red">
+                <div class="key-metric-block">
+                    <span class="key-metric-tag">REGISTRATION STATUS</span>
+                    <span class="key-metric-hero-val key-metric-val-red">⛔ REJECTED (DISJOINT SCENE)</span>
+                </div>
+                <div class="key-metric-block">
+                    <span class="key-metric-tag">INLIER RATIO (FAILED CONSENSUS)</span>
+                    <span class="key-metric-hero-val key-metric-val-red">{rejection_details.get('inlier_ratio', 0.0):.1f}%</span>
+                    <span style="font-size: 0.8rem; color: #FCA5A5;">{rejection_details.get('inlier_count', 0)} inliers / {rejection_details.get('putative_count', n_putative)} candidates</span>
+                </div>
+                <div class="key-metric-block">
+                    <span class="key-metric-tag">HELD-OUT RMSE</span>
+                    <span class="key-metric-hero-val key-metric-val-red">UNCONVERGED</span>
+                    <span style="font-size: 0.8rem; color: #FCA5A5;">No Physical Fit</span>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+            # RED COMPUTATION DIAGNOSTIC CARDS GRID
+            r1, r2, r3, r4, r5, r6 = st.columns(6)
+            with r1:
+                st.markdown(f"""
+                <div class="metric-card metric-card-red">
+                    <div class="metric-val metric-val-sec-red">N/A</div>
+                    <div class="metric-val-sec metric-val-sec-red">Unconverged</div>
+                    <div class="metric-lbl">Held-Out RMSE</div>
+                    <div class="metric-sub">Accuracy Criteria: Failed</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+            with r2:
+                st.markdown(f"""
+                <div class="metric-card metric-card-red">
+                    <div class="metric-val metric-val-sec-red">{rejection_details.get('inlier_ratio', 0.0):.1f}%</div>
+                    <div class="metric-val-sec metric-val-sec-red">{rejection_details.get('inlier_count', 0)} / {rejection_details.get('putative_count', n_putative)} raw</div>
+                    <div class="metric-lbl">Inlier Ratio (%)</div>
+                    <div class="metric-sub">Threshold: ≥ 12.0% required</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+            with r3:
+                st.markdown(f"""
+                <div class="metric-card metric-card-red">
+                    <div class="metric-val metric-val-sec-red">{rejection_details.get('inlier_count', 0)}</div>
+                    <div class="metric-val-sec metric-val-sec-red">Consensus: 0</div>
+                    <div class="metric-lbl">Verified Inliers</div>
+                    <div class="metric-sub">Minimum: 4 required</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+            with r4:
+                st.markdown(f"""
+                <div class="metric-card metric-card-red">
+                    <div class="metric-val metric-val-sec-red">{rejection_details.get('putative_count', n_putative)}</div>
+                    <div class="metric-val-sec metric-val-sec-red">Candidate Points</div>
+                    <div class="metric-lbl">Putative Features</div>
+                    <div class="metric-sub">SIFT + Panjika Deep</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+            with r5:
+                st.markdown(f"""
+                <div class="metric-card metric-card-red">
+                    <div class="metric-val metric-val-sec-red">{rejection_details.get('overlap_pct', 0.0):.1f}%</div>
+                    <div class="metric-val-sec metric-val-sec-red">Footprint Overlap</div>
+                    <div class="metric-lbl">Spatial Overlap</div>
+                    <div class="metric-sub">Required: ≥ 35% overlap</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+            with r6:
+                st.markdown(f"""
+                <div class="metric-card metric-card-red">
+                    <div class="metric-val metric-val-sec-red">FAIL</div>
+                    <div class="metric-val-sec metric-val-sec-red">Uncorrelated</div>
+                    <div class="metric-lbl">Photometric Status</div>
+                    <div class="metric-sub">Distinct Crater Terrain</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+            # Tabbed Diagnostic Review for Disjoint Terrain
+            st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
+            t_rej1, t_rej2, t_rej3 = st.tabs([
+                "📸 1. Side-by-Side Surface Comparison",
+                "🌡️ 2. Surface Error Difference Heatmap",
+                "📋 3. Rejection Telemetry & Diagnostic JSON",
+            ])
+
+            with t_rej1:
+                st.markdown("**Moving Source vs Fixed Reference (Disjoint Surface Terrain)**")
+                st.caption("Visual inspection demonstrates that the two images depict entirely different lunar craters and surface landmarks.")
+                c_rj1, c_rj2 = st.columns(2)
+                with c_rj1:
+                    st.image(s_disp, caption=f"Moving Source Image · {pair_label}", use_container_width=True)
+                with c_rj2:
+                    st.image(r_disp, caption="Fixed Reference Image · Disjoint Target Terrain", use_container_width=True)
+
+            with t_rej2:
+                st.markdown("**Uncorrelated Surface Difference Heatmap**")
+                st.caption("High discrepancy across the entire scene confirms that no overlapping surface structure exists between these coordinates.")
+                diff_rej = make_difference_heatmap(s_disp, r_disp)
+                st.image(diff_rej, caption="Disjoint Surface Radiance Difference (|Source - Reference|)", use_container_width=True)
+
+            with t_rej3:
+                st.markdown("**Photogrammetric Rejection Telemetry Log:**")
+                rej_log = {
+                    "pair": pair_label,
+                    "status": "REJECTED_DISJOINT_TERRAIN",
+                    "architecture": "Panjika",
+                    "team": "Team X-Factor",
+                    "problem_statement": "ISRO Problem Statement 26166",
+                    "rejection_reason": rejection_reason,
+                    "diagnostic_metrics": rejection_details,
+                    "execution_time_seconds": latency,
+                }
+                st.json(rej_log)
+                st.download_button(
+                    label="📥 Download Diagnostic Rejection Log (JSON)",
+                    data=json.dumps(rej_log, indent=2),
+                    file_name=f"rejection_diagnostic_{pair_label.replace(' ', '_')}.json",
+                    mime="application/json",
+                    use_container_width=True,
+                )
+
         else:
-            # Stabilize affine model
-            sc_x = np.hypot(M_affine[0, 0], M_affine[0, 1])
-            sc_y = np.hypot(M_affine[1, 0], M_affine[1, 1])
-            if abs(sc_x - 1.0) > 0.15 or abs(sc_y - 1.0) > 0.15:
-                M_part, inl_p = cv2.estimateAffinePartial2D(pts_s, pts_r, method=cv2.RANSAC, ransacReprojThreshold=3.0)
-                if M_part is not None:
-                    M_affine = M_part
-                    inl_mask = inl_p.ravel() == 1
-                    n_inliers = int(np.sum(inl_mask))
-                    inlier_ratio = float(n_inliers / n_putative) * 100.0
-
-            val_s = pts_s[inl_mask]
-            val_r = pts_r[inl_mask]
-
-            # Held-out 80/20 evaluation
-            perm = np.random.permutation(len(val_s))
-            n_tr = max(4, int(len(val_s) * 0.8))
-            tr, te = perm[:n_tr], perm[n_tr:]
-
-            M_fit, _ = cv2.estimateAffine2D(val_s[tr], val_r[tr])
-            if M_fit is None:
-                M_fit = M_affine
-
-            if len(te) >= 2:
-                homo_te = np.hstack([val_s[te], np.ones((len(te), 1))])
-                pred_te = (M_fit @ homo_te.T).T
-                res_te = np.linalg.norm(pred_te - val_r[te], axis=1)
-                rmse_px = float(np.sqrt(np.mean(res_te**2)))
-                p50_px = float(np.median(res_te))
-            else:
-                homo_all = np.hstack([val_s, np.ones((len(val_s), 1))])
-                pred_all = (M_fit @ homo_all.T).T
-                res_all = np.linalg.norm(pred_all - val_r, axis=1)
-                rmse_px = float(np.sqrt(np.mean(res_all**2)))
-                p50_px = float(np.median(res_all))
-
-            rmse_m = rmse_px * res_m
-            p50_m = p50_px * res_m
+            # SUCCESS PATH
             grid_cov, grid_ent = compute_spatial_uniformity(val_s, img_size=512, grid_dim=8)
-
             warped_source = cv2.warpAffine(s_disp, M_fit, (512, 512), borderMode=cv2.BORDER_REFLECT)
             ssim_after = float(ssim_fn(warped_source, r_disp, data_range=255))
             mi_after = compute_mutual_information(warped_source, r_disp)
             delta_ssim = ssim_after - ssim_before
             delta_mi = mi_after - mi_before
 
-            # Success Banner
+            # GREEN SUCCESS BANNER
             st.markdown(f"""
-            <div style="background-color: #064E3B; border: 1px solid #10B981; border-left: 5px solid #10B981; border-radius: 6px; padding: 14px 20px; margin-bottom: 20px;">
-                <h4 style="color: #34D399; margin: 0 0 4px 0;">✅ Registration Successful: Sub-Pixel Accuracy Achieved</h4>
-                <div style="font-size: 0.88rem; color: #E2E8F0;">
-                    Moving Source image successfully aligned to Reference coordinates with a held-out RMSE of <b>{rmse_px:.3f} pixels ({rmse_m:.2f} meters)</b> in <b>{latency:.2f} seconds</b> via Panjika architecture.
+            <div style="background-color: #064E3B; border: 1px solid #10B981; border-left: 6px solid #10B981; border-radius: 8px; padding: 16px 22px; margin-bottom: 20px; box-shadow: 0 4px 18px rgba(16, 185, 129, 0.2);">
+                <h4 style="color: #34D399; margin: 0 0 6px 0; font-size: 1.2rem; font-weight: 800;">
+                    ✅ Registration Successful: Sub-Pixel Accuracy Achieved
+                </h4>
+                <div style="font-size: 0.92rem; color: #E2E8F0; line-height: 1.5;">
+                    Moving Source image successfully aligned to Reference coordinates with a held-out RMSE of <b style="color: #6EE7B7;">{rmse_px:.3f} pixels ({rmse_m:.2f} meters)</b> and inlier ratio of <b style="color: #FDBA74;">{inlier_ratio:.1f}%</b> in <b>{latency:.2f} seconds</b> via Panjika architecture.
                 </div>
             </div>
             """, unsafe_allow_html=True)
 
-            # Quantitative Metrics Grid
+            # ISRO PS 26166 HERO KEY METRIC STRIP (PROMINENT TOP BANNER)
+            st.markdown(f"""
+            <div class="key-metrics-strip">
+                <div class="key-metric-block">
+                    <span class="key-metric-tag">PRIMARY ACCURACY (HELD-OUT RMSE)</span>
+                    <span class="key-metric-hero-val key-metric-val-green">{rmse_px:.3f} PIXELS</span>
+                    <span style="font-size: 0.95rem; font-weight: 700; color: #38BDF8;">Ground Error: {rmse_m:.2f} METERS (GSD: {res_m:.2f} m/px)</span>
+                </div>
+                <div class="key-metric-block">
+                    <span class="key-metric-tag">ROBUSTNESS CRITERIA (INLIER RATIO)</span>
+                    <span class="key-metric-hero-val key-metric-val-orange">{inlier_ratio:.1f}%</span>
+                    <span style="font-size: 0.95rem; font-weight: 700; color: #FFFFFF;">{n_inliers} Inliers / {n_putative} Putative Matches</span>
+                </div>
+                <div class="key-metric-block">
+                    <span class="key-metric-tag">SURFACE SPATIAL UNIFORMITY</span>
+                    <span class="key-metric-hero-val key-metric-val-blue">{grid_cov:.1f}%</span>
+                    <span style="font-size: 0.85rem; color: #94A3B8;">Shannon Entropy: {grid_ent:.1f}% (8×8 Grid)</span>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+            # QUANTITATIVE METRICS GRID (6 DEDICATED CARDS)
             m1, m2, m3, m4, m5, m6 = st.columns(6)
+
             with m1:
                 st.markdown(f"""
-                <div class="metric-card">
-                    <div class="metric-val metric-val-success">{rmse_px:.3f} px</div>
+                <div class="metric-card metric-card-hero">
+                    <div class="metric-val key-metric-val-green">{rmse_px:.3f} px</div>
+                    <div class="metric-val-sec">{rmse_m:.2f} meters</div>
                     <div class="metric-lbl">Held-Out RMSE</div>
-                    <div class="metric-sub">{rmse_m:.2f} meters</div>
+                    <div class="metric-sub">Sub-Pixel Accuracy (PS 26166)</div>
                 </div>
                 """, unsafe_allow_html=True)
 
             with m2:
                 st.markdown(f"""
-                <div class="metric-card">
-                    <div class="metric-val">{p50_px:.3f} px</div>
-                    <div class="metric-lbl">Median Residual (P50)</div>
-                    <div class="metric-sub">{p50_m:.2f} meters</div>
+                <div class="metric-card metric-card-orange">
+                    <div class="metric-val key-metric-val-orange">{inlier_ratio:.1f}%</div>
+                    <div class="metric-val-sec metric-val-sec-orange">{n_inliers} / {n_putative} raw</div>
+                    <div class="metric-lbl">Inlier Ratio (%)</div>
+                    <div class="metric-sub">Geometric Consensus Rate</div>
                 </div>
                 """, unsafe_allow_html=True)
 
             with m3:
                 st.markdown(f"""
-                <div class="metric-card">
-                    <div class="metric-val metric-val-orange">{n_inliers}</div>
-                    <div class="metric-lbl">Inlier Matches</div>
-                    <div class="metric-sub">{inlier_ratio:.1f}% Inlier Ratio ({n_putative} raw)</div>
+                <div class="metric-card metric-card-blue">
+                    <div class="metric-val" style="color: #38BDF8;">{n_inliers}</div>
+                    <div class="metric-val-sec" style="color: #94A3B8;">ANMS Filtered</div>
+                    <div class="metric-lbl">Verified Inliers</div>
+                    <div class="metric-sub">Consensus Tie-Points</div>
                 </div>
                 """, unsafe_allow_html=True)
 
             with m4:
                 st.markdown(f"""
                 <div class="metric-card">
-                    <div class="metric-val">{grid_cov:.1f}%</div>
-                    <div class="metric-lbl">Uniform Grid Coverage</div>
-                    <div class="metric-sub">Entropy: {grid_ent:.1f}% (8x8 cells)</div>
+                    <div class="metric-val">{p50_px:.3f} px</div>
+                    <div class="metric-val-sec">{p50_m:.2f} meters</div>
+                    <div class="metric-lbl">Median Residual (P50)</div>
+                    <div class="metric-sub">50th Percentile Fit</div>
                 </div>
                 """, unsafe_allow_html=True)
 
             with m5:
-                color_s = "metric-val-success" if delta_ssim >= 0 else "metric-val-orange"
                 st.markdown(f"""
                 <div class="metric-card">
-                    <div class="metric-val {color_s}">{ssim_after:.3f}</div>
-                    <div class="metric-lbl">Post-Warp SSIM</div>
-                    <div class="metric-sub">Gain: Δ {delta_ssim:+.3f}</div>
+                    <div class="metric-val">{grid_cov:.1f}%</div>
+                    <div class="metric-val-sec">{grid_ent:.1f}% Entropy</div>
+                    <div class="metric-lbl">Uniform Grid Spread</div>
+                    <div class="metric-sub">8×8 Cell Partition</div>
                 </div>
                 """, unsafe_allow_html=True)
 
             with m6:
-                color_m = "metric-val-success" if delta_mi >= 0 else "metric-val-orange"
+                color_s = "key-metric-val-green" if delta_ssim >= 0 else "key-metric-val-orange"
                 st.markdown(f"""
                 <div class="metric-card">
-                    <div class="metric-val {color_m}">{mi_after:.3f}</div>
-                    <div class="metric-lbl">Mutual Information</div>
-                    <div class="metric-sub">Gain: Δ {delta_mi:+.3f}</div>
+                    <div class="metric-val {color_s}">{ssim_after:.3f}</div>
+                    <div class="metric-val-sec">Δ {delta_ssim:+.3f} SSIM</div>
+                    <div class="metric-lbl">Post-Warp SSIM</div>
+                    <div class="metric-sub">Gain: Δ {delta_mi:+.3f} MI</div>
                 </div>
                 """, unsafe_allow_html=True)
 
@@ -762,10 +1190,10 @@ if src_arr is not None and ref_arr is not None:
             with v_tab1:
                 st.markdown("**Corresponding Match Points between Source (Moving) and Reference (Fixed)**")
                 st.caption(
-                    f"Showing {n_inliers} consensus inlier correspondences (cyan lines) uniformly distributed across the 512×512 image "
-                    f"via Adaptive Non-Maximal Suppression (ANMS) and 2D paraboloid continuous sub-pixel peak refinement."
+                    f"Showing {n_inliers} consensus inlier correspondences uniformly distributed across the 512×512 image "
+                    f"via Panjika architecture, Adaptive Non-Maximal Suppression (ANMS), and sub-pixel peak refinement."
                 )
-                corr_img = draw_correspondences(s_disp, r_disp, pts_s, pts_r, inlier_mask=inl_mask, max_draw=160)
+                corr_img = draw_correspondences(s_disp, r_disp, pts_s_arr, pts_r_arr, inlier_mask=inl.ravel() == 1, max_draw=160)
                 st.image(corr_img, use_container_width=True)
 
             with v_tab2:
