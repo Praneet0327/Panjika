@@ -26,6 +26,11 @@ import cv2
 from skimage.metrics import structural_similarity as ssim_fn
 from torch.utils.data import DataLoader
 
+_moonx_dir = Path(__file__).resolve().parent.parent
+_repo_root = _moonx_dir.parent
+if str(_repo_root) not in sys.path:
+    sys.path.insert(0, str(_repo_root))
+
 from MoonX.data.xfactor_dataset import XFactorDataset
 from MoonX.models.selen_loftr_xfactor import SelenLoFTR_X
 from MoonX.core.anms import adaptive_non_maximal_suppression
@@ -44,7 +49,7 @@ def compute_mutual_information(img1: np.ndarray, img2: np.ndarray, bins: int = 6
     return float(np.sum(pxy[nzs] * np.log2(pxy[nzs] / px_py[nzs])))
 
 
-def compute_spatial_uniformity(pts: np.ndarray, img_size: int = 512, grid_dim: int = 8) -> Tuple[float, float]:
+def compute_spatial_uniformity(pts: np.ndarray, img_shape: Tuple[int, int] = (512, 512), grid_dim: int = 8) -> Tuple[float, float]:
     """
     Computes spatial distribution uniformity of match points across an 8x8 grid (64 cells).
     Returns:
@@ -54,13 +59,15 @@ def compute_spatial_uniformity(pts: np.ndarray, img_size: int = 512, grid_dim: i
     if len(pts) == 0:
         return 0.0, 0.0
 
-    cell_size = img_size / float(grid_dim)
+    h, w = img_shape[:2]
+    cell_w = max(1e-6, w / float(grid_dim))
+    cell_h = max(1e-6, h / float(grid_dim))
     grid_counts = np.zeros((grid_dim, grid_dim), dtype=int)
 
     for pt in pts:
         x, y = pt[0], pt[1]
-        gx = min(max(int(x // cell_size), 0), grid_dim - 1)
-        gy = min(max(int(y // cell_size), 0), grid_dim - 1)
+        gx = min(max(int(x // cell_w), 0), grid_dim - 1)
+        gy = min(max(int(y // cell_h), 0), grid_dim - 1)
         grid_counts[gy, gx] += 1
 
     total_cells = grid_dim * grid_dim
@@ -85,11 +92,22 @@ def evaluate_single_pair(
     anms_points: int = 500,
 ) -> Dict[str, Any]:
     """
-    Runs GPU inference and photogrammetric evaluation on a single 512x512 lunar pair.
+    Runs GPU inference and photogrammetric evaluation on a single lunar pair supporting native variable resolutions.
     """
-    source_t = sample["source"].unsqueeze(0).to(device)
-    ref_t = sample["reference"].unsqueeze(0).to(device)
-    ephem_t = sample["ephemeris"].unsqueeze(0).to(device)
+    source_t = sample["source"]
+    ref_t = sample["reference"]
+    ephem_t = sample["ephemeris"]
+
+    if source_t.dim() == 3:
+        source_t = source_t.unsqueeze(0)
+    if ref_t.dim() == 3:
+        ref_t = ref_t.unsqueeze(0)
+    if ephem_t.dim() == 1:
+        ephem_t = ephem_t.unsqueeze(0)
+
+    source_t = source_t.to(device)
+    ref_t = ref_t.to(device)
+    ephem_t = ephem_t.to(device)
 
     with torch.no_grad():
         out = model(source_t, ref_t, ephem_t)
@@ -98,6 +116,21 @@ def evaluate_single_pair(
     pts_r = out["pts_B"].cpu().numpy()
     conf = out["confidence"].cpu().numpy()
 
+    # Map back from padding if pad_src/pad_ref were applied
+    pad_s = sample.get("pad_src", (0, 0, 0, 0))
+    pad_r = sample.get("pad_ref", (0, 0, 0, 0))
+
+    if isinstance(pad_s, torch.Tensor):
+        pad_s = pad_s.numpy()
+    if isinstance(pad_r, torch.Tensor):
+        pad_r = pad_r.numpy()
+
+    if len(pts_s) > 0:
+        pts_s[:, 0] -= pad_s[1] # left
+        pts_s[:, 1] -= pad_s[0] # top
+        pts_r[:, 0] -= pad_r[1] # left
+        pts_r[:, 1] -= pad_r[0] # top
+
     n_putative = len(pts_s)
     pair_dir = sample["pair_dir"]
     sensor_pair = sample["sensor_pair"]
@@ -105,15 +138,27 @@ def evaluate_single_pair(
     res_s = sample["source_res_m"]
     res_r = sample["ref_res_m"]
 
-    raw_s = sample["source_raw"].cpu().numpy().astype(np.float32)
-    raw_r = sample["ref_raw"].cpu().numpy().astype(np.float32)
+    raw_s = sample["source_raw"]
+    raw_r = sample["ref_raw"]
+    if isinstance(raw_s, torch.Tensor):
+        raw_s = raw_s.cpu().numpy()
+    if isinstance(raw_r, torch.Tensor):
+        raw_r = raw_r.cpu().numpy()
+
+    raw_s = raw_s.astype(np.float32)
+    raw_r = raw_r.astype(np.float32)
+
+    h_s, w_s = raw_s.shape[:2]
+    h_r, w_r = raw_r.shape[:2]
 
     # Normalize raw images for visual metrics
     raw_s_u8 = cv2.normalize(raw_s, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
     raw_r_u8 = cv2.normalize(raw_r, None, 0, 255, cv2.NORM_MINMAX).astype(np.uint8)
 
-    mi_before = compute_mutual_information(raw_s_u8, raw_r_u8)
-    ssim_before = float(ssim_fn(raw_s_u8, raw_r_u8, data_range=255))
+    # Pre-registration alignment for SSIM/MI baseline comparison
+    raw_s_res_for_baseline = cv2.resize(raw_s_u8, (w_r, h_r), interpolation=cv2.INTER_LINEAR)
+    mi_before = compute_mutual_information(raw_s_res_for_baseline, raw_r_u8)
+    ssim_before = float(ssim_fn(raw_s_res_for_baseline, raw_r_u8, data_range=255))
 
     if n_putative < 4:
         return {
@@ -218,11 +263,11 @@ def evaluate_single_pair(
     p90_px = float(np.percentile(res_test, 90))
     subpixel_pct = float(np.mean(res_test <= 0.5) * 100.0)
 
-    # Spatial uniformity across 512x512
-    grid_cov, spat_entropy = compute_spatial_uniformity(pts_s_in, img_size=512, grid_dim=8)
+    # Spatial uniformity across native source shape
+    grid_cov, spat_entropy = compute_spatial_uniformity(pts_s_in, img_shape=(h_s, w_s), grid_dim=8)
 
-    # Warp registered source image product
-    warped_s = cv2.warpAffine(raw_s_u8, M_fit, (512, 512), borderMode=cv2.BORDER_REFLECT)
+    # Warp registered source image into reference frame
+    warped_s = cv2.warpAffine(raw_s_u8, M_fit, (w_r, h_r), borderMode=cv2.BORDER_REFLECT)
     mi_after = compute_mutual_information(warped_s, raw_r_u8)
     ssim_after = float(ssim_fn(warped_s, raw_r_u8, data_range=255))
 

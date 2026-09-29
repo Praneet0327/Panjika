@@ -24,15 +24,15 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from MoonX.data.xfactor_dataset import XFactorDataset
+from MoonX.data.xfactor_dataset import XFactorDataset, collate_variable_resolution
 from MoonX.models.selen_loftr_xfactor import SelenLoFTR_X
 
 
 def generate_gpu_perturbation(
     img_tensor: torch.Tensor,
-    max_rot_deg: float = 6.0,
-    max_scale_diff: float = 0.04,
-    max_trans_norm: float = 0.05,
+    max_rot_deg: float = 12.0,
+    max_scale_diff: float = 0.25,
+    max_trans_norm: float = 0.08,
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """
     Pure GPU in-VRAM realistic lunar perturbation.
@@ -177,8 +177,8 @@ def train_xfactor_model(
     train_dataset = XFactorDataset(split="train")
     val_dataset = XFactorDataset(split="val")
 
-    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, drop_last=True)
-    val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
+    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, drop_last=True, collate_fn=collate_variable_resolution)
+    val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False, collate_fn=collate_variable_resolution)
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-6)

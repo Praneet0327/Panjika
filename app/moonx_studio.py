@@ -24,9 +24,8 @@ import streamlit.components.v1 as components
 _current_dir = Path(__file__).resolve().parent
 _moonx_dir = _current_dir.parent
 _repo_root = _moonx_dir.parent
-for p in [str(_repo_root), str(_moonx_dir)]:
-    if p not in sys.path:
-        sys.path.insert(0, p)
+if str(_repo_root) not in sys.path:
+    sys.path.insert(0, str(_repo_root))
 
 # Smart launcher wrapper: checks if already running on port 8501
 try:
