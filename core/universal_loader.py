@@ -133,50 +133,75 @@ class UniversalLunarProduct:
                             elif "band" in ax_name:
                                 self.bands = ax_elem
 
-            self.product_id = data.get("logical_identifier", data.get("title", self.root_dir.name))
-            self.start_time = data.get("start_date_time", "")
+            self.product_id = data.get("logical_identifier", data.get("title", data.get("job_id", self.root_dir.name)))
+            self.start_time = data.get("start_date_time", data.get("start_time_utc", ""))
             
             # Resolution
-            if "pixel_resolution" in data:
-                self.resolution_m = float(data["pixel_resolution"])
+            res_val = data.get("pixel_resolution") or data.get("resolution_in_meter")
+            if res_val:
+                self.resolution_m = float(res_val)
             
             # Solar ephemeris
-            if "sun_azimuth" in data:
-                self.sun_azimuth_deg = float(data["sun_azimuth"])
-            if "sun_elevation" in data:
-                self.sun_elevation_deg = float(data["sun_elevation"])
-            if "solar_incidence" in data:
-                self.solar_incidence_deg = float(data["solar_incidence"])
+            az_val = data.get("sun_azimuth") or data.get("sun_azimuth_in_degree") or data.get("solar_azimuth")
+            if az_val:
+                self.sun_azimuth_deg = float(az_val)
+            el_val = data.get("sun_elevation") or data.get("sun_elevation_in_degree") or data.get("solar_elevation")
+            if el_val:
+                self.sun_elevation_deg = float(el_val)
+            inc_val = data.get("solar_incidence") or data.get("solar_incidence_angle_in_degree") or data.get("incidence_angle")
+            if inc_val:
+                self.solar_incidence_deg = float(inc_val)
             else:
-                self.solar_incidence_deg = 90.0 - self.sun_elevation_deg
+                self.solar_incidence_deg = max(0.0, 90.0 - self.sun_elevation_deg)
 
             # Coordinates — use ALL four corners to get true bounding box.
-            # For ascending orbits, left/right sides can be east/west-swapped.
-            ul_lat = float(data.get("upper_left_latitude", -90.0))
-            ll_lat = float(data.get("lower_left_latitude", -90.0))
-            ur_lat = float(data.get("upper_right_latitude", -90.0))
-            lr_lat = float(data.get("lower_right_latitude", -90.0))
-            ul_lon = float(data.get("upper_left_longitude", 0.0))
-            ur_lon = float(data.get("upper_right_longitude", 360.0))
-            lr_lon = float(data.get("lower_right_longitude", 360.0))
-            ll_lon = float(data.get("lower_left_longitude", 0.0))
+            ul_lat = float(data.get("upper_left_latitude") or data.get("topleft_latitude") or data.get("topleft_latitude_refined", -90.0))
+            ll_lat = float(data.get("lower_left_latitude") or data.get("bottomleft_latitude") or data.get("bottomleft_latitude_refined", -90.0))
+            ur_lat = float(data.get("upper_right_latitude") or data.get("topright_latitude") or data.get("topright_latitude_refined", -90.0))
+            lr_lat = float(data.get("lower_right_latitude") or data.get("bottomright_latitude") or data.get("bottomright_latitude_refined", -90.0))
+            ul_lon = float(data.get("upper_left_longitude") or data.get("topleft_longitude") or data.get("topleft_longitude_refined", 0.0))
+            ur_lon = float(data.get("upper_right_longitude") or data.get("topright_longitude") or data.get("topright_longitude_refined", 360.0))
+            lr_lon = float(data.get("lower_right_longitude") or data.get("bottomright_longitude") or data.get("bottomright_longitude_refined", 360.0))
+            ll_lon = float(data.get("lower_left_longitude") or data.get("bottomleft_longitude") or data.get("bottomleft_longitude_refined", 0.0))
 
             all_lats = [ul_lat, ll_lat, ur_lat, lr_lat]
             all_lons = [ul_lon, ur_lon, lr_lon, ll_lon]
             self.lat_bounds = [min(all_lats), max(all_lats)]
             self.lon_bounds = [min(all_lons), max(all_lons)]
 
-            # Store individual corners for projective homography
+            # Store individual corners
             self.corners = {
                 "upper_left": (ul_lat, ul_lon),
                 "upper_right": (ur_lat, ur_lon),
                 "lower_right": (lr_lat, lr_lon),
                 "lower_left": (ll_lat, ll_lon),
+                "UL": (ul_lat, ul_lon),
+                "UR": (ur_lat, ur_lon),
+                "LR": (lr_lat, lr_lon),
+                "LL": (ll_lat, ll_lon),
             }
 
+            # Store Cartesian Easting/Northing meters if available
+            ul_en_x = data.get("topleft_longitude_en") or data.get("topleft_longitude_refined_en")
+            ul_en_y = data.get("topleft_latitude_en") or data.get("topleft_latitude_refined_en")
+            ur_en_x = data.get("topright_longitude_en") or data.get("topright_longitude_refined_en")
+            ur_en_y = data.get("topright_latitude_en") or data.get("topright_latitude_refined_en")
+            lr_en_x = data.get("bottomright_longitude_en") or data.get("bottomright_longitude_refined_en")
+            lr_en_y = data.get("bottomright_latitude_en") or data.get("bottomright_latitude_refined_en")
+            ll_en_x = data.get("bottomleft_longitude_en") or data.get("bottomleft_longitude_refined_en")
+            ll_en_y = data.get("bottomleft_latitude_en") or data.get("bottomleft_latitude_refined_en")
+            if ul_en_x and ul_en_y and ur_en_x and ur_en_y and lr_en_x and lr_en_y and ll_en_x and ll_en_y:
+                self.cartesian_corners = {
+                    "UL": (float(ul_en_y), float(ul_en_x)),
+                    "UR": (float(ur_en_y), float(ur_en_x)),
+                    "LR": (float(lr_en_y), float(lr_en_x)),
+                    "LL": (float(ll_en_y), float(ll_en_x)),
+                }
+
             # Heading determination:
-            # If upper_left (Line 0) is more south than lower_left (Line N): Ascending!
-            if ul_lat < ll_lat:
+            if "orbit_limb_direction" in data:
+                self.orbit_heading = data["orbit_limb_direction"]
+            elif ul_lat < ll_lat:
                 self.orbit_heading = "Ascending"  # Line 0 is South, Line N is North
             else:
                 self.orbit_heading = "Descending"  # Line 0 is North, Line N is South
@@ -270,7 +295,23 @@ class UniversalLunarProduct:
         elif self.raw_data_path and self.raw_data_path.suffix.lower() == ".qub":
             arr = self._load_qub_vnir()
         elif self.raw_data_path and self.raw_data_path.suffix.lower() in [".png", ".tif", ".tiff", ".jpg", ".jpeg"]:
-            arr = cv2.imread(str(self.raw_data_path), cv2.IMREAD_GRAYSCALE)
+            raw_img = cv2.imread(str(self.raw_data_path), cv2.IMREAD_UNCHANGED)
+            if raw_img is None:
+                try:
+                    from PIL import Image
+                    raw_img = np.array(Image.open(str(self.raw_data_path)))
+                except Exception:
+                    raw_img = None
+            if raw_img is not None:
+                if raw_img.ndim == 3 and raw_img.shape[-1] in (3, 4):
+                    raw_img = cv2.cvtColor(raw_img, cv2.COLOR_BGR2GRAY)
+                raw_img = np.nan_to_num(raw_img.astype(np.float32), nan=0.0, posinf=1.0, neginf=0.0)
+                if raw_img.dtype != np.uint8:
+                    p2, p98 = np.percentile(raw_img, (2, 98))
+                    norm = np.clip((raw_img - p2) / max(1e-4, p98 - p2), 0.0, 1.0)
+                    arr = (norm * 255).astype(np.uint8)
+                else:
+                    arr = raw_img
 
         if arr is not None:
             if self.orbit_heading == "Ascending":
@@ -412,6 +453,25 @@ class UniversalLunarDatasetPair:
 
         if has_src and has_ref:
             self._create_from_curated_pair(self.target_path, meta_file)
+            return
+
+        # 2. Check if target_path has flat files with _reference and _source suffixes (e.g. SIH dataset)
+        refs = sorted(list(self.target_path.glob("*_reference*.tif")) + list(self.target_path.glob("*_reference*.png")))
+        srcs = sorted(list(self.target_path.glob("*_source*.tif")) + list(self.target_path.glob("*_source*.png")))
+        if refs and srcs:
+            self.product_A = UniversalLunarProduct(self.target_path)
+            self.product_B = UniversalLunarProduct(self.target_path)
+            self.product_A.raw_data_path = refs[0]
+            self.product_B.raw_data_path = srcs[0]
+            prefix = refs[0].name.split("_reference")[0]
+            xml_cand = self.target_path / f"{prefix}.xml"
+            if xml_cand.exists():
+                self.product_A.xml_path = xml_cand
+                self.product_B.xml_path = xml_cand
+                self.product_A._parse_xml(xml_cand)
+                self.product_B._parse_xml(xml_cand)
+            self.master_ref = self.product_A
+            self.moving_src = self.product_B
             return
 
         subdirs = [d for d in self.target_path.iterdir() if d.is_dir()]

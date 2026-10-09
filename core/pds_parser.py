@@ -93,12 +93,20 @@ class PDSMetadataParser:
                 sensor = "UNKNOWN"
                 default_res = 1.0
 
-            # Illumination angles
-            inc = self._find_text(root, "incidence_angle") or self._find_text(root, "solar_incidence_angle")
+            # Illumination angles (support standard PDS4 and ISRO tag variants)
+            inc = (self._find_text(root, "incidence_angle") or 
+                   self._find_text(root, "solar_incidence_angle") or
+                   self._find_text(root, "solar_incidence_angle_in_degree") or
+                   self._find_text(root, "solar_incidence"))
             em = self._find_text(root, "emission_angle")
             phase = self._find_text(root, "phase_angle")
-            az = self._find_text(root, "sub_solar_azimuth") or self._find_text(root, "solar_azimuth")
-            el = self._find_text(root, "solar_elevation")
+            az = (self._find_text(root, "sub_solar_azimuth") or 
+                  self._find_text(root, "solar_azimuth") or
+                  self._find_text(root, "sun_azimuth") or
+                  self._find_text(root, "sun_azimuth_in_degree"))
+            el = (self._find_text(root, "solar_elevation") or
+                  self._find_text(root, "sun_elevation") or
+                  self._find_text(root, "sun_elevation_in_degree"))
 
             incidence_angle = float(inc) if inc else 45.0
             emission_angle = float(em) if em else 0.0
@@ -108,13 +116,21 @@ class PDSMetadataParser:
 
             # Spatial resolution / GSD
             res_str = (self._find_text(root, "pixel_resolution") or 
+                       self._find_text(root, "resolution_in_meter") or
                        self._find_text(root, "ground_sampling_distance") or
                        self._find_text(root, "spatial_resolution"))
             pixel_res = float(res_str) if res_str else default_res
 
             # Spacecraft altitude
-            alt_str = self._find_text(root, "spacecraft_altitude") or self._find_text(root, "altitude")
+            alt_str = (self._find_text(root, "spacecraft_altitude") or 
+                       self._find_text(root, "spacecraft_altitude_in_km") or 
+                       self._find_text(root, "altitude"))
             altitude = float(alt_str) if alt_str else 100.0
+
+            # Orbit heading
+            heading = (self._find_text(root, "orbit_limb_direction") or
+                       self._find_text(root, "orbit_direction") or
+                       self._find_text(root, "heading") or "Descending")
 
             # Geographic bounds
             min_lat = self._find_text(root, "minimum_latitude") or self._find_text(root, "lower_left_latitude")
@@ -122,15 +138,25 @@ class PDSMetadataParser:
             min_lon = self._find_text(root, "minimum_longitude") or self._find_text(root, "lower_left_longitude")
             max_lon = self._find_text(root, "maximum_longitude") or self._find_text(root, "upper_right_longitude")
 
-            # Corner points
-            ul_lat = self._find_text(root, "upper_left_latitude")
-            ul_lon = self._find_text(root, "upper_left_longitude")
-            ur_lat = self._find_text(root, "upper_right_latitude")
-            ur_lon = self._find_text(root, "upper_right_longitude")
-            lr_lat = self._find_text(root, "lower_right_latitude")
-            lr_lon = self._find_text(root, "lower_right_longitude")
-            ll_lat = self._find_text(root, "lower_left_latitude")
-            ll_lon = self._find_text(root, "lower_left_longitude")
+            # Corner points (lat/lon)
+            ul_lat = self._find_text(root, "upper_left_latitude") or self._find_text(root, "topleft_latitude") or self._find_text(root, "topleft_latitude_refined")
+            ul_lon = self._find_text(root, "upper_left_longitude") or self._find_text(root, "topleft_longitude") or self._find_text(root, "topleft_longitude_refined")
+            ur_lat = self._find_text(root, "upper_right_latitude") or self._find_text(root, "topright_latitude") or self._find_text(root, "topright_latitude_refined")
+            ur_lon = self._find_text(root, "upper_right_longitude") or self._find_text(root, "topright_longitude") or self._find_text(root, "topright_longitude_refined")
+            lr_lat = self._find_text(root, "lower_right_latitude") or self._find_text(root, "bottomright_latitude") or self._find_text(root, "bottomright_latitude_refined")
+            lr_lon = self._find_text(root, "lower_right_longitude") or self._find_text(root, "bottomright_longitude") or self._find_text(root, "bottomright_longitude_refined")
+            ll_lat = self._find_text(root, "lower_left_latitude") or self._find_text(root, "bottomleft_latitude") or self._find_text(root, "bottomleft_latitude_refined")
+            ll_lon = self._find_text(root, "lower_left_longitude") or self._find_text(root, "bottomleft_longitude") or self._find_text(root, "bottomleft_longitude_refined")
+
+            # Projected Cartesian Easting/Northing meters
+            ul_en_lat = self._find_text(root, "topleft_latitude_en") or self._find_text(root, "topleft_latitude_refined_en")
+            ul_en_lon = self._find_text(root, "topleft_longitude_en") or self._find_text(root, "topleft_longitude_refined_en")
+            ur_en_lat = self._find_text(root, "topright_latitude_en") or self._find_text(root, "topright_latitude_refined_en")
+            ur_en_lon = self._find_text(root, "topright_longitude_en") or self._find_text(root, "topright_longitude_refined_en")
+            lr_en_lat = self._find_text(root, "bottomright_latitude_en") or self._find_text(root, "bottomright_latitude_refined_en")
+            lr_en_lon = self._find_text(root, "bottomright_longitude_en") or self._find_text(root, "bottomright_longitude_refined_en")
+            ll_en_lat = self._find_text(root, "bottomleft_latitude_en") or self._find_text(root, "bottomleft_latitude_refined_en")
+            ll_en_lon = self._find_text(root, "bottomleft_longitude_en") or self._find_text(root, "bottomleft_longitude_refined_en")
 
             corners = None
             if ul_lat and ul_lon and ur_lat and ur_lon and lr_lat and lr_lon and ll_lat and ll_lon:
@@ -141,9 +167,22 @@ class PDSMetadataParser:
                     "LL": (float(ll_lat), float(ll_lon)),
                 }
 
+            cartesian_corners = None
+            if ul_en_lat and ul_en_lon and ur_en_lat and ur_en_lon and lr_en_lat and lr_en_lon and ll_en_lat and ll_en_lon:
+                cartesian_corners = {
+                    "UL": (float(ul_en_lat), float(ul_en_lon)),
+                    "UR": (float(ur_en_lat), float(ur_en_lon)),
+                    "LR": (float(lr_en_lat), float(lr_en_lon)),
+                    "LL": (float(ll_en_lat), float(ll_en_lon)),
+                }
+
             # Image dimensions
-            lines = self._find_text(root, "lines")
-            samples = self._find_text(root, "line_samples") or self._find_text(root, "samples")
+            lines = self._find_text(root, "lines") or self._find_text(root, "raw_no_of_scan") or self._find_text(root, "raw_qube_image_height")
+            samples = (self._find_text(root, "line_samples") or 
+                       self._find_text(root, "samples") or 
+                       self._find_text(root, "image_width") or
+                       self._find_text(root, "raw_no_of_pix") or
+                       self._find_text(root, "raw_qube_image_width"))
 
             self.metadata = {
                 "format": "PDS4",
@@ -157,6 +196,7 @@ class PDSMetadataParser:
                 "phase_angle": phase_angle,
                 "pixel_resolution": pixel_res,
                 "altitude": altitude,
+                "orbit_heading": heading,
                 "bounds": {
                     "min_lat": float(min_lat) if min_lat else None,
                     "max_lat": float(max_lat) if max_lat else None,
@@ -164,6 +204,7 @@ class PDSMetadataParser:
                     "max_lon": float(max_lon) if max_lon else None,
                 },
                 "corners": corners,
+                "cartesian_corners": cartesian_corners,
                 "dimensions": {
                     "lines": int(lines) if lines else None,
                     "samples": int(samples) if samples else None,

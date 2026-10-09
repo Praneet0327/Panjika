@@ -46,3 +46,4 @@ results/**/*.png
 *.pth
 *.ckpt
 !weights/selen_loftr_best.pt
+!weights/selen_loftr_processed_finetuned.pt

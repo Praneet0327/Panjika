@@ -211,9 +211,11 @@ class SelenLoFTR_X(nn.Module):
         tensor_A: torch.Tensor,
         tensor_B: torch.Tensor,
         solar_vec: Optional[torch.Tensor] = None,
+        coord_prior: Optional[Dict[str, float]] = None,
     ):
         """
-        Extracts multi-scale features and computes the coarse matching probability matrix.
+        Extracts multi-scale features and computes the coarse matching probability matrix
+        with anti-hallucination saliency masking and optional coordinate-prior gating.
         """
         f_coarse_A, f_fine_A = self.backbone(tensor_A)
         f_coarse_B, f_fine_B = self.backbone(tensor_B)
@@ -235,13 +237,47 @@ class SelenLoFTR_X(nn.Module):
         f_coarse_A = seq_A.transpose(1, 2).view(B, C, HcA, WcA)
         f_coarse_B = seq_B.transpose(1, 2).view(B, C, HcB, WcB)
 
+        # 1. Feature energy saliency to prevent hallucination in pitch black or saturated white regions
+        energy_A = torch.norm(f_coarse_A, p=2, dim=1).view(B, -1)  # (B, Na)
+        energy_B = torch.norm(f_coarse_B, p=2, dim=1).view(B, -1)  # (B, Nb)
+
+        thresh_A = torch.clamp(energy_A.mean(dim=1, keepdim=True) * 0.15, min=1e-4)
+        thresh_B = torch.clamp(energy_B.mean(dim=1, keepdim=True) * 0.15, min=1e-4)
+
+        valid_A = (energy_A > thresh_A).unsqueeze(2)  # (B, Na, 1)
+        valid_B = (energy_B > thresh_B).unsqueeze(1)  # (B, 1, Nb)
+
+        # 2. Direct spatial texture and radiometric check at stride 8
+        patch_mean_A = F.avg_pool2d(tensor_A[:, :1], kernel_size=8, stride=8).view(B, -1)
+        patch_mean_B = F.avg_pool2d(tensor_B[:, :1], kernel_size=8, stride=8).view(B, -1)
+        valid_tex_A = ((patch_mean_A > 0.02) & (patch_mean_A < 0.98)).unsqueeze(2)
+        valid_tex_B = ((patch_mean_B > 0.02) & (patch_mean_B < 0.98)).unsqueeze(1)
+
+        valid_pair = valid_A & valid_B & valid_tex_A & valid_tex_B  # (B, Na, Nb)
+
+        # 3. Coordinate distance prior gating (if physical offset bounds are supplied)
+        if coord_prior is not None:
+            dx_c = coord_prior.get("dx_px", 0.0) / 8.0
+            dy_c = coord_prior.get("dy_px", 0.0) / 8.0
+            rad_c = coord_prior.get("radius_px", 128.0) / 8.0
+            y_A_g = torch.arange(HcA, device=tensor_A.device).unsqueeze(1).repeat(1, WcA).view(-1)
+            x_A_g = torch.arange(WcA, device=tensor_A.device).unsqueeze(0).repeat(HcA, 1).view(-1)
+            y_B_g = torch.arange(HcB, device=tensor_B.device).unsqueeze(1).repeat(1, WcB).view(-1)
+            x_B_g = torch.arange(WcB, device=tensor_B.device).unsqueeze(0).repeat(HcB, 1).view(-1)
+            dist_sq = (x_B_g.unsqueeze(0) - (x_A_g.unsqueeze(1) + dx_c)) ** 2 + \
+                      (y_B_g.unsqueeze(0) - (y_A_g.unsqueeze(1) + dy_c)) ** 2
+            coord_mask = (dist_sq <= (rad_c ** 2)).unsqueeze(0)
+            valid_pair = valid_pair & coord_mask
+
         fA_norm = F.normalize(f_coarse_A.view(B, C, -1).transpose(1, 2), p=2, dim=-1)
         fB_norm = F.normalize(f_coarse_B.view(B, C, -1).transpose(1, 2), p=2, dim=-1)
 
         sim = torch.bmm(fA_norm, fB_norm.transpose(1, 2)) / self.coarse_temp
+        sim = sim.masked_fill(~valid_pair, -1e4)
+
         p_A = F.softmax(sim, dim=2)
         p_B = F.softmax(sim, dim=1)
-        match_prob = p_A * p_B
+        match_prob = (p_A * p_B) * valid_pair.float()
 
         return f_fine_A, f_fine_B, f_coarse_A, f_coarse_B, p_A, p_B, match_prob
 
@@ -250,14 +286,28 @@ class SelenLoFTR_X(nn.Module):
         tensor_A: torch.Tensor,
         tensor_B: torch.Tensor,
         solar_vec: Optional[torch.Tensor] = None,
+        coord_prior: Optional[Dict[str, float]] = None,
         min_p: float = 0.005,
         top_k: int = 1000,
     ) -> Dict[str, Any]:
         """
-        Inference forward pass on 512x512 images returning sub-pixel tie-points.
+        Inference forward pass returning sub-pixel tie-points.
+        Includes strict radiometric degeneracy gating and anti-hallucination checks.
         """
+        # Guard against degenerate pitch black or pure white inputs
+        for t in [tensor_A, tensor_B]:
+            if t is None or t.numel() == 0 or t.std() < 1e-4 or (t > 0.02).float().mean() < 0.08 or (t < 0.98).float().mean() < 0.08:
+                empty = torch.zeros((0, 2), device=tensor_A.device, dtype=torch.float32)
+                return {
+                    "pts_A": empty,
+                    "pts_B": empty,
+                    "confidence": torch.zeros((0,), device=tensor_A.device),
+                    "match_prob": None,
+                    "status": "rejected_degenerate_radiometry",
+                }
+
         f_fine_A, f_fine_B, f_coarse_A, f_coarse_B, p_A, p_B, match_prob = self.forward_coarse(
-            tensor_A, tensor_B, solar_vec
+            tensor_A, tensor_B, solar_vec, coord_prior=coord_prior
         )
 
         B, C, HcA, WcA = f_coarse_A.shape
@@ -286,13 +336,14 @@ class SelenLoFTR_X(nn.Module):
             matched_B = matched_B[topk_idx]
             confs = confs[topk_idx]
 
-        if len(matched_A) == 0:
+        if len(matched_A) < 4:
             empty = torch.zeros((0, 2), device=tensor_A.device, dtype=torch.float32)
             return {
                 "pts_A": empty,
                 "pts_B": empty,
                 "confidence": torch.zeros((0,), device=tensor_A.device),
                 "match_prob": match_prob,
+                "status": "rejected_insufficient_features" if len(matched_A) > 0 else "no_matches",
             }
 
         # Stride 8 coarse coordinates
@@ -313,7 +364,7 @@ class SelenLoFTR_X(nn.Module):
             f_fine_A, f_fine_B, pts_A_fine, pts_B_fine
         )
 
-        # Map to full 512x512 resolution (stride 2 -> 1)
+        # Map to full resolution (stride 2 -> 1)
         pts_A_full = pts_A_fine_ref * 2.0
         pts_B_full = pts_B_subpixel * 2.0
 
@@ -324,4 +375,5 @@ class SelenLoFTR_X(nn.Module):
             "match_prob": match_prob,
             "p_A": p_A,
             "p_B": p_B,
+            "status": "success",
         }

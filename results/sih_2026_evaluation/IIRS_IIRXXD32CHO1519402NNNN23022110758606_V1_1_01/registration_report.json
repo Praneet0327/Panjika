@@ -1,0 +1,70 @@
+{
+  "pair_id": "IIRXXD32CHO1519402NNNN23022110758606_V1_1_01",
+  "category": "IIRS",
+  "xml_path": "data_for_sih_2026/IIRS/IIRXXD32CHO1519402NNNN23022110758606_V1_1_01.xml",
+  "reference_file": "data_for_sih_2026/IIRS/IIRXXD32CHO1519402NNNN23022110758606_V1_1_01_reference.tif",
+  "source_file": "data_for_sih_2026/IIRS/IIRXXD32CHO1519402NNNN23022110758606_V1_1_01_source.tif",
+  "reference_shape": [
+    3874,
+    3175
+  ],
+  "source_shape": [
+    4851,
+    104
+  ],
+  "sun_azimuth_deg": 45.445786,
+  "sun_elevation_deg": 21.055386,
+  "track_bearing_deg": 123.0874781088596,
+  "status": "success",
+  "total_matches": 450,
+  "inlier_count": 15,
+  "inlier_ratio": 0.03333333333333333,
+  "affine_rmse_px": 0.23631228728833514,
+  "affine_median_px": 0.14581613487839257,
+  "scale_x": 1.0108301299290374,
+  "scale_y": 1.0108301299290374,
+  "transform_type": "constrained_mirrored_similarity",
+  "degrees_of_freedom": 26,
+  "is_statistically_constrained": true,
+  "held_out_validation": {
+    "status": "success",
+    "num_correspondences": 450,
+    "inlier_count": 15,
+    "inlier_ratio": 0.03333333333333333,
+    "held_out_rmse_px": 0.28729190331018695,
+    "held_out_median_px": 0.22173695743148958,
+    "held_out_rmse_m": 22.983352264814954,
+    "held_out_median_m": 17.738956594519166,
+    "within_1_pixel_pct": 100.0,
+    "within_half_pixel_pct": 92.0
+  },
+  "affine_matrix": [
+    [
+      -0.7850013444429699,
+      0.6368284233567819,
+      -267.80023247002725
+    ],
+    [
+      0.6368284233567819,
+      0.7850013444429699,
+      -255.51411659593427
+    ]
+  ],
+  "elapsed_seconds": 68.06,
+  "source_degeneracy": {
+    "is_degenerate": false,
+    "reason": "Valid textured radiometry",
+    "black_fraction": 7.532150389293246e-05,
+    "white_fraction": 1.9821448392876966e-06,
+    "std": 225.4954833984375,
+    "entropy": 4.720386201621162
+  },
+  "reference_degeneracy": {
+    "is_degenerate": false,
+    "reason": "Valid textured radiometry",
+    "black_fraction": 0.04066691328013528,
+    "white_fraction": 8.130114350058334e-08,
+    "std": 14.105956077575684,
+    "entropy": 3.7428994964798687
+  }
+}

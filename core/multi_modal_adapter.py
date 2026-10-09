@@ -91,26 +91,32 @@ class PanchromaticAdapter:
     def destripe_pushbroom(img: np.ndarray, orientation: str = "vertical") -> np.ndarray:
         """
         Removes line-scan pushbroom detector column/row striping artifacts
-        using median difference subtraction along the scan direction.
+        using median difference subtraction along the scan direction, properly masking no-data zeros.
         """
-        cleaned = img.copy()
+        cleaned = img.copy().astype(np.float32)
+        valid_mask = cleaned > 0
+        if not np.any(valid_mask):
+            return cleaned
+        cleaned[~valid_mask] = np.nan
         if orientation == "vertical":  # strips along columns
             col_medians = np.nanmedian(cleaned, axis=0)
             global_median = np.nanmedian(cleaned)
-            stripe_pattern = col_medians - global_median
+            stripe_pattern = np.nan_to_num(col_medians - global_median, nan=0.0)
             cleaned = cleaned - stripe_pattern[np.newaxis, :]
         else:  # strips along rows
             row_medians = np.nanmedian(cleaned, axis=1)
             global_median = np.nanmedian(cleaned)
-            stripe_pattern = row_medians - global_median
+            stripe_pattern = np.nan_to_num(row_medians - global_median, nan=0.0)
             cleaned = cleaned - stripe_pattern[:, np.newaxis]
-        return cleaned
+        cleaned[~valid_mask] = 0.0
+        return np.nan_to_num(cleaned, nan=0.0)
 
     @staticmethod
-    def normalize(img: np.ndarray, do_destripe: bool = True) -> np.ndarray:
+    def normalize(img: np.ndarray, do_destripe: bool = False) -> np.ndarray:
         """
-        Normalizes any bit-depth (8, 10, 12, 16 bit) lunar image into float32 [0, 1]
-        with robust outlier clipping and optional destriping.
+        Normalizes any bit-depth (8, 10, 12, 16 bit) lunar image into float32 [0, 1].
+        For calibrated 8-bit imagery, divides linearly by 255.0 to preserve crater contrast.
+        For uncalibrated 12/16-bit, applies robust 1st-99th percentile stretching.
         """
         if img.ndim == 3:
             if img.shape[-1] == 4:
@@ -119,6 +125,8 @@ class PanchromaticAdapter:
                 img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
             else:
                 img = img[..., 0]
+
+        is_uint8 = (img.dtype == np.uint8) or (np.issubdtype(img.dtype, np.integer) and img.max() <= 255)
         arr = img.astype(np.float32)
 
         # Ignore zeros / no-data
@@ -129,15 +137,97 @@ class PanchromaticAdapter:
         if do_destripe and arr.shape[0] > 50 and arr.shape[1] > 50:
             arr = PanchromaticAdapter.destripe_pushbroom(arr)
 
-        valid_vals = arr[valid_mask]
-        p1, p99 = np.percentile(valid_vals, (1, 99))
-        if p99 > p1:
-            stretched = np.clip((arr - p1) / (p99 - p1), 0.0, 1.0)
+        if is_uint8:
+            stretched = np.clip(arr / 255.0, 0.0, 1.0)
         else:
-            stretched = np.zeros_like(arr)
+            valid_vals = arr[valid_mask]
+            p1, p99 = np.percentile(valid_vals, (1, 99))
+            if p99 > p1:
+                stretched = np.clip((arr - p1) / (p99 - p1), 0.0, 1.0)
+            else:
+                stretched = np.zeros_like(arr)
 
         stretched[~valid_mask] = 0.0
         return stretched.astype(np.float32)
+
+
+def check_radiometric_degeneracy(
+    arr: np.ndarray,
+    min_std: float = 1e-4,
+    max_black_fraction: float = 0.90,
+    max_white_fraction: float = 0.90,
+    min_entropy: float = 0.5,
+) -> Dict[str, Any]:
+    """
+    Checks if a lunar image is radiometrically degenerate (pitch black, pure saturated white,
+    or lacking textured features). Prevents false tie-point hallucination.
+    """
+    if arr is None or arr.size == 0:
+        return {
+            "is_degenerate": True,
+            "reason": "Image array is None or empty",
+            "black_fraction": 1.0,
+            "white_fraction": 0.0,
+            "std": 0.0,
+            "entropy": 0.0,
+        }
+
+    flat = arr.ravel().astype(np.float32)
+    flat = np.nan_to_num(flat, nan=0.0, posinf=1.0, neginf=0.0)
+
+    # Dynamic range & std
+    std_val = float(np.std(flat))
+    min_val = float(np.min(flat))
+    max_val = float(np.max(flat))
+
+    # Check if already in [0, 1] range
+    if min_val >= -1e-5 and max_val <= 1.00001:
+        black_frac = float(np.mean(flat <= 0.02))
+        white_frac = float(np.mean(flat >= 0.98))
+        norm = flat
+    elif max_val > min_val + 1e-6:
+        norm = (flat - min_val) / (max_val - min_val)
+        black_frac = float(np.mean(norm <= 0.02))
+        white_frac = float(np.mean(norm >= 0.98))
+    else:
+        # Constant non-[0,1] value
+        norm = np.zeros_like(flat)
+        black_frac = 1.0 if max_val <= 0.0 else 0.0
+        white_frac = 1.0 if min_val > 0.0 else 0.0
+
+    # Shannon entropy of 64-bin histogram
+    hist, _ = np.histogram(norm, bins=64, range=(0.0, 1.0))
+    p = hist / float(len(flat))
+    p = p[p > 0]
+    entropy = float(-np.sum(p * np.log2(p))) if len(p) > 0 else 0.0
+
+    is_degenerate = False
+    reasons = []
+
+    if std_val < min_std or (max_val - min_val) < 1e-5:
+        is_degenerate = True
+        reasons.append(f"Near-zero variance/contrast (std={std_val:.6f})")
+
+    if black_frac >= max_black_fraction:
+        is_degenerate = True
+        reasons.append(f"Pitch black PSR / shadow dominant ({black_frac*100.0:.1f}% black)")
+
+    if white_frac >= max_white_fraction:
+        is_degenerate = True
+        reasons.append(f"Saturated white / overexposed ({white_frac*100.0:.1f}% saturated)")
+
+    if entropy < min_entropy and not is_degenerate:
+        is_degenerate = True
+        reasons.append(f"Extremely low information entropy ({entropy:.2f} bits < {min_entropy} bits)")
+
+    return {
+        "is_degenerate": is_degenerate,
+        "reason": "; ".join(reasons) if reasons else "Valid textured radiometry",
+        "black_fraction": black_frac,
+        "white_fraction": white_frac,
+        "std": std_val,
+        "entropy": entropy,
+    }
 
 
 class SensorModalityNormalizer:
@@ -162,6 +252,8 @@ class SensorModalityNormalizer:
             'valid_mask': np.ndarray (H, W) bool,
             'sensor': str,
             'pixel_res': float,
+            'degeneracy': Dict[str, Any],
+            'is_degenerate': bool,
         }
         """
         sensor = sensor_type.upper()
@@ -182,10 +274,13 @@ class SensorModalityNormalizer:
                 gsd = pixel_res
 
         valid_mask = image > 0.01
+        degen = check_radiometric_degeneracy(image)
 
         return {
             "image": image,
             "valid_mask": valid_mask,
             "sensor": sensor,
             "pixel_res": gsd,
+            "degeneracy": degen,
+            "is_degenerate": degen["is_degenerate"],
         }

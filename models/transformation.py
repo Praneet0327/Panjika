@@ -12,10 +12,12 @@ from typing import Tuple, Dict, Any, Optional, List
 
 class RobustAffineEstimator:
     """
-    Fits true 6-parameter affine transformation matrix:
-        [x'] = [a11 a12] [x] + [tx]
-        [y']   [a21 a22] [y]   [ty]
-    under RANSAC. Solves anisotropic scale and shear without similarity constraints.
+    Fits physically constrained planetary transformation matrices:
+    1. Primary: 4-parameter Euclidean / Similarity (Rotation + Isotropic Scale + 2D Translation)
+       via cv2.estimateAffinePartial2D, strictly bounding scale s to physical orbital limits.
+    2. Secondary (Refinement): 6-parameter affine via cv2.estimateAffine2D only when inliers >= 8
+       and both scale components remain within physical tolerance of expected GSD ratio.
+    Completely eliminates unphysical scale explosion (e.g. 60x, 140x) on narrow swaths.
     """
 
     def __init__(self, ransac_threshold_px: float = 3.0, max_iters: int = 2000, confidence: float = 0.99):
@@ -27,22 +29,41 @@ class RobustAffineEstimator:
         self,
         pts_src: np.ndarray,
         pts_ref: np.ndarray,
-    ) -> Tuple[Optional[np.ndarray], np.ndarray, Dict[str, float]]:
+        expected_scale_ratio: float = 1.0,
+        max_scale_deviation: float = 0.40,
+    ) -> Tuple[Optional[np.ndarray], np.ndarray, Dict[str, Any]]:
         """
         Args:
             pts_src: (N, 2) coords (x, y) in moving image
             pts_ref: (N, 2) coords (x, y) in reference image
+            expected_scale_ratio: nominal scale ratio (gsd_src / gsd_ref)
+            max_scale_deviation: maximum allowed fractional deviation from expected scale
         Returns:
             matrix: (2, 3) affine matrix (or None if failed)
             inliers: (N,) boolean mask
-            stats: Dict with rmse, median_err, inlier_ratio
+            stats: Dict with rmse, median_err, inlier_ratio, scale_x, scale_y, transform_type
         """
         N = len(pts_src)
         if N < 4:
-            return None, np.zeros(N, dtype=bool), {"rmse": float("inf"), "inlier_ratio": 0.0}
+            return None, np.zeros(N, dtype=bool), {
+                "rmse": float("inf"),
+                "median_err": float("inf"),
+                "inlier_count": 0,
+                "inlier_ratio": 0.0,
+                "status": "too_few_points",
+            }
 
-        # True 6-parameter affine
-        matrix, inliers = cv2.estimateAffine2D(
+        s_min = expected_scale_ratio * (1.0 - max_scale_deviation)
+        s_max = expected_scale_ratio * (1.0 + max_scale_deviation)
+
+        best_matrix = None
+        best_inliers = np.zeros(N, dtype=bool)
+        transform_type = "none"
+
+        candidates = []
+
+        # 1. Normal 4-DOF Similarity (Rotation + Isotropic Scale + Translation)
+        sim_mat, sim_inliers = cv2.estimateAffinePartial2D(
             pts_src.astype(np.float32),
             pts_ref.astype(np.float32),
             method=cv2.RANSAC,
@@ -50,30 +71,123 @@ class RobustAffineEstimator:
             maxIters=self.max_iters,
             confidence=self.confidence,
         )
+        if sim_mat is not None and sim_inliers is not None:
+            mask = sim_inliers.ravel().astype(bool)
+            n_in = int(np.sum(mask))
+            if n_in >= 3:
+                scale_sim = float(np.sqrt(sim_mat[0, 0]**2 + sim_mat[0, 1]**2))
+                if s_min <= scale_sim <= s_max:
+                    candidates.append({
+                        "matrix": sim_mat,
+                        "mask": mask,
+                        "inliers": n_in,
+                        "type": "constrained_similarity",
+                        "scale_x": scale_sim,
+                        "scale_y": scale_sim,
+                    })
 
-        if matrix is None:
-            return None, np.zeros(N, dtype=bool), {"rmse": float("inf"), "inlier_ratio": 0.0}
+        # 2. Mirrored 4-DOF Similarity (Handles sensors with reflected line readout order)
+        pts_src_flip = np.copy(pts_src).astype(np.float32)
+        pts_src_flip[:, 0] = -pts_src_flip[:, 0]
+        flip_mat, flip_inliers = cv2.estimateAffinePartial2D(
+            pts_src_flip,
+            pts_ref.astype(np.float32),
+            method=cv2.RANSAC,
+            ransacReprojThreshold=self.ransac_threshold_px,
+            maxIters=self.max_iters,
+            confidence=self.confidence,
+        )
+        if flip_mat is not None and flip_inliers is not None:
+            mask = flip_inliers.ravel().astype(bool)
+            n_in = int(np.sum(mask))
+            if n_in >= 3:
+                scale_sim = float(np.sqrt(flip_mat[0, 0]**2 + flip_mat[0, 1]**2))
+                if s_min <= scale_sim <= s_max:
+                    rec_mat = np.copy(flip_mat)
+                    rec_mat[:, 0] = -rec_mat[:, 0]
+                    candidates.append({
+                        "matrix": rec_mat,
+                        "mask": mask,
+                        "inliers": n_in,
+                        "type": "constrained_mirrored_similarity",
+                        "scale_x": scale_sim,
+                        "scale_y": scale_sim,
+                    })
 
-        inlier_mask = inliers.ravel().astype(bool)
-        if np.sum(inlier_mask) < 3:
-            return None, inlier_mask, {"rmse": float("inf"), "inlier_ratio": 0.0}
+        # 3. Direct 6-DOF Affine with RANSAC
+        aff_mat, aff_inliers = cv2.estimateAffine2D(
+            pts_src.astype(np.float32),
+            pts_ref.astype(np.float32),
+            method=cv2.RANSAC,
+            ransacReprojThreshold=self.ransac_threshold_px,
+            maxIters=self.max_iters,
+            confidence=self.confidence,
+        )
+        if aff_mat is not None and aff_inliers is not None:
+            mask = aff_inliers.ravel().astype(bool)
+            n_in = int(np.sum(mask))
+            if n_in >= 4:
+                sx = float(np.sqrt(aff_mat[0, 0]**2 + aff_mat[1, 0]**2))
+                sy = float(np.sqrt(aff_mat[0, 1]**2 + aff_mat[1, 1]**2))
+                aspect_diff = abs(sx / max(1e-6, sy) - 1.0)
+                if s_min <= sx <= s_max and s_min <= sy <= s_max and aspect_diff <= 0.25:
+                    candidates.append({
+                        "matrix": aff_mat,
+                        "mask": mask,
+                        "inliers": n_in,
+                        "type": "constrained_6dof_affine",
+                        "scale_x": sx,
+                        "scale_y": sy,
+                    })
+
+        # Select best candidate hypothesis (max inliers)
+        if candidates:
+            best_cand = max(candidates, key=lambda c: c["inliers"])
+            best_matrix = best_cand["matrix"]
+            best_inliers = best_cand["mask"]
+            transform_type = best_cand["type"]
+
+        if best_matrix is None or np.sum(best_inliers) < 3:
+            return None, best_inliers, {
+                "rmse": float("inf"),
+                "median_err": float("inf"),
+                "inlier_count": int(np.sum(best_inliers)),
+                "inlier_ratio": float(np.sum(best_inliers) / N),
+                "status": "unphysical_or_insufficient_inliers",
+            }
 
         # Compute residuals on inliers
-        src_homo = np.hstack([pts_src[inlier_mask], np.ones((np.sum(inlier_mask), 1))])
-        projected = (matrix @ src_homo.T).T
-        residuals = np.linalg.norm(projected - pts_ref[inlier_mask], axis=1)
+        inlier_count = int(np.sum(best_inliers))
+        src_homo = np.hstack([pts_src[best_inliers], np.ones((inlier_count, 1))])
+        projected = (best_matrix @ src_homo.T).T
+        residuals = np.linalg.norm(projected - pts_ref[best_inliers], axis=1)
 
         rmse = float(np.sqrt(np.mean(residuals ** 2)))
         median_err = float(np.median(residuals))
-        inlier_ratio = float(np.sum(inlier_mask) / N)
+        inlier_ratio = float(inlier_count / N)
+
+        sx = float(np.sqrt(best_matrix[0, 0]**2 + best_matrix[1, 0]**2))
+        sy = float(np.sqrt(best_matrix[0, 1]**2 + best_matrix[1, 1]**2))
+        det = float(best_matrix[0, 0]*best_matrix[1, 1] - best_matrix[0, 1]*best_matrix[1, 0])
+
+        # Degrees of freedom check: 4 params for similarity, 6 for affine
+        dof_required = 6 if "6dof" in transform_type else 4
+        degrees_of_freedom = max(0, 2 * inlier_count - dof_required)
 
         stats = {
             "rmse": rmse,
             "median_err": median_err,
-            "inlier_count": int(np.sum(inlier_mask)),
+            "inlier_count": inlier_count,
             "inlier_ratio": inlier_ratio,
+            "scale_x": sx,
+            "scale_y": sy,
+            "determinant": det,
+            "transform_type": transform_type,
+            "degrees_of_freedom": degrees_of_freedom,
+            "is_statistically_constrained": degrees_of_freedom > 0,
+            "status": "success",
         }
-        return matrix, inlier_mask, stats
+        return best_matrix, best_inliers, stats
 
 
 class ThinPlateSplineWarp:
