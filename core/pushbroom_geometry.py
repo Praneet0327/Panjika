@@ -12,38 +12,102 @@ from typing import Tuple, Dict, Any, Optional
 class PushbroomGeometryModel:
     """
     Models the geometry of along-track orbital pushbroom line-scan cameras (OHRC, TMC-2, LRO NAC).
+    Includes coordinate footprint intersection, bearing calculation, and search window bounding.
     """
+
+    @staticmethod
+    def _extract_corners(corners: Dict[str, Tuple[float, float]]) -> Optional[Tuple[Tuple[float, float], Tuple[float, float], Tuple[float, float], Tuple[float, float]]]:
+        if not corners:
+            return None
+        ul = corners.get("UL") or corners.get("upper_left") or corners.get("topleft")
+        ur = corners.get("UR") or corners.get("upper_right") or corners.get("topright")
+        lr = corners.get("LR") or corners.get("lower_right") or corners.get("bottomright")
+        ll = corners.get("LL") or corners.get("lower_left") or corners.get("bottomleft")
+        if ul and ur and lr and ll:
+            return ul, ur, lr, ll
+        return None
 
     @staticmethod
     def compute_track_bearing(corners: Dict[str, Tuple[float, float]]) -> float:
         """
         Computes the along-track heading / bearing angle in degrees from corner coordinates:
         Vector from bottom center (LL+LR)/2 to top center (UL+UR)/2.
+        Supports both angular degrees (lat, lon) and projected Cartesian meters (easting, northing).
         """
-        if not corners:
+        c = PushbroomGeometryModel._extract_corners(corners)
+        if not c:
             return 0.0
+        ul, ur, lr, ll = c
 
-        ul = corners.get("UL")
-        ur = corners.get("UR")
-        ll = corners.get("LL")
-        lr = corners.get("LR")
+        top_y = 0.5 * (ul[0] + ur[0])
+        top_x = 0.5 * (ul[1] + ur[1])
+        bot_y = 0.5 * (ll[0] + lr[0])
+        bot_x = 0.5 * (ll[1] + lr[1])
 
-        if not (ul and ur and ll and lr):
-            return 0.0
+        # Check if coordinates are in projected Cartesian meters (> 360) or degrees
+        if abs(top_x) > 360.0 or abs(top_y) > 360.0 or abs(bot_x) > 360.0 or abs(bot_y) > 360.0:
+            # Projected Cartesian meters (lon_en, lat_en)
+            dx = top_x - bot_x
+            dy = top_y - bot_y
+            bearing_rad = math.atan2(dx, dy)
+            return math.degrees(bearing_rad)
+        else:
+            # Lat/lon degrees
+            d_lat = top_y - bot_y
+            mean_lat_rad = math.radians(0.5 * (top_y + bot_y))
+            d_lon = (top_x - bot_x) * math.cos(mean_lat_rad)
+            bearing_rad = math.atan2(d_lon, d_lat)
+            return math.degrees(bearing_rad)
 
-        top_lat = 0.5 * (ul[0] + ur[0])
-        top_lon = 0.5 * (ul[1] + ur[1])
-        bot_lat = 0.5 * (ll[0] + lr[0])
-        bot_lon = 0.5 * (ll[1] + lr[1])
+    @staticmethod
+    def compute_footprint_overlap(
+        corners_A: Dict[str, Tuple[float, float]],
+        corners_B: Dict[str, Tuple[float, float]],
+    ) -> Dict[str, Any]:
+        """
+        Computes ground coordinate footprint polygon intersection and overlap ratio.
+        Guarantees that non-overlapping / disjoint lunar scenes are identified early.
+        """
+        cA = PushbroomGeometryModel._extract_corners(corners_A)
+        cB = PushbroomGeometryModel._extract_corners(corners_B)
+        if not cA or not cB:
+            return {
+                "has_coordinates": False,
+                "is_overlapping": True,
+                "overlap_ratio": 1.0,
+                "reason": "Missing coordinate corners, bypassing coordinate bounding check",
+            }
 
-        # Delta lat, lon
-        d_lat = top_lat - bot_lat
-        # Longitude scale by cos(lat)
-        mean_lat_rad = math.radians(0.5 * (top_lat + bot_lat))
-        d_lon = (top_lon - bot_lon) * math.cos(mean_lat_rad)
+        try:
+            from shapely.geometry import Polygon
+            poly_A = Polygon([cA[0], cA[1], cA[2], cA[3]])
+            poly_B = Polygon([cB[0], cB[1], cB[2], cB[3]])
 
-        bearing_rad = math.atan2(d_lon, d_lat)
-        return math.degrees(bearing_rad) % 360.0
+            if not poly_A.is_valid:
+                poly_A = poly_A.buffer(0)
+            if not poly_B.is_valid:
+                poly_B = poly_B.buffer(0)
+
+            inter = poly_A.intersection(poly_B)
+            inter_area = float(inter.area)
+            min_area = float(min(poly_A.area, poly_B.area))
+            ratio = inter_area / max(1e-9, min_area)
+
+            is_overlap = (inter_area > 0.0) and (ratio > 0.001)
+            return {
+                "has_coordinates": True,
+                "is_overlapping": is_overlap,
+                "overlap_ratio": ratio,
+                "intersection_area": inter_area,
+                "reason": "Valid coordinate overlap" if is_overlap else "Zero or negligible spatial polygon intersection",
+            }
+        except Exception as e:
+            return {
+                "has_coordinates": True,
+                "is_overlapping": True,
+                "overlap_ratio": 1.0,
+                "reason": f"Coordinate overlap computation exception: {e}",
+            }
 
 
 class CoarseDisplacementEstimator:

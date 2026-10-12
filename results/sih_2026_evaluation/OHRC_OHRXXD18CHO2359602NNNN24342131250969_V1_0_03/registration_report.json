@@ -1,0 +1,62 @@
+{
+  "pair_id": "OHRXXD18CHO2359602NNNN24342131250969_V1_0_03",
+  "category": "OHRC",
+  "xml_path": "data_for_sih_2026/ohrc/OHRXXD18CHO2359602NNNN24342131250969_V1_0_03.xml",
+  "reference_file": "data_for_sih_2026/ohrc/OHRXXD18CHO2359602NNNN24342131250969_V1_0_03_reference_at_5m.tif",
+  "source_file": "data_for_sih_2026/ohrc/OHRXXD18CHO2359602NNNN24342131250969_V1_0_03_source_correctly_aligned_at_5m.tif",
+  "reference_shape": [
+    4232,
+    5916
+  ],
+  "source_shape": [
+    4872,
+    624
+  ],
+  "sun_azimuth_deg": 299.639023,
+  "sun_elevation_deg": 2.113221,
+  "track_bearing_deg": 98.31321600374338,
+  "status": "success",
+  "total_matches": 20,
+  "inlier_count": 4,
+  "inlier_ratio": 0.2,
+  "affine_rmse_px": 0.9918408663734887,
+  "affine_median_px": 0.7072183329527995,
+  "scale_x": 1.2253106864745325,
+  "scale_y": 1.2444327107701836,
+  "transform_type": "constrained_6dof_affine",
+  "degrees_of_freedom": 2,
+  "is_statistically_constrained": true,
+  "held_out_validation": {
+    "status": "too_few_inliers",
+    "inlier_count": 4
+  },
+  "affine_matrix": [
+    [
+      -0.6039578986592856,
+      1.187872486690649,
+      189.58771535299311
+    ],
+    [
+      1.066124352519794,
+      0.3709066284096327,
+      676.1584800759028
+    ]
+  ],
+  "elapsed_seconds": 129.61,
+  "source_degeneracy": {
+    "is_degenerate": false,
+    "reason": "Valid textured radiometry",
+    "black_fraction": 0.582714609384868,
+    "white_fraction": 0.00022795092838196287,
+    "std": 44.19139099121094,
+    "entropy": 3.3581428091555474
+  },
+  "reference_degeneracy": {
+    "is_degenerate": false,
+    "reason": "Valid textured radiometry",
+    "black_fraction": 0.037902284471574954,
+    "white_fraction": 0.005193534946081946,
+    "std": 58.15940475463867,
+    "entropy": 5.312495908120271
+  }
+}
