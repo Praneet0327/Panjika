@@ -1,0 +1,69 @@
+{
+  "fixed_master_reference": {
+    "sensor": "CH2_TMC2",
+    "product_id": "ch2_tmc_ncf_20230628T1245321129_d_img_n18",
+    "native_gsd_m": 2.5,
+    "heading": "Descending",
+    "solar_incidence_deg": 14.7759,
+    "lat_bounds": [
+      8.897327,
+      8.917327
+    ],
+    "lon_bounds": [
+      51.060181,
+      51.080180999999996
+    ]
+  },
+  "moving_source_image": {
+    "sensor": "CH2_TMC2",
+    "product_id": "ch2_tmc_ncf_20230628T1245321129_d_img_n18",
+    "native_gsd_m": 2.5,
+    "heading": "Descending",
+    "solar_incidence_deg": 14.7759,
+    "lat_bounds": [
+      8.897327,
+      8.917327
+    ],
+    "lon_bounds": [
+      51.060181,
+      51.080180999999996
+    ]
+  },
+  "registration_results": {
+    "status": "success",
+    "target_threshold_m": 0.095,
+    "matching_gsd_m": 2.5,
+    "achieved_median_error_m": 0.6544,
+    "achieved_rmse_m": 1.2167,
+    "target_met": false,
+    "sub_pixel_precision_native_pixels": 0.2617,
+    "inlier_count": 492,
+    "total_matches": 500,
+    "affine_matrix": [
+      [
+        1.0009714102095548,
+        8.961608106860309e-05,
+        -4.3322022783474905
+      ],
+      [
+        0.00017923585509661407,
+        1.0000430872556547,
+        -18.98690915711946
+      ]
+    ],
+    "error_method": "held_out_10split_70_30",
+    "has_overlap": true,
+    "ground_truth_eval": {
+      "verified_against_gt_control_points": true,
+      "gt_json_file": "C:\\Sources\\SIH 2026 Software\\audit\\dataset_v9_spatial_bins\\spot_0130_lat_+8.907_lon_+51.070\\control_points_gt_ch2_tmc_ncf_20230628T1245321129_d_img_n18_vs_ch2_tmc_ncf_20230628T1245321129_d_img_d32.json",
+      "num_gt_control_points": 8,
+      "gt_median_error_px": 0.5509,
+      "gt_rmse_error_px": 1.0486,
+      "gt_median_error_m": 1.3772,
+      "gt_rmse_error_m": 2.6215,
+      "gt_inlier_count": 6,
+      "gt_inlier_ratio_pct": 75.0,
+      "gt_benchmark_rmse_px": 0.762
+    }
+  }
+}

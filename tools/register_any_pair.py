@@ -9,12 +9,20 @@ Accepts ANY dataset directory (containing OHRC, IIRS, TMC-2, LRO NAC, SELENE TC)
 - Organizes all outputs cleanly in MoonX/results/{pair_name}/
 """
 
+import os
 import sys
 import math
 import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+
+# Constrain OpenBLAS/OMP thread pools on Windows to prevent memory allocation exhaustion
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
 
 if hasattr(sys.stdout, "reconfigure"):
     try:
@@ -23,16 +31,20 @@ if hasattr(sys.stdout, "reconfigure"):
         pass
 
 _current = Path(__file__).resolve().parent
-_repo_root = _current.parent.parent
 _moonx_root = _current.parent
+_repo_root = _moonx_root.parent
 
 if str(_repo_root) not in sys.path:
     sys.path.insert(0, str(_repo_root))
-if str(_moonx_root) not in sys.path:
-    sys.path.insert(0, str(_moonx_root))
 
-from MoonX.core.universal_loader import UniversalLunarDatasetPair
-from MoonX.pipeline.cross_sensor_subpixel import CrossSensorSubPixelEngine
+try:
+    from MoonX.core.universal_loader import UniversalLunarDatasetPair
+    from MoonX.pipeline.cross_sensor_subpixel import CrossSensorSubPixelEngine
+except ImportError:
+    if str(_repo_root) not in sys.path:
+        sys.path.insert(0, str(_repo_root))
+    from MoonX.core.universal_loader import UniversalLunarDatasetPair
+    from MoonX.pipeline.cross_sensor_subpixel import CrossSensorSubPixelEngine
 
 
 def sanitize_id(raw_id: str) -> str:
@@ -134,6 +146,13 @@ def main():
         print(f"  - Estimated Affine Matrix [A | t]:")
         print(f"      [ {aff[0][0]:10.6f}, {aff[0][1]:10.6f}, {aff[0][2]:12.3f} ]")
         print(f"      [ {aff[1][0]:10.6f}, {aff[1][1]:10.6f}, {aff[1][2]:12.3f} ]")
+
+    gt_eval = res.get("ground_truth_eval")
+    if gt_eval:
+        print(f"  - GT Ground Truth:     Verified against Benchmark Control Points ({gt_eval['num_gt_control_points']} Annotated Landmarks)")
+        print(f"  - GT Disparity Error:  Median = {gt_eval['gt_median_error_m']:.4f} m ({gt_eval['gt_median_error_px']:.4f} {master.sensor} px)")
+        print(f"  - GT Root Mean Square: RMSE = {gt_eval['gt_rmse_error_m']:.4f} m ({gt_eval['gt_rmse_error_px']:.4f} {master.sensor} px)")
+        print(f"  - GT Inlier Ratio:     {gt_eval['gt_inlier_ratio_pct']:.1f}% of GT control points within 1.5 px")
 
     med_m = res.get("achieved_median_error_m")
     rmse_m = res.get("achieved_rmse_m")

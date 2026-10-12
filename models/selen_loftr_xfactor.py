@@ -17,7 +17,10 @@ import torch.nn as nn
 import torch.nn.functional as F
 import cv2
 
-from .ephemeris_embedding import FourierEphemerisEmbedding
+try:
+    from .ephemeris_embedding import FourierEphemerisEmbedding
+except ImportError:
+    from MoonX.models.ephemeris_embedding import FourierEphemerisEmbedding
 
 
 class LunarFPNBackboneX(nn.Module):
@@ -138,7 +141,8 @@ class SubPixelParaboloidRefinerX(nn.Module):
         if len(pts_A_fine) == 0:
             return pts_A_fine, pts_B_fine
 
-        B, C, H, W = fine_B.shape
+        _, _, H_A, W_A = fine_A.shape
+        _, _, H_B, W_B = fine_B.shape
         refined_B = []
 
         for i in range(len(pts_A_fine)):
@@ -148,9 +152,9 @@ class SubPixelParaboloidRefinerX(nn.Module):
             yb = int(round(pts_B_fine[i, 1].item()))
 
             if (
-                xa < 0 or xa >= W or ya < 0 or ya >= H or
-                xb < self.radius + 1 or xb >= W - self.radius - 1 or
-                yb < self.radius + 1 or yb >= H - self.radius - 1
+                xa < 0 or xa >= W_A or ya < 0 or ya >= H_A or
+                xb < self.radius + 1 or xb >= W_B - self.radius - 1 or
+                yb < self.radius + 1 or yb >= H_B - self.radius - 1
             ):
                 refined_B.append(pts_B_fine[i])
                 continue
@@ -289,25 +293,45 @@ class SelenLoFTR_X(nn.Module):
         coord_prior: Optional[Dict[str, float]] = None,
         min_p: float = 0.005,
         top_k: int = 1000,
+        max_dim: int = 640,
     ) -> Dict[str, Any]:
         """
-        Inference forward pass returning sub-pixel tie-points.
-        Includes strict radiometric degeneracy gating and anti-hallucination checks.
+        Inference forward pass supporting native multi-resolution images returning sub-pixel tie-points.
+        Dynamically bounds resolution to max_dim to avoid memory explosion on ultra-large rasters while
+        retaining native sub-pixel coordinate alignment.
         """
-        # Guard against degenerate pitch black or pure white inputs
-        for t in [tensor_A, tensor_B]:
-            if t is None or t.numel() == 0 or t.std() < 1e-4 or (t > 0.02).float().mean() < 0.08 or (t < 0.98).float().mean() < 0.08:
-                empty = torch.zeros((0, 2), device=tensor_A.device, dtype=torch.float32)
-                return {
-                    "pts_A": empty,
-                    "pts_B": empty,
-                    "confidence": torch.zeros((0,), device=tensor_A.device),
-                    "match_prob": None,
-                    "status": "rejected_degenerate_radiometry",
-                }
+        orig_H_A, orig_W_A = tensor_A.shape[2:]
+        orig_H_B, orig_W_B = tensor_B.shape[2:]
+
+        scale_xA, scale_yA = 1.0, 1.0
+        scale_xB, scale_yB = 1.0, 1.0
+
+        tA_in = tensor_A
+        tB_in = tensor_B
+
+        # Adaptive resolution capping for memory safety
+        if max(orig_H_A, orig_W_A) > max_dim:
+            fit_scale_A = max_dim / float(max(orig_H_A, orig_W_A))
+            new_H_A = int(round(orig_H_A * fit_scale_A / 8.0)) * 8
+            new_W_A = int(round(orig_W_A * fit_scale_A / 8.0)) * 8
+            new_H_A = max(8, new_H_A)
+            new_W_A = max(8, new_W_A)
+            tA_in = F.interpolate(tensor_A, size=(new_H_A, new_W_A), mode="bilinear", align_corners=False)
+            scale_xA = new_W_A / float(orig_W_A)
+            scale_yA = new_H_A / float(orig_H_A)
+
+        if max(orig_H_B, orig_W_B) > max_dim:
+            fit_scale_B = max_dim / float(max(orig_H_B, orig_W_B))
+            new_H_B = int(round(orig_H_B * fit_scale_B / 8.0)) * 8
+            new_W_B = int(round(orig_W_B * fit_scale_B / 8.0)) * 8
+            new_H_B = max(8, new_H_B)
+            new_W_B = max(8, new_W_B)
+            tB_in = F.interpolate(tensor_B, size=(new_H_B, new_W_B), mode="bilinear", align_corners=False)
+            scale_xB = new_W_B / float(orig_W_B)
+            scale_yB = new_H_B / float(orig_H_B)
 
         f_fine_A, f_fine_B, f_coarse_A, f_coarse_B, p_A, p_B, match_prob = self.forward_coarse(
-            tensor_A, tensor_B, solar_vec, coord_prior=coord_prior
+            tA_in, tB_in, solar_vec
         )
 
         B, C, HcA, WcA = f_coarse_A.shape
@@ -364,13 +388,21 @@ class SelenLoFTR_X(nn.Module):
             f_fine_A, f_fine_B, pts_A_fine, pts_B_fine
         )
 
-        # Map to full resolution (stride 2 -> 1)
+        # Map to full image resolution (stride 2 -> 1)
         pts_A_full = pts_A_fine_ref * 2.0
         pts_B_full = pts_B_subpixel * 2.0
 
+        # Map back to native original pixel coordinates
+        pts_A_orig = pts_A_full.clone()
+        pts_B_orig = pts_B_full.clone()
+        pts_A_orig[:, 0] /= scale_xA
+        pts_A_orig[:, 1] /= scale_yA
+        pts_B_orig[:, 0] /= scale_xB
+        pts_B_orig[:, 1] /= scale_yB
+
         return {
-            "pts_A": pts_A_full,
-            "pts_B": pts_B_full,
+            "pts_A": pts_A_orig,
+            "pts_B": pts_B_orig,
             "confidence": confs,
             "match_prob": match_prob,
             "p_A": p_A,

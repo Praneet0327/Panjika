@@ -1,0 +1,59 @@
+{
+  "fixed_master_reference": {
+    "sensor": "CH2_TMC2",
+    "product_id": "ch2_tmc_ndn_20220110T1154169263_d_oth_d32",
+    "native_gsd_m": 2.5,
+    "heading": "Descending",
+    "solar_incidence_deg": 81.466,
+    "lat_bounds": [
+      -61.633313,
+      -61.613313000000005
+    ],
+    "lon_bounds": [
+      66.846969,
+      66.86696900000001
+    ]
+  },
+  "moving_source_image": {
+    "sensor": "SELENE_TC",
+    "product_id": "TC2S2B0_01_02962S616E0661",
+    "native_gsd_m": 10.0,
+    "heading": "Descending",
+    "solar_incidence_deg": 79.143,
+    "lat_bounds": [
+      -61.633313,
+      -61.613313000000005
+    ],
+    "lon_bounds": [
+      66.846969,
+      66.86696900000001
+    ]
+  },
+  "registration_results": {
+    "status": "success",
+    "target_threshold_m": 0.095,
+    "matching_gsd_m": 10.0,
+    "achieved_median_error_m": 2.2797,
+    "achieved_rmse_m": 2.8938,
+    "source_pixel_disparity": 0.228,
+    "target_met": false,
+    "sub_pixel_precision_native_pixels": 0.9119,
+    "sub_pixel_precision_source_pixels": 0.228,
+    "inlier_count": 79,
+    "total_matches": 80,
+    "affine_matrix": [
+      [
+        4.007585571331263,
+        -0.0036524531904891335,
+        -0.028978413996340355
+      ],
+      [
+        -0.0028709137303998575,
+        3.998159679714437,
+        0.04102875045840051
+      ]
+    ],
+    "error_method": "hierarchical_template_phase_correlation_held_out_70_30",
+    "has_overlap": true
+  }
+}

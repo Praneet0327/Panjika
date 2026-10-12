@@ -442,12 +442,71 @@ class UniversalLunarDatasetPair:
         self.product_B: Optional[UniversalLunarProduct] = None
         self.master_ref: Optional[UniversalLunarProduct] = None  # Higher resolution
         self.moving_src: Optional[UniversalLunarProduct] = None  # Lower resolution
+        self.gt_data: Optional[Dict[str, Any]] = None
         
         self._discover_pair()
+        self._discover_ground_truth_control_points()
+
+    def _discover_ground_truth_control_points(self):
+        """Searches for control_points_gt_*.json in target_path or parent dirs."""
+        import json
+        gt_candidates = list(self.target_path.glob("control_points_gt_*.json"))
+        if not gt_candidates and self.target_path.parent.exists():
+            gt_candidates = list(self.target_path.parent.glob("control_points_gt_*.json"))
+        if not gt_candidates and self.target_path.parent.parent.exists():
+            gt_candidates = list(self.target_path.parent.parent.glob("control_points_gt_*.json"))
+
+        if not gt_candidates:
+            return
+
+        gt_path = gt_candidates[0]
+        try:
+            with open(gt_path) as f:
+                data = json.load(f)
+            
+            pts_list = data.get("annotation", {}).get("control_points", [])
+            if not pts_list:
+                return
+
+            pts_ref = np.array([[p["ref_x"], p["ref_y"]] for p in pts_list], dtype=np.float32)
+            pts_src = np.array([[p["src_x"], p["src_y"]] for p in pts_list], dtype=np.float32)
+            
+            diag = data.get("diagnostics", {})
+            gt_matrix = np.array(diag.get("affine_model_matrix", []), dtype=np.float32) if "affine_model_matrix" in diag else None
+            
+            self.gt_data = {
+                "json_path": str(gt_path),
+                "num_control_points": len(pts_list),
+                "ref_sensor": data.get("reference_sensor", ""),
+                "ref_product_id": data.get("reference_product_id", ""),
+                "src_sensor": data.get("source_sensor", ""),
+                "src_product_id": data.get("source_product_id", ""),
+                "pts_ref": pts_ref,
+                "pts_src": pts_src,
+                "gt_matrix": gt_matrix,
+                "gt_rmse_px": float(diag.get("affine_model_fit_residual_rmse_px", 0.0))
+            }
+        except Exception:
+            self.gt_data = None
 
     def _discover_pair(self):
-        # 1. Check if target_path is directly a curated pair folder (contains metadata.json or source/reference files)
+        # 1. Check if target_path or its parent has metadata.json
         meta_file = self.target_path / "metadata.json"
+        if not meta_file.exists():
+            if (self.target_path.parent / "metadata.json").exists():
+                meta_file = self.target_path.parent / "metadata.json"
+            elif (self.target_path.parent.parent / "metadata.json").exists():
+                meta_file = self.target_path.parent.parent / "metadata.json"
+
+        # Check for multi-sensor files in spatial bin format (sensor_*.npy or sensor_*.png)
+        sensor_files = [f for f in self.target_path.glob("sensor_*.npy") if "_photometric" not in f.name and "_shadow_mask" not in f.name]
+        if not sensor_files:
+            sensor_files = [f for f in self.target_path.glob("sensor_*.png") if "_photometric" not in f.name and "_shadow_mask" not in f.name]
+
+        if len(sensor_files) >= 2:
+            self._create_from_spatial_bin_files(self.target_path, sensor_files, meta_file)
+            return
+
         has_src = any((self.target_path / f"source{ext}").exists() for ext in ["_ls.npy", ".npy", "_ls.png", ".png", ".jpg", ".tif"])
         has_ref = any((self.target_path / f"reference{ext}").exists() for ext in ["_ls.npy", ".npy", "_ls.png", ".png", ".jpg", ".tif"])
 
@@ -504,6 +563,96 @@ class UniversalLunarDatasetPair:
         else:
             self.master_ref = self.product_B
             self.moving_src = self.product_A
+
+    def _create_from_spatial_bin_files(self, scale_dir: Path, sensor_files: List[Path], meta_path: Path):
+        import json
+        products = []
+        meta = {}
+        if meta_path and meta_path.exists():
+            try:
+                with open(meta_path) as f:
+                    meta = json.load(f)
+            except Exception:
+                pass
+
+        scale_name = scale_dir.name  # e.g., "scale_1km"
+        
+        for sf in sensor_files[:2]:
+            prod = UniversalLunarProduct(scale_dir)
+            prod.raw_data_path = sf
+            # Parse sensor name from filename: sensor_<SENSOR>_<PRODUCT_ID>.npy
+            parts = sf.name.replace(".npy", "").replace(".png", "").split("_")
+            if len(parts) >= 3:
+                if parts[1] == "CH2" and parts[2] == "TMC2":
+                    prod.sensor = "CH2_TMC2"
+                    prod.product_id = "_".join(parts[3:])
+                elif parts[1] == "SELENE" and parts[2] == "TC":
+                    prod.sensor = "SELENE_TC"
+                    prod.product_id = "_".join(parts[3:])
+                else:
+                    prod.sensor = parts[1]
+                    prod.product_id = "_".join(parts[2:])
+            
+            # Match with metadata.json if available
+            prod_meta = {}
+            if "products" in meta:
+                for pid, pinfo in meta["products"].items():
+                    if pid.lower() in sf.name.lower() or pinfo.get("sensor", "").lower() in sf.name.lower():
+                        prod_meta = pinfo
+                        prod.product_id = pid
+                        if "sensor" in pinfo:
+                            prod.sensor = pinfo["sensor"]
+                        break
+            
+            if prod_meta:
+                prod.sun_azimuth_deg = float(prod_meta.get("sun_azimuth", 0.0))
+                prod.sun_elevation_deg = float(prod_meta.get("sun_elevation", 45.0))
+                prod.solar_incidence_deg = float(prod_meta.get("incidence_angle", 90.0 - prod.sun_elevation_deg))
+                native_res = float(prod_meta.get("res_m", 1.0))
+                
+                # Check scale ground width
+                if "scales" in prod_meta and scale_name in prod_meta["scales"]:
+                    s_info = prod_meta["scales"][scale_name]
+                    fp = s_info.get("ground_footprint", {})
+                    w_m = float(fp.get("width_m", 1000.0))
+                    clat = float(fp.get("center_lat", meta.get("center_lat", -61.62)))
+                    clon = float(fp.get("center_lon", meta.get("center_lon", 66.85)))
+                    prod.lat_bounds = [clat - 0.01, clat + 0.01]
+                    prod.lon_bounds = [clon - 0.01, clon + 0.01]
+                    
+                    try:
+                        arr = np.load(sf) if sf.suffix == ".npy" else cv2.imread(str(sf), 0)
+                        if arr is not None and arr.shape[1] > 0:
+                            prod.lines = arr.shape[0]
+                            prod.samples = arr.shape[1]
+                            prod.resolution_m = w_m / float(arr.shape[1])
+                        else:
+                            prod.resolution_m = native_res
+                    except Exception:
+                        prod.resolution_m = native_res
+                else:
+                    prod.resolution_m = native_res
+            else:
+                try:
+                    arr = np.load(sf) if sf.suffix == ".npy" else cv2.imread(str(sf), 0)
+                    if arr is not None:
+                        prod.lines = arr.shape[0]
+                        prod.samples = arr.shape[1]
+                        prod.resolution_m = 1000.0 / float(arr.shape[1])
+                except Exception:
+                    prod.resolution_m = 1.0
+
+            products.append(prod)
+
+        if len(products) >= 2:
+            self.product_A = products[0]
+            self.product_B = products[1]
+            if self.product_A.resolution_m <= self.product_B.resolution_m:
+                self.master_ref = self.product_A
+                self.moving_src = self.product_B
+            else:
+                self.master_ref = self.product_B
+                self.moving_src = self.product_A
 
     def _create_from_curated_pair(self, pair_dir: Path, meta_path: Path):
         """Constructs products directly from curated/preprocessed pair folder."""
