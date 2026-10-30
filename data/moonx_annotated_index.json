@@ -1,0 +1,2710 @@
+{
+  "pair_metadata": {
+    "pair_00000": {
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "short_id": "pair_00000",
+      "stratum": "CH2_TMC2 vs LRO_NAC",
+      "lat": 30.128199,
+      "lon": 54.334723,
+      "region": "north_high_latitude",
+      "ref_id": "M1401893303RC",
+      "src_id": "ch2_tmc_nca_20200630T1611456203_d_img_d18"
+    },
+    "pair_00001": {
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "short_id": "pair_00001",
+      "stratum": "CH2_TMC2 vs LRO_NAC",
+      "lat": 61.600122,
+      "lon": 54.530689,
+      "region": "north_high_latitude",
+      "ref_id": "M104153356LC",
+      "src_id": "ch2_tmc_nca_20220514T1039552931_d_img_d18"
+    },
+    "pair_00002": {
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "short_id": "pair_00002",
+      "stratum": "CH2_TMC2 vs LRO_NAC",
+      "lat": -71.937218,
+      "lon": 100.321181,
+      "region": "south_polar",
+      "ref_id": "M1419103437LC",
+      "src_id": "ch2_tmc_ndn_20231025T1956513800_d_oth_d18"
+    },
+    "pair_00003": {
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "short_id": "pair_00003",
+      "stratum": "CH2_TMC2 vs LRO_NAC",
+      "lat": -11.987977,
+      "lon": 264.082123,
+      "region": "equatorial",
+      "ref_id": "M1418134211RC",
+      "src_id": "ch2_tmc_ndn_20220525T2157424837_d_oth_d18"
+    },
+    "pair_00004": {
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "short_id": "pair_00004",
+      "stratum": "CH2_TMC2 vs LRO_NAC",
+      "lat": 70.252231,
+      "lon": 129.886989,
+      "region": "north_high_latitude",
+      "ref_id": "M1419120344LC",
+      "src_id": "ch2_tmc_ndn_20230526T0810424100_d_oth_d32"
+    },
+    "pair_00005": {
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "short_id": "pair_00005",
+      "stratum": "CH2_TMC2 vs LRO_NAC",
+      "lat": 66.544194,
+      "lon": 256.628086,
+      "region": "north_high_latitude",
+      "ref_id": "M1418276425LC",
+      "src_id": "ch2_tmc_ndn_20230612T2218425665_d_oth_n18"
+    },
+    "pair_00006": {
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "short_id": "pair_00006",
+      "stratum": "CH2_TMC2 vs LRO_NAC",
+      "lat": -52.484074,
+      "lon": 259.111787,
+      "region": "south_polar",
+      "ref_id": "M1418119344LC",
+      "src_id": "ch2_tmc_ndn_20211226T2103295074_d_oth_d18"
+    },
+    "pair_00007": {
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "short_id": "pair_00007",
+      "stratum": "CH2_TMC2 vs LRO_NAC",
+      "lat": 73.20528,
+      "lon": 102.435301,
+      "region": "north_high_latitude",
+      "ref_id": "M1419324345LC",
+      "src_id": "ch2_tmc_ndn_20230528T0722305575_d_oth_d32"
+    },
+    "pair_00008": {
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "short_id": "pair_00008",
+      "stratum": "CH2_TMC2 vs LRO_NAC",
+      "lat": 29.615229,
+      "lon": 55.142231,
+      "region": "equatorial",
+      "ref_id": "M1360841722RC",
+      "src_id": "ch2_tmc_nca_20220610T1745099775_d_img_d32"
+    },
+    "pair_00009": {
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "short_id": "pair_00009",
+      "stratum": "CH2_TMC2 vs LRO_NAC",
+      "lat": 30.457984,
+      "lon": 54.273668,
+      "region": "north_high_latitude",
+      "ref_id": "M1401893303RC",
+      "src_id": "ch2_tmc_ncf_20220514T1039552931_d_img_d18"
+    },
+    "pair_00010": {
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "short_id": "pair_00010",
+      "stratum": "CH2_TMC2 vs SELENE_TC",
+      "lat": 81.494613,
+      "lon": 337.524685,
+      "region": "north_high_latitude",
+      "ref_id": "TC1S2B0_01_07118N815E3368",
+      "src_id": "ch2_tmc_ndn_20230731T1934284305_d_oth_n18"
+    },
+    "pair_00011": {
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "short_id": "pair_00011",
+      "stratum": "CH2_TMC2 vs SELENE_TC",
+      "lat": -10.892394,
+      "lon": 265.321881,
+      "region": "equatorial",
+      "ref_id": "TC2S2B0_01_03110S109E2653",
+      "src_id": "ch2_tmc_ndn_20230112T2319489627_d_oth_d32"
+    },
+    "pair_00012": {
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "short_id": "pair_00012",
+      "stratum": "CH2_TMC2 vs SELENE_TC",
+      "lat": 81.626078,
+      "lon": 338.881175,
+      "region": "north_high_latitude",
+      "ref_id": "TC1S2B0_01_07118N815E3368",
+      "src_id": "ch2_tmc_ndn_20230731T1540062646_d_oth_n18"
+    },
+    "pair_00013": {
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "short_id": "pair_00013",
+      "stratum": "CH2_TMC2 vs SELENE_TC",
+      "lat": 84.224639,
+      "lon": 341.763992,
+      "region": "north_high_latitude",
+      "ref_id": "TC1S2B0_01_07118N842E3398",
+      "src_id": "ch2_tmc_ndn_20230731T1540062646_d_oth_n18"
+    },
+    "pair_00014": {
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "short_id": "pair_00014",
+      "stratum": "CH2_TMC2 vs SELENE_TC",
+      "lat": 84.225939,
+      "lon": 340.469407,
+      "region": "north_high_latitude",
+      "ref_id": "TC1S2B0_01_07118N842E3398",
+      "src_id": "ch2_tmc_ndn_20230731T1934284305_d_oth_n18"
+    },
+    "pair_00015": {
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "short_id": "pair_00015",
+      "stratum": "CH2_TMC2 vs SELENE_TC",
+      "lat": 84.927974,
+      "lon": 341.034126,
+      "region": "north_high_latitude",
+      "ref_id": "TC1S2B0_01_07118N856E3428",
+      "src_id": "ch2_tmc_ndn_20230704T1441209358_d_oth_d32"
+    },
+    "pair_00016": {
+      "spot_id": "pair_00016_IIRS_vs_LRO_NAC_lat_+60.429_lon_+33.567",
+      "short_id": "pair_00016",
+      "stratum": "IIRS vs LRO_NAC",
+      "lat": 60.42855,
+      "lon": 33.566794,
+      "region": "north_high_latitude",
+      "ref_id": "M106661172LC",
+      "src_id": "ch2_iir_nci_20221206T2009398761_d_img_d32"
+    },
+    "pair_00017": {
+      "spot_id": "pair_00017_IIRS_vs_LRO_NAC_lat_+60.369_lon_+34.504",
+      "short_id": "pair_00017",
+      "stratum": "IIRS vs LRO_NAC",
+      "lat": 60.36876,
+      "lon": 34.503969,
+      "region": "north_high_latitude",
+      "ref_id": "M106654001LC",
+      "src_id": "ch2_iir_nci_20221206T2009398754_d_img_n18"
+    },
+    "pair_00018": {
+      "spot_id": "pair_00018_IIRS_vs_SELENE_MI_lat_+77.749_lon_+300.540",
+      "short_id": "pair_00018",
+      "stratum": "IIRS vs SELENE_MI",
+      "lat": 77.748578,
+      "lon": 300.540328,
+      "region": "north_high_latitude",
+      "ref_id": "MVA_2B2_01_01409N778E3005",
+      "src_id": "ch2_iir_nci_20221214T0151528390_d_img_d32"
+    },
+    "pair_00019": {
+      "spot_id": "pair_00019_IIRS_vs_SELENE_MI_lat_+78.949_lon_+301.239",
+      "short_id": "pair_00019",
+      "stratum": "IIRS vs SELENE_MI",
+      "lat": 78.949292,
+      "lon": 301.239154,
+      "region": "north_high_latitude",
+      "ref_id": "MVA_2B2_01_01408N789E3015",
+      "src_id": "ch2_iir_nci_20221214T0151528390_d_img_d32"
+    },
+    "pair_00020": {
+      "spot_id": "pair_00020_IIRS_vs_SELENE_MI_lat_+78.323_lon_+300.462",
+      "short_id": "pair_00020",
+      "stratum": "IIRS vs SELENE_MI",
+      "lat": 78.323392,
+      "lon": 300.462266,
+      "region": "north_high_latitude",
+      "ref_id": "MVA_2B2_01_01409N783E3004",
+      "src_id": "ch2_iir_nci_20221214T0151528390_d_img_d32"
+    },
+    "pair_00021": {
+      "spot_id": "pair_00021_IIRS_vs_SELENE_MI_lat_+47.144_lon_+132.348",
+      "short_id": "pair_00021",
+      "stratum": "IIRS vs SELENE_MI",
+      "lat": 47.144039,
+      "lon": 132.348025,
+      "region": "north_high_latitude",
+      "ref_id": "MVA_2B2_01_02234N472E1326",
+      "src_id": "ch2_iir_nci_20210712T0254251713_d_img_d32"
+    },
+    "pair_00022": {
+      "spot_id": "pair_00022_IIRS_vs_SELENE_MI_lat_+46.562_lon_+132.346",
+      "short_id": "pair_00022",
+      "stratum": "IIRS vs SELENE_MI",
+      "lat": 46.561817,
+      "lon": 132.345931,
+      "region": "north_high_latitude",
+      "ref_id": "MVA_2B2_01_02234N466E1326",
+      "src_id": "ch2_iir_nci_20210712T0254251713_d_img_d32"
+    },
+    "pair_00023": {
+      "spot_id": "pair_00023_IIRS_vs_SELENE_MI_lat_+75.480_lon_+300.649",
+      "short_id": "pair_00023",
+      "stratum": "IIRS vs SELENE_MI",
+      "lat": 75.480213,
+      "lon": 300.649365,
+      "region": "north_high_latitude",
+      "ref_id": "MVA_2B2_01_01409N755E3007",
+      "src_id": "ch2_iir_nci_20221214T0151528390_d_img_d32"
+    }
+  },
+  "hash_to_pair": {
+    "f81594b2552105f483b3765db047473b": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20200630T1611456203_d_img_d18.npy",
+      "scale": "scale_1km"
+    },
+    "dfdfb44bf9b8dd174976c84e5faed87a": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20200630T1611456203_d_img_d18.png",
+      "scale": "scale_1km"
+    },
+    "e40182ff1d59a175d6cbf00d6582290f": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20200630T1611456203_d_img_d18_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "d457aa1e60d0ff857a6fb0ea0f0e2b89": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20200630T1611456203_d_img_d18_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "20cd5c55a4f980bca88cd0e8a7f5fefe": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC.npy",
+      "scale": "scale_1km"
+    },
+    "734ff63ca44099bd388a2ea9b26ed00d": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC.png",
+      "scale": "scale_1km"
+    },
+    "4aa0e7f4588acaf67c6318f301bb68b3": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "be69091a23f520626e83bc23b08a0c57": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "052ff060554ac9b49a4d9abbe7e66058": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20200630T1611456203_d_img_d18.npy",
+      "scale": "scale_2km"
+    },
+    "cb1a4c305b5804933eac546f734fd930": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20200630T1611456203_d_img_d18.png",
+      "scale": "scale_2km"
+    },
+    "101015be300ae7e0c0d8edd885bc5a07": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20200630T1611456203_d_img_d18_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "5bea9e28b2f19061f3b96e8601a62fa7": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20200630T1611456203_d_img_d18_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "5e4f2570b6092dcc200d599f38c44bd2": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC.npy",
+      "scale": "scale_2km"
+    },
+    "fa1586ed1a5bc8d1c5d60c79dcb984c2": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC.png",
+      "scale": "scale_2km"
+    },
+    "ac7ee3956b9a5b853f6b9eefd4d4038f": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "a56955f96b3e89c7d92e85736fcd2a63": {
+      "pair": "pair_00000",
+      "spot_id": "pair_00000_CH2_TMC2_vs_LRO_NAC_lat_+30.128_lon_+54.335",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "42e5fdb0a0edb996b3edbeaaab0b6eb4": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220514T1039552931_d_img_d18.npy",
+      "scale": "scale_1km"
+    },
+    "8688eb4e6fc6b48821542ad6b8eceecd": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220514T1039552931_d_img_d18.png",
+      "scale": "scale_1km"
+    },
+    "6fd4ffd5e84345fadc81b4cec254928c": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220514T1039552931_d_img_d18_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "5b8a0d4e2899ca0f9332c1d9f4c2119d": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220514T1039552931_d_img_d18_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "e7352b55ef82b88a7f705d9fa687af9d": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M104153356LC.npy",
+      "scale": "scale_1km"
+    },
+    "6689be301e621c3c9143ad06bbea1e25": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M104153356LC.png",
+      "scale": "scale_1km"
+    },
+    "dcb37d54ac6bedd24b0973f307568623": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M104153356LC_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "42ac82149cce1286f043c7014c8d55d4": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M104153356LC_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "fa5f3016f5e9cd2df1b78e8beeca101b": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220514T1039552931_d_img_d18.npy",
+      "scale": "scale_2km"
+    },
+    "7169edfa2be673e7fce49680778e3ac1": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220514T1039552931_d_img_d18.png",
+      "scale": "scale_2km"
+    },
+    "7071a6c86ea9bcb5d0530d4bfee25c12": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220514T1039552931_d_img_d18_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "97df7e6a096dc30391fcee5da02f66df": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220514T1039552931_d_img_d18_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "8000e3b0a4ddb145fc7aea28cff1a716": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M104153356LC.npy",
+      "scale": "scale_2km"
+    },
+    "203497ccc318a9e7ac5e6548de873597": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M104153356LC.png",
+      "scale": "scale_2km"
+    },
+    "1cdb8a417dcc27e982d08c2a122aa9cb": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M104153356LC_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "b7c7857fc42834d86d05445e59e5d53c": {
+      "pair": "pair_00001",
+      "spot_id": "pair_00001_CH2_TMC2_vs_LRO_NAC_lat_+61.600_lon_+54.531",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M104153356LC_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "5d95bf45ff88daec82732b95d439dfa9": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20231025T1956513800_d_oth_d18.npy",
+      "scale": "scale_1km"
+    },
+    "a9fdf06b682d88eacd1bd3785275a57f": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20231025T1956513800_d_oth_d18.png",
+      "scale": "scale_1km"
+    },
+    "cc4dd2027d386aee86ccfb966eedb25b": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20231025T1956513800_d_oth_d18_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "4e295ab5770bbb97c4e997d5a3932c0c": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20231025T1956513800_d_oth_d18_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "e2eb279525413d1a6fe177a01372887e": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419103437LC.npy",
+      "scale": "scale_1km"
+    },
+    "e41721ec2469e5560bfe248b2068e7ae": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419103437LC.png",
+      "scale": "scale_1km"
+    },
+    "f9c125f765405ee542a1478d70744651": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419103437LC_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "7c2708f58b7008dda58cf1767ba7ecb6": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419103437LC_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "6afbe049a51af0635f5b9ca564c2fff8": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20231025T1956513800_d_oth_d18.npy",
+      "scale": "scale_2km"
+    },
+    "05d0947a062775444a4a70e2c34502ba": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20231025T1956513800_d_oth_d18.png",
+      "scale": "scale_2km"
+    },
+    "d836171ebdd60fa3f1c8daa3a07fe24b": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20231025T1956513800_d_oth_d18_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "a69c52b6ebc08e20b783bfc19be35c01": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20231025T1956513800_d_oth_d18_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "b7c248cf0538d6f2262c4dde00a4b2d7": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419103437LC.npy",
+      "scale": "scale_2km"
+    },
+    "71c57d47545609fefd4c03efbbffa80d": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419103437LC.png",
+      "scale": "scale_2km"
+    },
+    "a1bd9622ca37a797cd44bc3aae847c74": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419103437LC_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "1cfb507e0243692aa8dc7156c570847d": {
+      "pair": "pair_00002",
+      "spot_id": "pair_00002_CH2_TMC2_vs_LRO_NAC_lat_-71.937_lon_+100.321",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419103437LC_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "783a468437fe5a548e889c2087a49688": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20220525T2157424837_d_oth_d18.npy",
+      "scale": "scale_1km"
+    },
+    "6cfa20f94983b5fc2c148e7a9f56c6d1": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20220525T2157424837_d_oth_d18.png",
+      "scale": "scale_1km"
+    },
+    "08144045149c314606c411a545167ab8": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20220525T2157424837_d_oth_d18_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "85a2ab442c8920f23e0713c08b7cb9bd": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20220525T2157424837_d_oth_d18_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "e71f26278c0c11e13f7c5f0a0dfe4dc3": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418134211RC.npy",
+      "scale": "scale_1km"
+    },
+    "9de2649fae3a77875affa889c15fe685": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418134211RC.png",
+      "scale": "scale_1km"
+    },
+    "b88d413732aec27b59c1404e31393b64": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418134211RC_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "3b212ad585a8599ecde327bb58d72a8b": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418134211RC_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "b8687773e18d495bca3ff2522ddd6123": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20220525T2157424837_d_oth_d18.npy",
+      "scale": "scale_2km"
+    },
+    "894bfdbbf2cd65a8da57650fcd3675f1": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20220525T2157424837_d_oth_d18.png",
+      "scale": "scale_2km"
+    },
+    "9bfff10421e6ea8b064afd2e693e4fa2": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20220525T2157424837_d_oth_d18_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "d5041009dcfe0e3cc30025777110e978": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20220525T2157424837_d_oth_d18_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "04faf6370ff0c1f15af3b89e3fb1c79c": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418134211RC.npy",
+      "scale": "scale_2km"
+    },
+    "e3b925414178ad05c34b46688d3ed94a": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418134211RC.png",
+      "scale": "scale_2km"
+    },
+    "a7b4aa7430220380e584061e83ed6ee4": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418134211RC_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "039d52840ff4687dca06a5ade9daab64": {
+      "pair": "pair_00003",
+      "spot_id": "pair_00003_CH2_TMC2_vs_LRO_NAC_lat_-11.988_lon_+264.082",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418134211RC_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "f5aa380f53679e4295422093a290fe96": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230526T0810424100_d_oth_d32.npy",
+      "scale": "scale_1km"
+    },
+    "63c2dd7098bb6ead05fff0160422a263": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230526T0810424100_d_oth_d32.png",
+      "scale": "scale_1km"
+    },
+    "e76894aef5956ef3dfc617353e641b0d": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230526T0810424100_d_oth_d32_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "8a4e91bacf5603147f6b8a13c7230a78": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230526T0810424100_d_oth_d32_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "d63518f20a9d417d8f6027200ea6e63e": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419120344LC.npy",
+      "scale": "scale_1km"
+    },
+    "f4117b84f6cf6230c06a2e54dd44020b": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419120344LC.png",
+      "scale": "scale_1km"
+    },
+    "59eea95e029efbf441eb12a28f110807": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419120344LC_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "f67ba7e9ff0974c4d0d6bc34baed594c": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419120344LC_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "6c688c0edfe3a9da0e068e97bc9e6fed": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230526T0810424100_d_oth_d32.npy",
+      "scale": "scale_2km"
+    },
+    "0e19795f5142164171dc0dc1492e9dfd": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230526T0810424100_d_oth_d32.png",
+      "scale": "scale_2km"
+    },
+    "8424b54bcd181a115a6fc5a2f8bdb219": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230526T0810424100_d_oth_d32_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "5ea0c977eaeb9a141f2243a39c8e8340": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230526T0810424100_d_oth_d32_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "79eb6aec0ea84d53d829cfb8608e297a": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419120344LC.npy",
+      "scale": "scale_2km"
+    },
+    "97ca5c7e0faea528831e2518251c99ef": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419120344LC.png",
+      "scale": "scale_2km"
+    },
+    "69de23950f5be0d9c410ec24371eefa6": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419120344LC_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "852b188d1e7617f3eab1bd9a6e76028b": {
+      "pair": "pair_00004",
+      "spot_id": "pair_00004_CH2_TMC2_vs_LRO_NAC_lat_+70.252_lon_+129.887",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419120344LC_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "0cb638e320c0e9d2ce04905fa733e1a8": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230612T2218425665_d_oth_n18.npy",
+      "scale": "scale_1km"
+    },
+    "757ec46812bc37938e228352b9454de2": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230612T2218425665_d_oth_n18.png",
+      "scale": "scale_1km"
+    },
+    "69e7f82a258452b7bc58ebb6dbe0f913": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230612T2218425665_d_oth_n18_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "b8477f416d3d6af1e5238973dcca0b18": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230612T2218425665_d_oth_n18_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "c8002e7d70eedaf934e3f47ce2ddb177": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418276425LC.npy",
+      "scale": "scale_1km"
+    },
+    "799a050a80208af857e0379c2c688fc4": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418276425LC.png",
+      "scale": "scale_1km"
+    },
+    "e5fc859868dc9cb11ed5b50fe4bb2423": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418276425LC_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "b9c283e431670a1bb6386e3968f7098c": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418276425LC_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "754faaee8e3acd52e0489cb7cd0c8d74": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230612T2218425665_d_oth_n18.npy",
+      "scale": "scale_2km"
+    },
+    "8f8512930d4945741fe61d6a6883dd07": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230612T2218425665_d_oth_n18.png",
+      "scale": "scale_2km"
+    },
+    "ff6f04792e3ce29670aa5334ee4b0ae9": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230612T2218425665_d_oth_n18_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "a37ff4608b4713c6ac76ff3d80971996": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230612T2218425665_d_oth_n18_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "2baf5c6669c989ce7629c91c054580b6": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418276425LC.npy",
+      "scale": "scale_2km"
+    },
+    "2e7779da90a560b5f2b7075f7fa09c9c": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418276425LC.png",
+      "scale": "scale_2km"
+    },
+    "2b0e41942be560c349d77a000ad438a4": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418276425LC_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "1ec401d9c6e491fb0dbe072b24ab3f67": {
+      "pair": "pair_00005",
+      "spot_id": "pair_00005_CH2_TMC2_vs_LRO_NAC_lat_+66.544_lon_+256.628",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418276425LC_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "7dd72228512a3561d7fa3b3cd22c18c2": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20211226T2103295074_d_oth_d18.npy",
+      "scale": "scale_1km"
+    },
+    "7e564f9fa84aeee08b82943911e3512f": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20211226T2103295074_d_oth_d18.png",
+      "scale": "scale_1km"
+    },
+    "a7a6a5143f6eec83f753c7ebf2e97297": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20211226T2103295074_d_oth_d18_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "80e62ee5d06672e16e5e41721e85506b": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20211226T2103295074_d_oth_d18_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "c966010faceb33ba493ffcd287fb4635": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418119344LC.npy",
+      "scale": "scale_1km"
+    },
+    "edf1d09a23a307773b130fa846753f74": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418119344LC.png",
+      "scale": "scale_1km"
+    },
+    "dc1a9d69d61227877b4f0bd78b2b351e": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418119344LC_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "8fc2fa8e44ec1e5333f2b9cfe1744a6c": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418119344LC_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "d3a1fdba843fc6958dd018dcf6589bed": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20211226T2103295074_d_oth_d18.npy",
+      "scale": "scale_2km"
+    },
+    "97ef15a3932215775e54f45b5185d129": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20211226T2103295074_d_oth_d18.png",
+      "scale": "scale_2km"
+    },
+    "f474daa08803d0d8ceeb26848aaf55c2": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20211226T2103295074_d_oth_d18_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "c2e21b0760b4ece968b42e4ef72d1b70": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20211226T2103295074_d_oth_d18_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "c1aa9d31b4a74734e96f3d6a37414e6c": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418119344LC.npy",
+      "scale": "scale_2km"
+    },
+    "ff18bda370b43d502b4915aed169d1a2": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418119344LC.png",
+      "scale": "scale_2km"
+    },
+    "1ce31570fb8c90cd8a26f6620fbb7ee6": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418119344LC_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "49cc975a6617ee6602116d51ca132c13": {
+      "pair": "pair_00006",
+      "spot_id": "pair_00006_CH2_TMC2_vs_LRO_NAC_lat_-52.484_lon_+259.112",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1418119344LC_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "0862dd934662fb923065792b5ecf12b1": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230528T0722305575_d_oth_d32.npy",
+      "scale": "scale_1km"
+    },
+    "1472bd19508752c069de0808c169667c": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230528T0722305575_d_oth_d32.png",
+      "scale": "scale_1km"
+    },
+    "2eb2887a39e55fe4e5703bfa1f8e00d6": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230528T0722305575_d_oth_d32_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "0f094e321191eb60be2e409a9fc9fb89": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230528T0722305575_d_oth_d32_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "c826d4e6599ef752ad1cce3cf9316d5f": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419324345LC.npy",
+      "scale": "scale_1km"
+    },
+    "75bc81efa538338cb28d3f3d973dab3c": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419324345LC.png",
+      "scale": "scale_1km"
+    },
+    "cddfbd786b11841d4385b4766de0aed1": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419324345LC_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "a49d1603fed2f87fe54d70c10fcee8b7": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419324345LC_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "e6fa79a5fecc2aeadc46b2a4d3349514": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230528T0722305575_d_oth_d32.npy",
+      "scale": "scale_2km"
+    },
+    "0c9962dcaa4d9bc53e76097a58430b5e": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230528T0722305575_d_oth_d32.png",
+      "scale": "scale_2km"
+    },
+    "4482011ddfcb1b704b34bc2cbaf1d25e": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230528T0722305575_d_oth_d32_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "ed9da959b509b234cb41a58e8850df84": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230528T0722305575_d_oth_d32_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "05363bf2f18d01d719375c7399f6bdd3": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419324345LC.npy",
+      "scale": "scale_2km"
+    },
+    "1fd202fbf7ca05786e5d906e04f7dfbb": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419324345LC.png",
+      "scale": "scale_2km"
+    },
+    "0d7116a4be37bc6e6103842de903912e": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419324345LC_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "b56dbc79fbfd7548cc066bbeb65ed249": {
+      "pair": "pair_00007",
+      "spot_id": "pair_00007_CH2_TMC2_vs_LRO_NAC_lat_+73.205_lon_+102.435",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1419324345LC_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "16208a57cd76d866ddb25d03d5a99f30": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220610T1745099775_d_img_d32.npy",
+      "scale": "scale_1km"
+    },
+    "bb7a768ecaab3779036cd4cf50873ff9": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220610T1745099775_d_img_d32.png",
+      "scale": "scale_1km"
+    },
+    "719ca9eb1978c84352ece2158b67f9e5": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220610T1745099775_d_img_d32_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "872781e8cb94c24c2f2228a6f48af1f5": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220610T1745099775_d_img_d32_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "68ac1f79783218b3cf89a8cd86912a20": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1360841722RC.npy",
+      "scale": "scale_1km"
+    },
+    "702e4ddb9c0952a270f5e989f2a90295": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1360841722RC.png",
+      "scale": "scale_1km"
+    },
+    "48c79651e54b6e1b7069202963153719": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1360841722RC_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "7f1ff4926f3ba389bd61f5082128b5bb": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1360841722RC_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "3a990e1eed1c89da3c1ea661d53c55be": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220610T1745099775_d_img_d32.npy",
+      "scale": "scale_2km"
+    },
+    "2478bcc8b6ab02d91d1c7616df53b0e1": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220610T1745099775_d_img_d32.png",
+      "scale": "scale_2km"
+    },
+    "824947deb439fcd46099738a2fbc7582": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220610T1745099775_d_img_d32_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "175bc12ff31d5f456e147a12307fd0aa": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_nca_20220610T1745099775_d_img_d32_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "6c09420003a88424398a83b5e8b9724f": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1360841722RC.npy",
+      "scale": "scale_2km"
+    },
+    "ea56a62c208b67c2bd32237d60a72d42": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1360841722RC.png",
+      "scale": "scale_2km"
+    },
+    "fb1e38087d03cc274bcb2eeb0e05fa32": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1360841722RC_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "316477bbe1473fce39e03bda5adcd412": {
+      "pair": "pair_00008",
+      "spot_id": "pair_00008_CH2_TMC2_vs_LRO_NAC_lat_+29.615_lon_+55.142",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1360841722RC_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "b79ee575f1c2ebd513b4402170f9490b": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ncf_20220514T1039552931_d_img_d18.npy",
+      "scale": "scale_1km"
+    },
+    "a8ce4aa70e2fa52afc852b0bbfdbd939": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ncf_20220514T1039552931_d_img_d18.png",
+      "scale": "scale_1km"
+    },
+    "06fd2754e9f434a499d93c976f6be1a8": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ncf_20220514T1039552931_d_img_d18_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "22faaad5f6f551762d0578edb5ca2a06": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ncf_20220514T1039552931_d_img_d18_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "baf72622defb7be8d6128ce8b50018b6": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC.npy",
+      "scale": "scale_1km"
+    },
+    "9febbce10e6e67b5c1fc562662651ba1": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC.png",
+      "scale": "scale_1km"
+    },
+    "d7271107787615c6fe4f61960f335aa1": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "c3fa193746c1f1a431922cfa05f0b396": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "a1791e8c5947fba08ca138265a4fde40": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ncf_20220514T1039552931_d_img_d18.npy",
+      "scale": "scale_2km"
+    },
+    "a96f6b912b4ef79f676643445a0fc1e6": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ncf_20220514T1039552931_d_img_d18.png",
+      "scale": "scale_2km"
+    },
+    "a0131bb026a73afc0396f1fc7a5f5ba8": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ncf_20220514T1039552931_d_img_d18_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "03f58c29a5ea23ad185af597af2ec88b": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ncf_20220514T1039552931_d_img_d18_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "99565f9c0ceeabb529492fb11804c456": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC.npy",
+      "scale": "scale_2km"
+    },
+    "774a19ca567419894dd49737f742861e": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC.png",
+      "scale": "scale_2km"
+    },
+    "042c28a3b7bd45034cb85698896a4c7f": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "7b5b7c1165b8c1da1c4a8583a33b762c": {
+      "pair": "pair_00009",
+      "spot_id": "pair_00009_CH2_TMC2_vs_LRO_NAC_lat_+30.458_lon_+54.274",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M1401893303RC_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "582a812b4ed28bbc91c64d62d0303ebc": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18.npy",
+      "scale": "scale_1km"
+    },
+    "e8b31258359997351f4f0cab705bbfba": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18.png",
+      "scale": "scale_1km"
+    },
+    "ec3000de371c4e6430c043853d7b45dc": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "8d7a3f06264d899abeeecc7dce98521f": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "3085aa5faeb1eecfb75ec8c58de484ca": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368.npy",
+      "scale": "scale_1km"
+    },
+    "08031b525967489066ed83786c059d19": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368.png",
+      "scale": "scale_1km"
+    },
+    "c621b45cb7bcfa818fbbb725d2fac4e0": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "25055ea9b2f95b6fcc0789fde14a6746": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "965a8c4049b23285d320149d609b22f3": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18.npy",
+      "scale": "scale_2km"
+    },
+    "050fb827a90e16cbfd5c47adbf6b7a36": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18.png",
+      "scale": "scale_2km"
+    },
+    "d78f7798a2ccc10ee55b1582c660d48f": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "ddc14f5f78ede9282152f99710d0efac": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "3fad75975d53053aa9a93442bcb7886f": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368.npy",
+      "scale": "scale_2km"
+    },
+    "9cbe8d95002916cb65b349a6b2c05893": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368.png",
+      "scale": "scale_2km"
+    },
+    "ae35023bd223a60e00d4d44ad4723993": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "82449b61c9fd493490f42de3763b68e5": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "68593dbbaeda609b93fda010390c30da": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18.npy",
+      "scale": "scale_5km"
+    },
+    "ec1cf0d34a3f59f0f6bf9dfbbd936fcd": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18.png",
+      "scale": "scale_5km"
+    },
+    "d869f7ba85e686a67c52e8b69f696a24": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "5bf70548cfe5c978d582a79dc45d875b": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "82d87182535d1eb27c791554ddd52484": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368.npy",
+      "scale": "scale_5km"
+    },
+    "e41ed944a46a8b5847d49eff380b60a9": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368.png",
+      "scale": "scale_5km"
+    },
+    "905762aa1e04c51a4ba14a4cbd70348b": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "c0ac92de3f07f2b443c1f4d97dbdf108": {
+      "pair": "pair_00010",
+      "spot_id": "pair_00010_CH2_TMC2_vs_SELENE_TC_lat_+81.495_lon_+337.525",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "3c71772464b03b5c790d9883fe5f3e13": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32.npy",
+      "scale": "scale_10km"
+    },
+    "83d966d1561bc0ca1e9662e76f418a8a": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32.png",
+      "scale": "scale_10km"
+    },
+    "81ef8813dafed78dbca5540223e5dd16": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32_photometric.npy",
+      "scale": "scale_10km"
+    },
+    "dd9e924847c9c956c3748390d354d637": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32_shadow_mask.npy",
+      "scale": "scale_10km"
+    },
+    "b599c186acfa98489a401c9aebb0ca2a": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653.npy",
+      "scale": "scale_10km"
+    },
+    "8af8b95b177ceda23916b733bf9a66e0": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653.png",
+      "scale": "scale_10km"
+    },
+    "9f3402dfbd6104516db3ee709b914a39": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653_photometric.npy",
+      "scale": "scale_10km"
+    },
+    "1a0c385249933290712f4c5e2fcb6c5b": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653_shadow_mask.npy",
+      "scale": "scale_10km"
+    },
+    "c8a06c9d71fbc9ad3e91da46a9b20f3b": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32.npy",
+      "scale": "scale_1km"
+    },
+    "6396107050dc8aec31206c28e8bc62c4": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32.png",
+      "scale": "scale_1km"
+    },
+    "e611be7dce2a5020c77c223d884dc797": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "4121bd4d9626b4d47314edfa222c3833": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "c9ac4f1d02e42ee49acdb5f73a14a3b2": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653.npy",
+      "scale": "scale_1km"
+    },
+    "b6fdc4bdc5b5b47936a0fd3c59429db2": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653.png",
+      "scale": "scale_1km"
+    },
+    "cc1cf902fb61a8b12f6049d664e3ad50": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "c9ad07873381371ecb69192162d6ff70": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "cdbc56900df77730d6faefc299d42df8": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32.npy",
+      "scale": "scale_2km"
+    },
+    "2ee035469c4defde2e303abc0fc44382": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32.png",
+      "scale": "scale_2km"
+    },
+    "75b8cce5f02177f1a8214f7737ffb820": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "fa060f5dad22ff251ae2eb323a8fb367": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "313cc43060a2692832448f48bcb1fbfa": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653.npy",
+      "scale": "scale_2km"
+    },
+    "281c5c54240dd474c521c6cf769699b9": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653.png",
+      "scale": "scale_2km"
+    },
+    "ae11471dac5c8cecd3a07f4208a607b4": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "b98046771f05ed5e3becaf6e691a5cb9": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "e16fca465403879995bbaf4dc1fc8ea1": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32.npy",
+      "scale": "scale_5km"
+    },
+    "3ebb88a81d3c2bef47f89b4379b6face": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32.png",
+      "scale": "scale_5km"
+    },
+    "b4de2290deeb02a9d9e82b8bded8132d": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "f0ae0699d68a90ed5d97c545dfe077db": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230112T2319489627_d_oth_d32_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "e89feb5af2380a212f2fcb640c86ddca": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653.npy",
+      "scale": "scale_5km"
+    },
+    "dc20da4b1838614eee61795a6d93a932": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653.png",
+      "scale": "scale_5km"
+    },
+    "06fca22be8ea3d4504deab9be0159228": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "1678749362fb43ba30965bc9ef5ae560": {
+      "pair": "pair_00011",
+      "spot_id": "pair_00011_CH2_TMC2_vs_SELENE_TC_lat_-10.892_lon_+265.322",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC2S2B0_01_03110S109E2653_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "2c4ad9f058efdb3dff66324dd3bc760c": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18.npy",
+      "scale": "scale_1km"
+    },
+    "abf88a49ec3e0da8a507b08cbecda9f7": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18.png",
+      "scale": "scale_1km"
+    },
+    "75eaf09b765b4fef64d307a5352d000c": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "7aabc9bc3da9d708dd7d5ba9ba8b3a9c": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "a6ab985f914e0d3067b7ea29fbca6609": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368.npy",
+      "scale": "scale_1km"
+    },
+    "0369dd51747030b5f2163f29018a8339": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368.png",
+      "scale": "scale_1km"
+    },
+    "ee37caeb8af7917f2e7ccfa0b8ef7ceb": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "7503e762b3f07ce10cbf7f1d6a074d95": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "4abbd97181da9cee026a07cb0d73e8ba": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18.npy",
+      "scale": "scale_2km"
+    },
+    "1a395924eacab70c20b1a9b0956af03e": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18.png",
+      "scale": "scale_2km"
+    },
+    "2c9a009b8e6a12b7d4b5a5cf4f2cd4a0": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "6493e12cd1835bfbb684ecf072537fe6": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "5b85aa2d202753448144720aefbb2789": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368.npy",
+      "scale": "scale_2km"
+    },
+    "1ff21ca703ac521428cebb41a0a9997d": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368.png",
+      "scale": "scale_2km"
+    },
+    "1aeef07537f253c41d656f9d880d4893": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "927ae189df3e520688a8cd3ec859eff0": {
+      "pair": "pair_00012",
+      "spot_id": "pair_00012_CH2_TMC2_vs_SELENE_TC_lat_+81.626_lon_+338.881",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N815E3368_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "ea55dc89e8194709b7a0c528d1a62058": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18.npy",
+      "scale": "scale_1km"
+    },
+    "1a31c849ef8ee0fdb772fb7619acb306": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18.png",
+      "scale": "scale_1km"
+    },
+    "9eda6838fcfe7af40ab1e4a461b74469": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "af68c95c1c9387b357e06535cf1a06cc": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "4e6b89fc6e2d3f08d4894c00bf3ce362": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398.npy",
+      "scale": "scale_1km"
+    },
+    "47c98803a4332fd5eac56ba470857b23": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398.png",
+      "scale": "scale_1km"
+    },
+    "263cb9d83c18d3503e20ebdd3fb2cea9": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "b02d3a03eba2ba7a7831dcbacafe5220": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "ed1f7ac95e02bf7b925a5b9a684d8e6e": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18.npy",
+      "scale": "scale_2km"
+    },
+    "0dfb66149fb6a7d40ade5568da6abac4": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18.png",
+      "scale": "scale_2km"
+    },
+    "72cd741e6c005e6af81314d79101ae19": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "5b5f449b72d54319a26cbea90c0cc369": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "9d4aaebb36803b05ccc40212f8ce6e29": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398.npy",
+      "scale": "scale_2km"
+    },
+    "dfa944c6e36aed79f340d22939cea286": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398.png",
+      "scale": "scale_2km"
+    },
+    "d9f1b8ef29319b3c1978a3f41beec8b1": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "5764683d66767b1f77122da5c86e83e2": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "5ac4d1b89d457ba54e5c964500c6a79b": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18.npy",
+      "scale": "scale_5km"
+    },
+    "40d7c2e866fba6640530930e74325c1b": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18.png",
+      "scale": "scale_5km"
+    },
+    "935c093a99bb0a4afa95e35b012a8a72": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "d6b4496de6ea627193b2db0b1e7c0c84": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1540062646_d_oth_n18_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "88b5ad3d45b7dce0ed6f637a6125846d": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398.npy",
+      "scale": "scale_5km"
+    },
+    "d03e10b74c009b03128390c79236f124": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398.png",
+      "scale": "scale_5km"
+    },
+    "b075675740aec7297ba89c871cffefd1": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "baa0224e283095c4f730fc935c586349": {
+      "pair": "pair_00013",
+      "spot_id": "pair_00013_CH2_TMC2_vs_SELENE_TC_lat_+84.225_lon_+341.764",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "761f9c2ef44ae244be01298ac173fb3b": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18.npy",
+      "scale": "scale_1km"
+    },
+    "0a3df01ce426b386ea1fa210a5fab774": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18.png",
+      "scale": "scale_1km"
+    },
+    "926e011ea2590f81ca7df570a16cfd5d": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "f42c7c703d8bfb2de525aac2d60bb7af": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "d7a00eaefa61a1973078d6109ebfd3da": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398.npy",
+      "scale": "scale_1km"
+    },
+    "43efc9b6a9e1be278da8206d348a9cf0": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398.png",
+      "scale": "scale_1km"
+    },
+    "ce35e36877c29409ae32e34f4f85932f": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "f3ca1b61301759d27f066e4c67d6d54d": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "943a6094a30681750197f777056536f5": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18.npy",
+      "scale": "scale_2km"
+    },
+    "73b5490d05ecfa470ecb386ee230c7aa": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18.png",
+      "scale": "scale_2km"
+    },
+    "24ca1464e43841d4395875f5d901eb3c": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "86098e828c275689b92c9a4bfbbad963": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230731T1934284305_d_oth_n18_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "45a535393973977ba9a286f11a4adbfe": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398.npy",
+      "scale": "scale_2km"
+    },
+    "d8126496a839dd8dcd21a8b9c9df014c": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398.png",
+      "scale": "scale_2km"
+    },
+    "aaa6e45d553aa410d8268539613e7b43": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "5c7cfd9066059eb7b2902aba5951b8b4": {
+      "pair": "pair_00014",
+      "spot_id": "pair_00014_CH2_TMC2_vs_SELENE_TC_lat_+84.226_lon_+340.469",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N842E3398_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "980377d2b93ba0fef5d159178ce3594a": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230704T1441209358_d_oth_d32.npy",
+      "scale": "scale_1km"
+    },
+    "5b687f43f9918cd4b35a6aa541467c20": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230704T1441209358_d_oth_d32.png",
+      "scale": "scale_1km"
+    },
+    "367c52632c89625b61c6d181b43c36ce": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230704T1441209358_d_oth_d32_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "5f3cb2a8a528ad0c9ee592fc993132d4": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230704T1441209358_d_oth_d32_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "32e4392aba05f7846a4890da11b164c2": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N856E3428.npy",
+      "scale": "scale_1km"
+    },
+    "fca59a5ecb08dd3944a18457a9425421": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N856E3428.png",
+      "scale": "scale_1km"
+    },
+    "1fc7c35e268ccbbc7c5845206a0f213f": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N856E3428_photometric.npy",
+      "scale": "scale_1km"
+    },
+    "09d07fcf761cbba4ed5d3abf5edf2ced": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N856E3428_shadow_mask.npy",
+      "scale": "scale_1km"
+    },
+    "91151dc972d6470ac247d9393728992a": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230704T1441209358_d_oth_d32.npy",
+      "scale": "scale_2km"
+    },
+    "0c3d1263950a37c6bca8e5f9fba64032": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230704T1441209358_d_oth_d32.png",
+      "scale": "scale_2km"
+    },
+    "09d29b01beaf3aa238903530d70e0245": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230704T1441209358_d_oth_d32_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "bc8dab0a34fc563e10b101beaf066b32": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "source",
+      "file": "sensor_CH2_TMC2_ch2_tmc_ndn_20230704T1441209358_d_oth_d32_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "68b079754206afdd66e78a9bee09151c": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N856E3428.npy",
+      "scale": "scale_2km"
+    },
+    "11f9ae56f6764ba68c529d1f7ea48c72": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N856E3428.png",
+      "scale": "scale_2km"
+    },
+    "47788b7a9dad4e873ae579873720e306": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N856E3428_photometric.npy",
+      "scale": "scale_2km"
+    },
+    "cffdcfd25b1927b9d268bbaf7c44877d": {
+      "pair": "pair_00015",
+      "spot_id": "pair_00015_CH2_TMC2_vs_SELENE_TC_lat_+84.928_lon_+341.034",
+      "role": "reference",
+      "file": "sensor_SELENE_TC_TC1S2B0_01_07118N856E3428_shadow_mask.npy",
+      "scale": "scale_2km"
+    },
+    "e5e32a75f23a710718712b8ebff1f929": {
+      "pair": "pair_00016",
+      "spot_id": "pair_00016_IIRS_vs_LRO_NAC_lat_+60.429_lon_+33.567",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221206T2009398761_d_img_d32.npy",
+      "scale": "scale_5km"
+    },
+    "6ef33e6075a83fa3d53f6d50c6538ed7": {
+      "pair": "pair_00016",
+      "spot_id": "pair_00016_IIRS_vs_LRO_NAC_lat_+60.429_lon_+33.567",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221206T2009398761_d_img_d32.png",
+      "scale": "scale_5km"
+    },
+    "8eb99c983462eb14b23e1fa6b49ab2d5": {
+      "pair": "pair_00016",
+      "spot_id": "pair_00016_IIRS_vs_LRO_NAC_lat_+60.429_lon_+33.567",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221206T2009398761_d_img_d32_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "71d19e815848c722c6a57f77bf679b06": {
+      "pair": "pair_00016",
+      "spot_id": "pair_00016_IIRS_vs_LRO_NAC_lat_+60.429_lon_+33.567",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221206T2009398761_d_img_d32_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "c13c1671230689365204c8d02041eb13": {
+      "pair": "pair_00016",
+      "spot_id": "pair_00016_IIRS_vs_LRO_NAC_lat_+60.429_lon_+33.567",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M106661172LC.npy",
+      "scale": "scale_5km"
+    },
+    "c7ce2800a42450c6907dc873336ef84d": {
+      "pair": "pair_00016",
+      "spot_id": "pair_00016_IIRS_vs_LRO_NAC_lat_+60.429_lon_+33.567",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M106661172LC.png",
+      "scale": "scale_5km"
+    },
+    "c2a81cb76761a9a3379929abff348a2c": {
+      "pair": "pair_00016",
+      "spot_id": "pair_00016_IIRS_vs_LRO_NAC_lat_+60.429_lon_+33.567",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M106661172LC_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "dfc4c132082a8001700630877cd7ad1e": {
+      "pair": "pair_00016",
+      "spot_id": "pair_00016_IIRS_vs_LRO_NAC_lat_+60.429_lon_+33.567",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M106661172LC_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "a72da1948c1e6113a3f778f964e1292a": {
+      "pair": "pair_00017",
+      "spot_id": "pair_00017_IIRS_vs_LRO_NAC_lat_+60.369_lon_+34.504",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221206T2009398754_d_img_n18.npy",
+      "scale": "scale_5km"
+    },
+    "b2fccedd4c9fb08f36bbb779c65b7575": {
+      "pair": "pair_00017",
+      "spot_id": "pair_00017_IIRS_vs_LRO_NAC_lat_+60.369_lon_+34.504",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221206T2009398754_d_img_n18.png",
+      "scale": "scale_5km"
+    },
+    "2d3857b78c62c6df2e0bcd2981c4fe65": {
+      "pair": "pair_00017",
+      "spot_id": "pair_00017_IIRS_vs_LRO_NAC_lat_+60.369_lon_+34.504",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221206T2009398754_d_img_n18_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "30abeece4524fc23c75e2a6a681114a4": {
+      "pair": "pair_00017",
+      "spot_id": "pair_00017_IIRS_vs_LRO_NAC_lat_+60.369_lon_+34.504",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221206T2009398754_d_img_n18_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "4e4ba676bbe6119e7aff4f1ec9311655": {
+      "pair": "pair_00017",
+      "spot_id": "pair_00017_IIRS_vs_LRO_NAC_lat_+60.369_lon_+34.504",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M106654001LC.npy",
+      "scale": "scale_5km"
+    },
+    "0fa7c30005d5b66ecf8cf85f4eebc2ea": {
+      "pair": "pair_00017",
+      "spot_id": "pair_00017_IIRS_vs_LRO_NAC_lat_+60.369_lon_+34.504",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M106654001LC.png",
+      "scale": "scale_5km"
+    },
+    "95bab6247083d6220246a7c4f654e7c5": {
+      "pair": "pair_00017",
+      "spot_id": "pair_00017_IIRS_vs_LRO_NAC_lat_+60.369_lon_+34.504",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M106654001LC_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "7d4a12fea5591c4447c4cf9cd5bdb087": {
+      "pair": "pair_00017",
+      "spot_id": "pair_00017_IIRS_vs_LRO_NAC_lat_+60.369_lon_+34.504",
+      "role": "reference",
+      "file": "sensor_LRO_NAC_M106654001LC_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "0b0560bbc44cb88d7b09718017606a8f": {
+      "pair": "pair_00018",
+      "spot_id": "pair_00018_IIRS_vs_SELENE_MI_lat_+77.749_lon_+300.540",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32.npy",
+      "scale": "scale_10km"
+    },
+    "591931e763831a37a3183e9c6bac16b4": {
+      "pair": "pair_00018",
+      "spot_id": "pair_00018_IIRS_vs_SELENE_MI_lat_+77.749_lon_+300.540",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32.png",
+      "scale": "scale_10km"
+    },
+    "d31f3deb7304cfdc57fa85d2caf42a3a": {
+      "pair": "pair_00018",
+      "spot_id": "pair_00018_IIRS_vs_SELENE_MI_lat_+77.749_lon_+300.540",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32_photometric.npy",
+      "scale": "scale_10km"
+    },
+    "5a1a3f735d05de6fe147af9e709e1a2b": {
+      "pair": "pair_00018",
+      "spot_id": "pair_00018_IIRS_vs_SELENE_MI_lat_+77.749_lon_+300.540",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32_shadow_mask.npy",
+      "scale": "scale_10km"
+    },
+    "58d88cf5d5760e2359091f893ca4c977": {
+      "pair": "pair_00018",
+      "spot_id": "pair_00018_IIRS_vs_SELENE_MI_lat_+77.749_lon_+300.540",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01409N778E3005.npy",
+      "scale": "scale_10km"
+    },
+    "700ef654c2361d81ace8f35af44389f7": {
+      "pair": "pair_00018",
+      "spot_id": "pair_00018_IIRS_vs_SELENE_MI_lat_+77.749_lon_+300.540",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01409N778E3005.png",
+      "scale": "scale_10km"
+    },
+    "2285765d8c0f660a6b93e27e551d078c": {
+      "pair": "pair_00018",
+      "spot_id": "pair_00018_IIRS_vs_SELENE_MI_lat_+77.749_lon_+300.540",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01409N778E3005_photometric.npy",
+      "scale": "scale_10km"
+    },
+    "f241c61d7ce7b9f87592b4c3aa9d1067": {
+      "pair": "pair_00018",
+      "spot_id": "pair_00018_IIRS_vs_SELENE_MI_lat_+77.749_lon_+300.540",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01409N778E3005_shadow_mask.npy",
+      "scale": "scale_10km"
+    },
+    "0901123154f8b92d2f12b7bbd359abba": {
+      "pair": "pair_00019",
+      "spot_id": "pair_00019_IIRS_vs_SELENE_MI_lat_+78.949_lon_+301.239",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32.npy",
+      "scale": "scale_10km"
+    },
+    "0de21e75a8612141e9f73730d93ce940": {
+      "pair": "pair_00019",
+      "spot_id": "pair_00019_IIRS_vs_SELENE_MI_lat_+78.949_lon_+301.239",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32.png",
+      "scale": "scale_10km"
+    },
+    "b96b9345b8e54510a7acd4d006837106": {
+      "pair": "pair_00019",
+      "spot_id": "pair_00019_IIRS_vs_SELENE_MI_lat_+78.949_lon_+301.239",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32_photometric.npy",
+      "scale": "scale_10km"
+    },
+    "f29bb7a7649a26f88340bc018001a056": {
+      "pair": "pair_00019",
+      "spot_id": "pair_00019_IIRS_vs_SELENE_MI_lat_+78.949_lon_+301.239",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32_shadow_mask.npy",
+      "scale": "scale_10km"
+    },
+    "1a0c41b67f27d9ca3d8eb094fd8a7b8b": {
+      "pair": "pair_00019",
+      "spot_id": "pair_00019_IIRS_vs_SELENE_MI_lat_+78.949_lon_+301.239",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01408N789E3015.npy",
+      "scale": "scale_10km"
+    },
+    "a40d7c606088285390c9dc6cd80a2e34": {
+      "pair": "pair_00019",
+      "spot_id": "pair_00019_IIRS_vs_SELENE_MI_lat_+78.949_lon_+301.239",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01408N789E3015.png",
+      "scale": "scale_10km"
+    },
+    "4d4dc458f4cb2e9577d976d6e79520f6": {
+      "pair": "pair_00019",
+      "spot_id": "pair_00019_IIRS_vs_SELENE_MI_lat_+78.949_lon_+301.239",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01408N789E3015_photometric.npy",
+      "scale": "scale_10km"
+    },
+    "1b783723f50ab8c7d31e82ea5fd78418": {
+      "pair": "pair_00019",
+      "spot_id": "pair_00019_IIRS_vs_SELENE_MI_lat_+78.949_lon_+301.239",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01408N789E3015_shadow_mask.npy",
+      "scale": "scale_10km"
+    },
+    "f8acefb09f3b9767eeaba395c57f394b": {
+      "pair": "pair_00020",
+      "spot_id": "pair_00020_IIRS_vs_SELENE_MI_lat_+78.323_lon_+300.462",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32.npy",
+      "scale": "scale_10km"
+    },
+    "5f8134df045d42ebe827be0077815506": {
+      "pair": "pair_00020",
+      "spot_id": "pair_00020_IIRS_vs_SELENE_MI_lat_+78.323_lon_+300.462",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32.png",
+      "scale": "scale_10km"
+    },
+    "7c42bd7b6c1d6642741da4ae886be3b1": {
+      "pair": "pair_00020",
+      "spot_id": "pair_00020_IIRS_vs_SELENE_MI_lat_+78.323_lon_+300.462",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32_photometric.npy",
+      "scale": "scale_10km"
+    },
+    "18d6001176791aeaedf6b0271713c406": {
+      "pair": "pair_00020",
+      "spot_id": "pair_00020_IIRS_vs_SELENE_MI_lat_+78.323_lon_+300.462",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32_shadow_mask.npy",
+      "scale": "scale_10km"
+    },
+    "112b34c5cfe74808abbbbc2e79b47d28": {
+      "pair": "pair_00020",
+      "spot_id": "pair_00020_IIRS_vs_SELENE_MI_lat_+78.323_lon_+300.462",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01409N783E3004.npy",
+      "scale": "scale_10km"
+    },
+    "affd02f2906caee57beda25ff11663d1": {
+      "pair": "pair_00020",
+      "spot_id": "pair_00020_IIRS_vs_SELENE_MI_lat_+78.323_lon_+300.462",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01409N783E3004.png",
+      "scale": "scale_10km"
+    },
+    "ed1ceae4b52adf8a27f9b0bba49130d2": {
+      "pair": "pair_00020",
+      "spot_id": "pair_00020_IIRS_vs_SELENE_MI_lat_+78.323_lon_+300.462",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01409N783E3004_photometric.npy",
+      "scale": "scale_10km"
+    },
+    "3a7ee6d7cec59a3c996d8af5dba4195e": {
+      "pair": "pair_00020",
+      "spot_id": "pair_00020_IIRS_vs_SELENE_MI_lat_+78.323_lon_+300.462",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01409N783E3004_shadow_mask.npy",
+      "scale": "scale_10km"
+    },
+    "ec106c9bb95ad6156fda7a21dba36000": {
+      "pair": "pair_00021",
+      "spot_id": "pair_00021_IIRS_vs_SELENE_MI_lat_+47.144_lon_+132.348",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20210712T0254251713_d_img_d32.npy",
+      "scale": "scale_5km"
+    },
+    "2f9d73e22da2ac202994faf59eb75c56": {
+      "pair": "pair_00021",
+      "spot_id": "pair_00021_IIRS_vs_SELENE_MI_lat_+47.144_lon_+132.348",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20210712T0254251713_d_img_d32.png",
+      "scale": "scale_5km"
+    },
+    "ae809c601dc119c05595d22209d1b4bb": {
+      "pair": "pair_00021",
+      "spot_id": "pair_00021_IIRS_vs_SELENE_MI_lat_+47.144_lon_+132.348",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20210712T0254251713_d_img_d32_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "66fc2ad6f4fce8c1ca68dbcd929dd1e7": {
+      "pair": "pair_00021",
+      "spot_id": "pair_00021_IIRS_vs_SELENE_MI_lat_+47.144_lon_+132.348",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20210712T0254251713_d_img_d32_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "18875c7e1b4a32fe7cf8ec06150e4de3": {
+      "pair": "pair_00021",
+      "spot_id": "pair_00021_IIRS_vs_SELENE_MI_lat_+47.144_lon_+132.348",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_02234N472E1326.npy",
+      "scale": "scale_5km"
+    },
+    "977a42e191149c484ef88cf9aeaa3559": {
+      "pair": "pair_00021",
+      "spot_id": "pair_00021_IIRS_vs_SELENE_MI_lat_+47.144_lon_+132.348",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_02234N472E1326.png",
+      "scale": "scale_5km"
+    },
+    "6d633d6bb5fc7c60bec53485cf6b0c37": {
+      "pair": "pair_00021",
+      "spot_id": "pair_00021_IIRS_vs_SELENE_MI_lat_+47.144_lon_+132.348",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_02234N472E1326_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "f84dfb977e5c6beb9e7bd965b49dfe24": {
+      "pair": "pair_00021",
+      "spot_id": "pair_00021_IIRS_vs_SELENE_MI_lat_+47.144_lon_+132.348",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_02234N472E1326_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "b5c810a0f2ac719bc973570056959f8d": {
+      "pair": "pair_00022",
+      "spot_id": "pair_00022_IIRS_vs_SELENE_MI_lat_+46.562_lon_+132.346",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20210712T0254251713_d_img_d32.npy",
+      "scale": "scale_5km"
+    },
+    "bb93b90adcab1f1a0791280b9d5ea3bd": {
+      "pair": "pair_00022",
+      "spot_id": "pair_00022_IIRS_vs_SELENE_MI_lat_+46.562_lon_+132.346",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20210712T0254251713_d_img_d32.png",
+      "scale": "scale_5km"
+    },
+    "d7a61671eb2fbe87be84da55ad1685f9": {
+      "pair": "pair_00022",
+      "spot_id": "pair_00022_IIRS_vs_SELENE_MI_lat_+46.562_lon_+132.346",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20210712T0254251713_d_img_d32_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "ecf035f5cb887681549af423149bbc6b": {
+      "pair": "pair_00022",
+      "spot_id": "pair_00022_IIRS_vs_SELENE_MI_lat_+46.562_lon_+132.346",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20210712T0254251713_d_img_d32_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "eb8dd7756f57a9824331b9fa2a558347": {
+      "pair": "pair_00022",
+      "spot_id": "pair_00022_IIRS_vs_SELENE_MI_lat_+46.562_lon_+132.346",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_02234N466E1326.npy",
+      "scale": "scale_5km"
+    },
+    "f7b3385a1c28efe902aef064c4490701": {
+      "pair": "pair_00022",
+      "spot_id": "pair_00022_IIRS_vs_SELENE_MI_lat_+46.562_lon_+132.346",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_02234N466E1326.png",
+      "scale": "scale_5km"
+    },
+    "74b6d64c7af83dfbd80df15772d8645e": {
+      "pair": "pair_00022",
+      "spot_id": "pair_00022_IIRS_vs_SELENE_MI_lat_+46.562_lon_+132.346",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_02234N466E1326_photometric.npy",
+      "scale": "scale_5km"
+    },
+    "67ad2c079af560721c5589f313408d69": {
+      "pair": "pair_00022",
+      "spot_id": "pair_00022_IIRS_vs_SELENE_MI_lat_+46.562_lon_+132.346",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_02234N466E1326_shadow_mask.npy",
+      "scale": "scale_5km"
+    },
+    "58921db2bdf24ec81400951e5f17d4df": {
+      "pair": "pair_00023",
+      "spot_id": "pair_00023_IIRS_vs_SELENE_MI_lat_+75.480_lon_+300.649",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32.npy",
+      "scale": "scale_10km"
+    },
+    "fa2ec5c63ff181efd4e777db4bdb99a2": {
+      "pair": "pair_00023",
+      "spot_id": "pair_00023_IIRS_vs_SELENE_MI_lat_+75.480_lon_+300.649",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32.png",
+      "scale": "scale_10km"
+    },
+    "5f6c6ea1ac73f8bf4d488dfae6e5e694": {
+      "pair": "pair_00023",
+      "spot_id": "pair_00023_IIRS_vs_SELENE_MI_lat_+75.480_lon_+300.649",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32_photometric.npy",
+      "scale": "scale_10km"
+    },
+    "4c53d215188e51b126d119e4885ae848": {
+      "pair": "pair_00023",
+      "spot_id": "pair_00023_IIRS_vs_SELENE_MI_lat_+75.480_lon_+300.649",
+      "role": "source",
+      "file": "sensor_IIRS_ch2_iir_nci_20221214T0151528390_d_img_d32_shadow_mask.npy",
+      "scale": "scale_10km"
+    },
+    "5ef2f3af0fdb6651b703b4ff48c57533": {
+      "pair": "pair_00023",
+      "spot_id": "pair_00023_IIRS_vs_SELENE_MI_lat_+75.480_lon_+300.649",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01409N755E3007.npy",
+      "scale": "scale_10km"
+    },
+    "42843440e4bcc74a0b2db73a64a50377": {
+      "pair": "pair_00023",
+      "spot_id": "pair_00023_IIRS_vs_SELENE_MI_lat_+75.480_lon_+300.649",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01409N755E3007.png",
+      "scale": "scale_10km"
+    },
+    "3166b2733a094fc0f98323b80b6d5a37": {
+      "pair": "pair_00023",
+      "spot_id": "pair_00023_IIRS_vs_SELENE_MI_lat_+75.480_lon_+300.649",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01409N755E3007_photometric.npy",
+      "scale": "scale_10km"
+    },
+    "d5ba538c414619be373d317d6faf9b39": {
+      "pair": "pair_00023",
+      "spot_id": "pair_00023_IIRS_vs_SELENE_MI_lat_+75.480_lon_+300.649",
+      "role": "reference",
+      "file": "sensor_SELENE_MI_MVA_2B2_01_01409N755E3007_shadow_mask.npy",
+      "scale": "scale_10km"
+    }
+  }
+}
