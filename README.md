@@ -474,7 +474,7 @@ python panjika_studio.py
 ### Environment Setup
 ```bash
 # Clone the repository
-git clone https://github.com/Praneet0327/MoonX.git Panjika
+git clone https://github.com/Praneet0327/Panjika.git
 cd Panjika
 
 # Create and activate conda environment
@@ -584,7 +584,7 @@ If you use Panjika in your research or mission operations, please cite:
   author = {Singh, Praneet},
   year = {2026},
   publisher = {GitHub},
-  howpublished = {\url{https://github.com/Praneet0327/MoonX}},
+  howpublished = {\url{https://github.com/Praneet0327/Panjika}},
   note = {ISRO Problem Statement 26166}
 }
 ```
