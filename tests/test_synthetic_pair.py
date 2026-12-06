@@ -3,12 +3,18 @@ End-to-End Verification Test against Known Ground-Truth Geometric Warp.
 Verifies sub-pixel accuracy on realistic simulated lunar crater topography.
 """
 
+import sys
 import unittest
+from pathlib import Path
 import numpy as np
 import cv2
 import torch
 
-from MoonX.pipeline.register_engine import MoonXRegistrationEngine
+_panjika_root = Path(__file__).resolve().parent.parent
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
+
+from pipeline.register_engine import PanjikaRegistrationEngine
 
 
 class TestEndToEndRegistration(unittest.TestCase):
@@ -37,7 +43,7 @@ class TestEndToEndRegistration(unittest.TestCase):
         # img_src is warped from img_ref via M_gt
         img_src = cv2.warpAffine(img_ref, M_gt, (W, H), flags=cv2.INTER_CUBIC)
 
-        engine = MoonXRegistrationEngine()
+        engine = PanjikaRegistrationEngine()
         results = engine.register_pair(
             img_src,
             img_ref,

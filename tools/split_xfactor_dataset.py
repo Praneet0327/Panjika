@@ -11,7 +11,7 @@ def generate_xfactor_splits():
     df_map = pd.read_csv(csv_path)
 
     dirs = sorted([d for d in os.listdir(base) if os.path.isdir(os.path.join(base, d))])
-    print(f"[MoonX] Scanning X-Factor curated pairs: {len(dirs)} directories on disk.")
+    print(f"[Panjika] Scanning X-Factor curated pairs: {len(dirs)} directories on disk.")
 
     records = []
     for d in dirs:
@@ -191,17 +191,17 @@ def generate_xfactor_splits():
     df[df['split'] == 'test'].to_csv(test_csv_path, index=False)
     print(f"[SAVED] Split CSVs: train.csv ({len(df[df['split']=='train'])}), val.csv ({len(df[df['split']=='val'])}), test.csv ({len(df[df['split']=='test'])})")
 
-    # Also mirror into MoonX/data/splits
-    moonx_splits_dir = r'C:\Users\prane\Desktop\Selenographia\MoonX\data\splits'
-    os.makedirs(moonx_splits_dir, exist_ok=True)
+    # Also mirror into data/splits
+    panjika_splits_dir = r'C:\Users\prane\Desktop\Selenographia\Panjika\data\splits'
+    os.makedirs(panjika_splits_dir, exist_ok=True)
     
-    with open(os.path.join(moonx_splits_dir, 'splits.json'), 'w') as f:
+    with open(os.path.join(panjika_splits_dir, 'splits.json'), 'w') as f:
         json.dump(splits_json, f, indent=2)
-    df.to_csv(os.path.join(moonx_splits_dir, 'dataset_splits.csv'), index=False)
-    df[df['split'] == 'train'].to_csv(os.path.join(moonx_splits_dir, 'train.csv'), index=False)
-    df[df['split'] == 'val'].to_csv(os.path.join(moonx_splits_dir, 'val.csv'), index=False)
-    df[df['split'] == 'test'].to_csv(os.path.join(moonx_splits_dir, 'test.csv'), index=False)
-    print(f"[MIRRORED] Saved splits directly to MoonX package at: {moonx_splits_dir}")
+    df.to_csv(os.path.join(panjika_splits_dir, 'dataset_splits.csv'), index=False)
+    df[df['split'] == 'train'].to_csv(os.path.join(panjika_splits_dir, 'train.csv'), index=False)
+    df[df['split'] == 'val'].to_csv(os.path.join(panjika_splits_dir, 'val.csv'), index=False)
+    df[df['split'] == 'test'].to_csv(os.path.join(panjika_splits_dir, 'test.csv'), index=False)
+    print(f"[MIRRORED] Saved splits directly to Panjika package at: {panjika_splits_dir}")
 
     # Summary statistics
     print("\n" + "="*70)

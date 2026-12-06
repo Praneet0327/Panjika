@@ -541,7 +541,7 @@ class UniversalLunarDatasetPair:
             self.product_B = UniversalLunarProduct(subdirs[1])
         elif len(zips) >= 2:
             # Staged extraction dir
-            stage_dir = Path("MoonX/data/bundle_test")
+            stage_dir = Path("data/bundle_test")
             stage_dir.mkdir(parents=True, exist_ok=True)
             import zipfile
             for z in zips[:2]:

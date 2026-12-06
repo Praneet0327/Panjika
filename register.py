@@ -1,5 +1,5 @@
 """
-MoonX CLI Root Launcher.
+Panjika CLI Root Launcher.
 Allows executing registration directly via:
     python register.py --input "<path_to_lunar_product_pair>"
 """
@@ -16,12 +16,11 @@ os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
 os.environ["NUMEXPR_NUM_THREADS"] = "1"
 
 _current = Path(__file__).resolve().parent
-_repo_root = _current.parent
 
-if str(_repo_root) not in sys.path:
-    sys.path.insert(0, str(_repo_root))
+if str(_current) not in sys.path:
+    sys.path.insert(0, str(_current))
 
-from MoonX.tools.register_any_pair import main
+from tools.register_any_pair import main
 
 if __name__ == "__main__":
     main()

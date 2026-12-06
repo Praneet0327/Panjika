@@ -1,6 +1,6 @@
-# MoonX SIH 2026 Planetary Registration Benchmark Results
+# Panjika SIH 2026 Planetary Registration Benchmark Results
 
-This directory contains the evaluation results, photogrammetric transformation models, and visual verification artifacts for **MoonX** evaluated against the **Smart India Hackathon 2026 (SIH 2026)** test dataset (`data_for_sih_2026`).
+This directory contains the evaluation results, photogrammetric transformation models, and visual verification artifacts for **Panjika** evaluated against the **Smart India Hackathon 2026 (SIH 2026)** test dataset (`data_for_sih_2026`).
 
 The benchmark evaluates sub-pixel autonomous registration across high-resolution full-scene **Chandrayaan-2 OHRC** (Orbital High-Resolution Camera) and **Chandrayaan-2 IIRS** (Imaging Infra-Red Spectrometer) planetary imagery under extreme lunar polar illumination conditions.
 
@@ -8,7 +8,7 @@ The benchmark evaluates sub-pixel autonomous registration across high-resolution
 
 ## 1. Executive Summary Table
 
-All results were generated using the **Alignmoon** environment (`/opt/anaconda3/envs/Alignmoon/bin/python`) using the fine-tuned `SelenLoFTR` transformer weights (`MoonX/weights/selen_loftr_processed_finetuned.pt`) with physically constrained transformation estimation ($s \in [0.60, 1.40]$, aspect shear $\le 25\%$, sensor reflection awareness).
+All results were generated using the **Alignmoon** environment (`/opt/anaconda3/envs/Alignmoon/bin/python`) using the fine-tuned `Panjika` transformer weights (`weights/panjika_processed_finetuned.pt`) with physically constrained transformation estimation ($s \in [0.60, 1.40]$, aspect shear $\le 25\%$, sensor reflection awareness).
 
 | Pair ID | Sensor | Raster Dimensions (Ref vs Src) | Sun Elevation | Status | Total Matches | Inliers | RMSE (px) | Median Error (px) | Physical Scale ($s_x, s_y$) | Transform Model & Redundancy |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -49,7 +49,7 @@ To verify that the model is genuinely estimating physical planetary ground coord
 
 In standard computer vision benchmarks, unconstrained 6-DOF affine RANSAC (`cv2.estimateAffine2D`) is often used. When applied to narrow pushbroom lunar swaths ($5000 \times 600$), unconstrained estimators frequently produce deceptive illusions:
 
-| Metric | Unconstrained Baseline (Overfitted Illusion) | MoonX Photogrammetric Pipeline (Current) |
+| Metric | Unconstrained Baseline (Overfitted Illusion) | Panjika Photogrammetric Pipeline (Current) |
 | :--- | :--- | :--- |
 | **Physical Scale ($s_x, s_y$)** | **$2.3\times$ to $146.4\times$** (Physically impossible) | **$0.85\times$ to $1.24\times$** (Matches true orbit altitude) |
 | **Crater Morphology** | Sheared by up to $10\times$ into flattened ellipses | Preserves authentic circular crater geometry |
@@ -75,7 +75,7 @@ In standard computer vision benchmarks, unconstrained 6-DOF affine RANSAC (`cv2.
 
 ### 4. Calibrated Dual-Softmax Cross-Attention
 - **Problem**: For a feature map with $N = 4096$ tokens, default coarse thresholds ($0.0008$) truncate true mutual nearest-neighbor peaks because uniform probability is $1/4096 \approx 2.4 \times 10^{-4}$ and dual probability $p_A \times p_B \sim 10^{-5}$.
-- **Solution**: Calibrated `coarse_thresh = 2e-5` in `SelenLoFTR`.
+- **Solution**: Calibrated `coarse_thresh = 2e-5` in `Panjika`.
 
 ### 5. Radiometric Linear Scaling & NaN-Masked Destriping
 - **Problem**: Percentile contrast stretching on calibrated 8-bit GeoTIFFs shifts the zero level and destroys faint shadow gradients. Destriping without zero-masking corrupted columns with black borders.
@@ -143,7 +143,7 @@ In standard computer vision benchmarks, unconstrained 6-DOF affine RANSAC (`cv2.
 Each evaluated pair produces visual and numerical registration deliverables:
 
 ```
-MoonX/results/sih_2026_evaluation/
+results/sih_2026_evaluation/
 ├── README.md                                          <- This documentation
 ├── sih_2026_evaluation_summary.json                   <- Comprehensive JSON benchmark summary
 ├── OHRC_OHRXXD18CHO2359602NNNN24342131250969_V1_0_03/
@@ -165,11 +165,11 @@ MoonX/results/sih_2026_evaluation/
 To re-run the benchmark evaluation across all 6 planetary image pairs:
 
 ```bash
-# Activate the MoonX environment
+# Activate the Panjika environment
 conda activate Alignmoon
 
 # Execute the benchmark from workspace root
-PYTHONPATH=. /opt/anaconda3/envs/Alignmoon/bin/python MoonX/tools/run_sih_2026_evaluation.py
+PYTHONPATH=. /opt/anaconda3/envs/Alignmoon/bin/python Panjika/tools/run_sih_2026_evaluation.py
 ```
 
 The script outputs per-pair progress to the console and generates the updated `sih_2026_evaluation_summary.json` upon completion.

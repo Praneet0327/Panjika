@@ -1,21 +1,27 @@
 """
-Unit tests for MoonX Core modules: PDS Parser, Illumination, Adapters, Geometry, and ANMS.
+Unit tests for Panjika Core modules: PDS Parser, Illumination, Adapters, Geometry, and ANMS.
 """
 
+import sys
 import unittest
+from pathlib import Path
 import numpy as np
 import torch
 import cv2
 
-from MoonX.core.pds_parser import PDSMetadataParser
-from MoonX.core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
-from MoonX.core.multi_modal_adapter import IIRSAdapter, PanchromaticAdapter, SensorModalityNormalizer
-from MoonX.core.pushbroom_geometry import PushbroomGeometryModel, CoarseDisplacementEstimator
-from MoonX.core.scale_pyramid import ScalePyramidResampler
-from MoonX.core.anms import adaptive_non_maximal_suppression, compute_spatial_uniformity
+_panjika_root = Path(__file__).resolve().parent.parent
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
+
+from core.pds_parser import PDSMetadataParser
+from core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
+from core.multi_modal_adapter import IIRSAdapter, PanchromaticAdapter, SensorModalityNormalizer
+from core.pushbroom_geometry import PushbroomGeometryModel, CoarseDisplacementEstimator
+from core.scale_pyramid import ScalePyramidResampler
+from core.anms import adaptive_non_maximal_suppression, compute_spatial_uniformity
 
 
-class TestMoonXCore(unittest.TestCase):
+class TestPanjikaCore(unittest.TestCase):
 
     def test_lommel_seeliger(self):
         norm = LommelSeeligerNormalizer()

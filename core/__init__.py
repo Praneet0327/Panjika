@@ -1,5 +1,5 @@
 """
-MoonX Core Processing Subsystem.
+Panjika Core Processing Subsystem.
 """
 
 from .pds_parser import PDSMetadataParser

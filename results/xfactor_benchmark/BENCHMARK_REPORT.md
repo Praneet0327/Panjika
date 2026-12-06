@@ -1,5 +1,5 @@
 # X-Factor Multi-Modal Lunar Registration Benchmark Report
-**System**: MoonX `SelenLoFTR-X` Neural Planetary Co-Registration Engine  
+**System**: Panjika `Panjika-X` Neural Planetary Co-Registration Engine  
 **Hardware Platform**: NVIDIA GeForce RTX 4070 Laptop GPU (8.00 GB VRAM)  
 **Input Resolution**: Native $512 \times 512$ pixels (Strictly zero cropping, zero downsampling)  
 **Evaluation Set**: 159 Held-Out Test Pairs (Group-Stratified, Zero Spatial / Multi-Scale Leakage)  

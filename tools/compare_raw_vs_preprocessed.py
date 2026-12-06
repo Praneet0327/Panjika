@@ -1,5 +1,5 @@
 """
-Apples-to-Apples Comparison: SelenLoFTR on Raw Un-preprocessed vs Preprocessed Data.
+Apples-to-Apples Comparison: Panjika on Raw Un-preprocessed vs Preprocessed Data.
 Runs across the exact same 159 held-out test pairs on NVIDIA RTX 4070 GPU.
 Compares:
   - Raw Radiance (source.npy, reference.npy: NO Lommel-Seeliger, un-preprocessed)
@@ -18,8 +18,12 @@ import cv2
 import torch
 from skimage.metrics import structural_similarity as ssim_fn
 
-from MoonX.models.selen_loftr import SelenLoFTR
-from MoonX.core.anms import adaptive_non_maximal_suppression
+_panjika_root = Path(__file__).resolve().parent.parent
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
+
+from models.panjika import Panjika
+from core.anms import adaptive_non_maximal_suppression
 
 
 def compute_mutual_information(img1: np.ndarray, img2: np.ndarray, bins: int = 64) -> float:
@@ -67,9 +71,9 @@ def load_array(pair_dir: Path, prefix: str, use_preprocessed: bool) -> np.ndarra
 
 def run_pipeline(use_preprocessed: bool):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    weights_path = r"MoonX\weights\selen_loftr_best.pt"
+    weights_path = r"Panjika\weights\panjika_best.pt"
     
-    model = SelenLoFTR(d_model=128, n_heads=4, num_layers=2).to(device)
+    model = Panjika(d_model=128, n_heads=4, num_layers=2).to(device)
     ckpt = torch.load(weights_path, map_location=device, weights_only=False)
     model.load_state_dict(ckpt.get("model_state_dict", ckpt), strict=False)
     model.eval()
@@ -293,12 +297,12 @@ def run_pipeline(use_preprocessed: bool):
 
 
 def main():
-    print("[1/2] Running SelenLoFTR on RAW UN-PREPROCESSED data (source.npy, reference.npy)...")
+    print("[1/2] Running Panjika on RAW UN-PREPROCESSED data (source.npy, reference.npy)...")
     t0 = time.time()
     df_raw = run_pipeline(use_preprocessed=False)
     print(f"Completed Raw evaluation in {time.time() - t0:.1f}s.")
 
-    print("\n[2/2] Running SelenLoFTR on PREPROCESSED data (source_ls.npy, reference_ls.npy)...")
+    print("\n[2/2] Running Panjika on PREPROCESSED data (source_ls.npy, reference_ls.npy)...")
     t0 = time.time()
     df_prep = run_pipeline(use_preprocessed=True)
     print(f"Completed Preprocessed evaluation in {time.time() - t0:.1f}s.")
@@ -306,8 +310,8 @@ def main():
     # Save both dataframes
     out_dir = Path(r"X-Factor\results")
     out_dir.mkdir(parents=True, exist_ok=True)
-    df_raw.to_csv(out_dir / "comparison_selenloftr_raw.csv", index=False)
-    df_prep.to_csv(out_dir / "comparison_selenloftr_preprocessed.csv", index=False)
+    df_raw.to_csv(out_dir / "comparison_panjika_raw.csv", index=False)
+    df_prep.to_csv(out_dir / "comparison_panjika_preprocessed.csv", index=False)
 
     # Compute comparative summary metrics
     def summarize(df):

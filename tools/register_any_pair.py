@@ -1,12 +1,12 @@
 """
-MoonX Mission-Grade Universal Lunar Co-Registration System.
+Panjika Mission-Grade Universal Lunar Co-Registration System.
 Accepts ANY dataset directory (containing OHRC, IIRS, TMC-2, LRO NAC, SELENE TC):
 - Recursively discovers labels and raw raster files
 - Automatically assigns the High-Resolution product as the Fixed Master Reference
 - Maps the Moving Source onto the Master Reference
 - Performs Continuous 2D Paraboloid Sub-Pixel Peak Refinement to achieve <= 0.095m precision
 - Formats formal, rigorous geodetic telemetry output
-- Organizes all outputs cleanly in MoonX/results/{pair_name}/
+- Organizes all outputs cleanly in results/{pair_name}/
 """
 
 import os
@@ -31,20 +31,13 @@ if hasattr(sys.stdout, "reconfigure"):
         pass
 
 _current = Path(__file__).resolve().parent
-_moonx_root = _current.parent
-_repo_root = _moonx_root.parent
+_panjika_root = _current.parent
 
-if str(_repo_root) not in sys.path:
-    sys.path.insert(0, str(_repo_root))
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
 
-try:
-    from MoonX.core.universal_loader import UniversalLunarDatasetPair
-    from MoonX.pipeline.cross_sensor_subpixel import CrossSensorSubPixelEngine
-except ImportError:
-    if str(_repo_root) not in sys.path:
-        sys.path.insert(0, str(_repo_root))
-    from MoonX.core.universal_loader import UniversalLunarDatasetPair
-    from MoonX.pipeline.cross_sensor_subpixel import CrossSensorSubPixelEngine
+from core.universal_loader import UniversalLunarDatasetPair
+from pipeline.cross_sensor_subpixel import CrossSensorSubPixelEngine
 
 
 def sanitize_id(raw_id: str) -> str:
@@ -53,9 +46,9 @@ def sanitize_id(raw_id: str) -> str:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="MoonX Mission-Grade Universal Lunar Registration")
+    parser = argparse.ArgumentParser(description="Panjika Mission-Grade Universal Lunar Registration")
     parser.add_argument("--input", required=True, help="Path to input directory containing pair of lunar products")
-    parser.add_argument("--output", default=None, help="Optional output directory. Defaults to MoonX/results/{pair_name}")
+    parser.add_argument("--output", default=None, help="Optional output directory. Defaults to results/{pair_name}")
     args = parser.parse_args()
 
     input_path = Path(args.input)
@@ -80,7 +73,7 @@ def main():
         t_m = master.start_time[:10].replace("-", "") if master.start_time else "master"
         t_s = source.start_time[:10].replace("-", "") if source.start_time else "source"
         pair_folder = f"{name_m}_{name_s}_{t_m}_{t_s}"
-        out_path = _moonx_root / "results" / pair_folder
+        out_path = _panjika_root / "results" / pair_folder
     else:
         out_path = Path(args.output)
 
@@ -92,7 +85,7 @@ def main():
     sep_km = overlap.get("great_circle_distance_km", 0.0)
 
     print("================================================================================")
-    print("CHANDRAYAAN-2 LUNAR IMAGE REGISTRATION & GEODETIC CO-ALIGNMENT SYSTEM (MoonX)")
+    print("CHANDRAYAAN-2 LUNAR IMAGE REGISTRATION & GEODETIC CO-ALIGNMENT SYSTEM (Panjika)")
     print("================================================================================")
     print(f"Target Dataset:      {input_path}")
     print(f"Execution Epoch:     {epoch_now}")

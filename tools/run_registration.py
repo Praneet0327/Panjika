@@ -1,7 +1,7 @@
 """
 Command-Line Entry Point for Registering Any Lunar Image Pair.
 Usage:
-    python -m MoonX.tools.run_registration --source <path> --reference <path> --output <dir>
+    python -m tools.run_registration --source <path> --reference <path> --output <dir>
 """
 
 import argparse
@@ -12,28 +12,28 @@ from pathlib import Path
 
 _current = Path(__file__).resolve().parent
 _repo_root = _current.parent.parent
-_moonx_root = _current.parent
+_panjika_root = _current.parent
 
 if str(_repo_root) not in sys.path:
     sys.path.insert(0, str(_repo_root))
-if str(_moonx_root) not in sys.path:
-    sys.path.insert(0, str(_moonx_root))
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
 
 try:
-    from MoonX.pipeline.register_engine import MoonXRegistrationEngine
+    from pipeline.register_engine import PanjikaRegistrationEngine
 except (ModuleNotFoundError, ImportError):
-    from ..pipeline.register_engine import MoonXRegistrationEngine
+    from ..pipeline.register_engine import PanjikaRegistrationEngine
 
 
 def main():
-    parser = argparse.ArgumentParser(description="MoonX Lunar Image Registration CLI")
+    parser = argparse.ArgumentParser(description="Panjika Lunar Image Registration CLI")
     parser.add_argument("--source", required=True, help="Path to moving source image (OHRC/TMC-2/IIRS)")
     parser.add_argument("--reference", required=True, help="Path to reference image (LRO NAC/SELENE)")
     parser.add_argument("--sensor_src", default="OHRC", help="Sensor name of source (OHRC, TMC2, IIRS)")
     parser.add_argument("--sensor_ref", default="LRO_NAC", help="Sensor name of reference (LRO_NAC, SELENE_TC)")
     parser.add_argument("--gsd_src", type=float, default=0.25, help="GSD of source in meters/pixel")
     parser.add_argument("--gsd_ref", type=float, default=0.5, help="GSD of reference in meters/pixel")
-    parser.add_argument("--output", default="./moonx_output", help="Directory to save registered products")
+    parser.add_argument("--output", default="./panjika_output", help="Directory to save registered products")
     args = parser.parse_args()
 
     img_src = cv2.imread(args.source, cv2.IMREAD_UNCHANGED)
@@ -43,8 +43,8 @@ def main():
         print(f"Error loading images: source={img_src is not None}, ref={img_ref is not None}")
         return
 
-    engine = MoonXRegistrationEngine()
-    print("=== Running MoonX Registration Pipeline ===")
+    engine = PanjikaRegistrationEngine()
+    print("=== Running Panjika Registration Pipeline ===")
     results = engine.register_pair(
         img_src,
         img_ref,

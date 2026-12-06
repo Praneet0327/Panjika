@@ -1,6 +1,6 @@
 """
 Multi-Resolution Scale-Invariant Evaluation Engine for Audit Sample Dataset.
-Evaluates SelenLoFTR-X on native variable-resolution lunar pairs in:
+Evaluates Panjika-X on native variable-resolution lunar pairs in:
 'C:\\Sources\\SIH 2026 Software\\audit\\t1_regenerated_v9_sample_100'
 """
 
@@ -16,23 +16,23 @@ import torch
 import cv2
 
 # Ensure repository paths are set
-_moonx_dir = Path(__file__).resolve().parent.parent
-if str(_moonx_dir) not in sys.path:
-    sys.path.insert(0, str(_moonx_dir))
+_panjika_dir = Path(__file__).resolve().parent.parent
+if str(_panjika_dir) not in sys.path:
+    sys.path.insert(0, str(_panjika_dir))
 
 from data.xfactor_dataset import XFactorDataset
-from models.selen_loftr_xfactor import SelenLoFTR_X
+from models.panjika_xfactor import PanjikaX
 from tools.evaluate_xfactor_benchmark import evaluate_single_pair
 
 
 def evaluate_audit_dataset(
     dataset_dir: str = r"C:\Sources\SIH 2026 Software\audit\t1_regenerated_v9_sample_100",
-    output_dir: str = r"C:\Sources\MoonX\results\audit_v9_evaluation",
+    output_dir: str = r"C:\Sources\Panjika\results\audit_v9_evaluation",
 ):
     os.makedirs(output_dir, exist_ok=True)
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     print("=" * 80)
-    print("MOONX MULTI-RESOLUTION SCALE-INVARIANT EVALUATION")
+    print("PANJIKA MULTI-RESOLUTION SCALE-INVARIANT EVALUATION")
     print(f"Dataset Path: {dataset_dir}")
     print(f"Device: {device}")
     print("=" * 80)
@@ -47,10 +47,10 @@ def evaluate_audit_dataset(
     print(f"[Audit Engine] Loaded {len(dataset)} multi-resolution lunar image pairs.\n")
 
     # Load Model
-    model = SelenLoFTR_X(d_model=128, n_heads=4, num_layers=2).to(device)
+    model = PanjikaX(d_model=128, n_heads=4, num_layers=2).to(device)
     ckpt_candidates = [
-        _moonx_dir / "weights" / "selen_loftr_xfactor_best.pt",
-        _moonx_dir / "weights" / "selen_loftr_best.pt",
+        _panjika_dir / "weights" / "panjika_xfactor_best.pt",
+        _panjika_dir / "weights" / "panjika_best.pt",
     ]
     ckpt_path = next((c for c in ckpt_candidates if c.exists()), None)
     if ckpt_path:

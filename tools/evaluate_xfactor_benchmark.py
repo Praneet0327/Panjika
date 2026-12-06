@@ -26,14 +26,14 @@ import cv2
 from skimage.metrics import structural_similarity as ssim_fn
 from torch.utils.data import DataLoader
 
-_moonx_dir = Path(__file__).resolve().parent.parent
-_repo_root = _moonx_dir.parent
+_panjika_dir = Path(__file__).resolve().parent.parent
+_repo_root = _panjika_dir.parent
 if str(_repo_root) not in sys.path:
     sys.path.insert(0, str(_repo_root))
 
-from MoonX.data.xfactor_dataset import XFactorDataset
-from MoonX.models.selen_loftr_xfactor import SelenLoFTR_X
-from MoonX.core.anms import adaptive_non_maximal_suppression
+from data.xfactor_dataset import XFactorDataset
+from models.panjika_xfactor import PanjikaX
+from core.anms import adaptive_non_maximal_suppression
 
 
 def compute_mutual_information(img1: np.ndarray, img2: np.ndarray, bins: int = 64) -> float:
@@ -299,7 +299,7 @@ def evaluate_single_pair(
 
 
 def evaluate_test_split(
-    checkpoint_path: str = r"C:\Users\prane\Desktop\Selenographia\MoonX\weights\selen_loftr_xfactor_best.pt",
+    checkpoint_path: str = r"C:\Users\prane\Desktop\Selenographia\Panjika\weights\panjika_xfactor_best.pt",
     output_dir: str = r"C:\Users\prane\Desktop\Selenographia\X-Factor\results",
     save_visualizations: int = 10,
 ):
@@ -314,16 +314,16 @@ def evaluate_test_split(
     print("=" * 80)
 
     # Load model
-    model = SelenLoFTR_X(d_model=128, n_heads=4, num_layers=2).to(device)
+    model = PanjikaX(d_model=128, n_heads=4, num_layers=2).to(device)
     ckpt = torch.load(checkpoint_path, map_location=device, weights_only=False)
     state_dict = ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt
     model.load_state_dict(state_dict, strict=False)
     model.eval()
-    print("[MoonX GPU] Loaded fine-tuned SelenLoFTR-X checkpoint successfully.", flush=True)
+    print("[Panjika GPU] Loaded fine-tuned Panjika-X checkpoint successfully.", flush=True)
 
     # Load test dataset
     test_dataset = XFactorDataset(split="test")
-    print(f"[MoonX GPU] Total Test Pairs to Evaluate: {len(test_dataset)}\n", flush=True)
+    print(f"[Panjika GPU] Total Test Pairs to Evaluate: {len(test_dataset)}\n", flush=True)
 
     results = []
     viz_saved = 0
@@ -362,7 +362,7 @@ def evaluate_test_split(
     # Save CSV
     csv_out = os.path.join(output_dir, "test_evaluation_scores.csv")
     df_res.to_csv(csv_out, index=False)
-    print(f"\n[MoonX GPU] Evaluation scores saved to: {csv_out}")
+    print(f"\n[Panjika GPU] Evaluation scores saved to: {csv_out}")
 
     # Summary table
     success_df = df_res[df_res["status"] == "SUCCESS"]

@@ -1,6 +1,6 @@
 """
-SelenLoFTR-X: Multi-Modal Lunar Image Co-Registration Engine for X-Factor Benchmark.
-Synthesizes the architectural principles of AlignMoon, MoonX, and MBL-Mars:
+Panjika-X: Multi-Modal Lunar Image Co-Registration Engine for Curated Multi-Sensor Benchmarks.
+Synthesizes the architectural principles of Panjika (Lunar Physics, Fourier Ephemeris, Paraboloid Refinement):
   1. Tri-Channel Lunar Invariant Representation (Radiance, Lommel-Seeliger, Phase Congruency/Gradient).
   2. Continuous 4D Fourier Solar Ephemeris Conditioning (opposing shadow azimuth invariance).
   3. Linear Dual-Softmax Cross-Attention with Mutual Nearest Neighbor (MNN) pruning.
@@ -20,7 +20,7 @@ import cv2
 try:
     from .ephemeris_embedding import FourierEphemerisEmbedding
 except ImportError:
-    from MoonX.models.ephemeris_embedding import FourierEphemerisEmbedding
+    from models.ephemeris_embedding import FourierEphemerisEmbedding
 
 
 class LunarFPNBackboneX(nn.Module):
@@ -186,9 +186,9 @@ class SubPixelParaboloidRefinerX(nn.Module):
         return pts_A_fine, torch.stack(refined_B, dim=0) if refined_B else pts_B_fine
 
 
-class SelenLoFTR_X(nn.Module):
+class PanjikaX(nn.Module):
     """
-    SelenLoFTR-X: Planetary Co-Registration Network customized for the X-Factor Benchmark.
+    PanjikaX: Planetary Co-Registration Network customized for Multi-Scale Curated Benchmarks.
     """
 
     def __init__(self, d_model: int = 128, n_heads: int = 4, num_layers: int = 2):
@@ -300,6 +300,23 @@ class SelenLoFTR_X(nn.Module):
         Dynamically bounds resolution to max_dim to avoid memory explosion on ultra-large rasters while
         retaining native sub-pixel coordinate alignment.
         """
+        for t in [tensor_A, tensor_B]:
+            if (
+                t is None
+                or t.numel() == 0
+                or t.std() < 1e-4
+                or (t > 0.02).float().mean() < 0.08
+                or (t < 0.98).float().mean() < 0.08
+            ):
+                empty = torch.zeros((0, 2), device=tensor_A.device, dtype=torch.float32)
+                return {
+                    "pts_A": empty,
+                    "pts_B": empty,
+                    "confidence": torch.zeros((0,), device=tensor_A.device, dtype=torch.float32),
+                    "match_prob": None,
+                    "status": "rejected_degenerate_radiometry",
+                }
+
         orig_H_A, orig_W_A = tensor_A.shape[2:]
         orig_H_B, orig_W_B = tensor_B.shape[2:]
 

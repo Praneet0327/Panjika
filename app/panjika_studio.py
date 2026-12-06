@@ -1,7 +1,7 @@
 """
-MoonX: Mission-Grade Universal Lunar Co-Registration Console
+Panjika: Mission-Grade Universal Lunar Co-Registration Console
 Built by Team X-Factor for ISRO Problem Statement 26166
-Powered by Panjika Neural Architecture (SelenLoFTR)
+Powered by Panjika Architecture
 Official ISRO Portal Aesthetic (ISRO Space Navy, Orange Accent, Electric Blue, Purple X-Factor)
 """
 
@@ -25,7 +25,7 @@ import streamlit as st
 
 # Configure page layout and ISRO styling
 st.set_page_config(
-    page_title="MoonX · Lunar Image Co-Registration System",
+    page_title="Panjika · Lunar Image Co-Registration System",
     page_icon="🌖",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -35,17 +35,14 @@ st.set_page_config(
 # PATH RESOLUTION & REPOSITORY ROOTS
 # -----------------------------------------------------------------------------
 _curr_file = Path(__file__).resolve()
-_moonx_dir = _curr_file.parent.parent
-_repo_root = _moonx_dir.parent
+_panjika_dir = _curr_file.parent.parent
 
-if str(_moonx_dir) not in sys.path:
-    sys.path.insert(0, str(_moonx_dir))
-if str(_repo_root) not in sys.path:
-    sys.path.insert(0, str(_repo_root))
+if str(_panjika_dir) not in sys.path:
+    sys.path.insert(0, str(_panjika_dir))
 
-from MoonX.models.selen_loftr import SelenLoFTR
-from MoonX.core.anms import adaptive_non_maximal_suppression
-from MoonX.data.annotated_dataset import MoonXAnnotatedDataset
+from models.panjika import Panjika
+from core.anms import adaptive_non_maximal_suppression
+from data.annotated_dataset import PanjikaAnnotatedDataset
 
 # -----------------------------------------------------------------------------
 # ISRO OFFICIAL COLOR PALETTE & DESIGN SYSTEM
@@ -438,8 +435,8 @@ st.markdown(ISRO_THEME_CSS, unsafe_allow_html=True)
 def load_panjika_engine():
     """Loads the Panjika Neural Co-Registration model into GPU / CPU memory."""
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    weights_path = _moonx_dir / "weights" / "selen_loftr_best.pt"
-    model = SelenLoFTR(d_model=128, n_heads=4, num_layers=2).to(device)
+    weights_path = _panjika_dir / "weights" / "panjika_best.pt"
+    model = Panjika(d_model=128, n_heads=4, num_layers=2).to(device)
     if weights_path.exists():
         ckpt = torch.load(str(weights_path), map_location=device, weights_only=False)
         state_dict = ckpt.get("model_state_dict", ckpt)
@@ -449,9 +446,9 @@ def load_panjika_engine():
 
 
 @st.cache_resource(show_spinner=False)
-def get_annotated_dataset() -> MoonXAnnotatedDataset:
-    """Loads and caches the MoonX Annotated Dataset."""
-    return MoonXAnnotatedDataset()
+def get_annotated_dataset() -> PanjikaAnnotatedDataset:
+    """Loads and caches the Panjika Annotated Dataset if available locally."""
+    return PanjikaAnnotatedDataset(require_exists=False)
 
 
 def compute_mutual_information(img1: np.ndarray, img2: np.ndarray, bins: int = 64) -> float:
@@ -615,7 +612,7 @@ def blend_images(img1: np.ndarray, img2: np.ndarray, alpha: float = 0.5) -> np.n
 # -----------------------------------------------------------------------------
 st.markdown("""
 <div class="isro-header">
-    <div class="isro-title">MoonX: Lunar Image Co-Registration System</div>
+    <div class="isro-title">Panjika: Lunar Image Co-Registration System</div>
     <div class="isro-subtitle">
         Autonomous Background Image Registration for Chandrayaan-2 Optical & Lunar Reference Imagery
     </div>
@@ -632,14 +629,19 @@ st.markdown("""
 # DATASET SELECTION & DEMONSTRATION CONTROLS
 # -----------------------------------------------------------------------------
 annotated_ds = get_annotated_dataset()
-all_pairs = annotated_ds.list_pairs()
+all_pairs = annotated_ds.list_pairs() if annotated_ds.available else []
 
 col_mode, col_stratum = st.columns([1.2, 1.8])
 
 with col_mode:
+    mode_options = (
+        ["🛰️ Select from Panjika Annotated Dataset (24 Ground-Truth Pairs)", "📁 Upload Custom Images / Native .npy"]
+        if len(all_pairs) > 0
+        else ["📁 Upload Custom Images / Native .npy"]
+    )
     input_mode = st.radio(
         "Demonstration Input Mode",
-        ["🛰️ Select from MoonX Annotated Dataset (24 Ground-Truth Pairs)", "📁 Upload Custom Images / Native .npy"],
+        mode_options,
         horizontal=True,
     )
 
@@ -654,7 +656,7 @@ is_disjoint_detected = False
 disjoint_reason = ""
 disjoint_details = {}
 
-if input_mode == "🛰️ Select from MoonX Annotated Dataset (24 Ground-Truth Pairs)":
+if input_mode.startswith("🛰️ Select from Panjika Annotated Dataset"):
     strata_options = [
         "All Strata (24 Pairs)",
         "CH2_TMC2 vs LRO_NAC (10 Pairs · High-Res Optical)",
@@ -755,13 +757,16 @@ else:
             ref_arr, raw_r, fn_r = load_raster_safely(uploaded_r)
             pair_label = f"{fn_s} ⟶ {fn_r}"
 
-            # Check if files match known pairs in dataset to detect coordinates or disjoint regions
-            hash_idx_path = _moonx_dir / "data" / "moonx_annotated_index.json"
+            # Check if files match known pairs in dataset index to detect coordinates or disjoint regions
+            hash_idx_path = _panjika_dir / "data" / "panjika_annotated_index.json"
             hash_db = {}
+            pair_meta_db = {}
             if hash_idx_path.exists():
                 try:
                     with open(hash_idx_path, "r", encoding="utf-8") as hf:
-                        hash_db = json.load(hf).get("hash_to_pair", {})
+                        idx_json = json.load(hf)
+                        hash_db = idx_json.get("hash_to_pair", {})
+                        pair_meta_db = idx_json.get("pair_metadata", {})
                 except Exception:
                     pass
 
@@ -776,24 +781,30 @@ else:
             pair_r_id = info_r["pair"] if info_r else (m_r.group(0) if m_r else None)
 
             if pair_s_id and pair_r_id and pair_s_id != pair_r_id:
-                p_s_info = annotated_ds.get_pair(pair_s_id)
-                p_r_info = annotated_ds.get_pair(pair_r_id)
+                p_s_info = annotated_ds.get_pair(pair_s_id) if annotated_ds.available else pair_meta_db.get(pair_s_id)
+                p_r_info = annotated_ds.get_pair(pair_r_id) if annotated_ds.available else pair_meta_db.get(pair_r_id)
                 if p_s_info and p_r_info:
+                    lat_s = p_s_info.get("center_lat", p_s_info.get("lat", 0.0))
+                    lon_s = p_s_info.get("center_lon", p_s_info.get("lon", 0.0))
+                    lat_r = p_r_info.get("center_lat", p_r_info.get("lat", 0.0))
+                    lon_r = p_r_info.get("center_lon", p_r_info.get("lon", 0.0))
+                    sid_s = p_s_info.get("short_id", pair_s_id)
+                    sid_r = p_r_info.get("short_id", pair_r_id)
                     is_disjoint_detected = True
-                    dist_km = lunar_distance_km(p_s_info["center_lat"], p_s_info["center_lon"], p_r_info["center_lat"], p_r_info["center_lon"])
+                    dist_km = lunar_distance_km(lat_s, lon_s, lat_r, lon_r)
                     disjoint_reason = (
                         f"The selected Source and Reference images belong to different lunar regions: "
-                        f"{p_s_info['short_id']} (Lat {p_s_info['center_lat']:.2f}°, Lon {p_s_info['center_lon']:.2f}°) vs "
-                        f"{p_r_info['short_id']} (Lat {p_r_info['center_lat']:.2f}°, Lon {p_r_info['center_lon']:.2f}°). "
+                        f"{sid_s} (Lat {lat_s:.2f}°, Lon {lon_s:.2f}°) vs "
+                        f"{sid_r} (Lat {lat_r:.2f}°, Lon {lon_r:.2f}°). "
                         f"Planetary separation is {dist_km:.1f} km with zero surface terrain overlap."
                     )
                     disjoint_details = {
-                        "source_pair": p_s_info["short_id"],
-                        "reference_pair": p_r_info["short_id"],
+                        "source_pair": sid_s,
+                        "reference_pair": sid_r,
                         "planetary_separation_km": dist_km,
                         "overlap_pct": 0.0,
                     }
-            elif pair_s_id and annotated_ds.get_pair(pair_s_id):
+            elif pair_s_id and annotated_ds.available and annotated_ds.get_pair(pair_s_id):
                 sc_use = info_s.get("scale") if info_s else None
                 active_meta = annotated_ds.load_pair_images(pair_s_id, scale=sc_use)[2]
 
@@ -886,7 +897,7 @@ if src_arr is not None and ref_arr is not None:
 
         else:
             # -----------------------------------------------------------------
-            # EXECUTE PANJIKA (SELENLOFTR) REGISTRATION
+            # EXECUTE PANJIKA REGISTRATION
             # -----------------------------------------------------------------
             with st.spinner("Executing Panjika Architecture: Dense linear attention, continuous sub-pixel refinement, and RANSAC consensus..."):
                 model, device = load_panjika_engine()
@@ -1010,7 +1021,7 @@ if src_arr is not None and ref_arr is not None:
                 gt_eval = None
                 gt_info = active_meta.get("ground_truth")
                 if gt_info is not None:
-                    gt_eval = MoonXAnnotatedDataset.evaluate_ground_truth(
+                    gt_eval = PanjikaAnnotatedDataset.evaluate_ground_truth(
                         M_fit,
                         gt_info,
                         eval_coord_size=(400, 400),
@@ -1267,13 +1278,16 @@ if src_arr is not None and ref_arr is not None:
                     )
 
 else:
-    st.info("Choose a pair from the MoonX Annotated Dataset above or upload images to preview and execute co-registration.")
+    if len(all_pairs) > 0:
+        st.info("Choose a pair from the Panjika Annotated Dataset above or upload images to preview and execute co-registration.")
+    else:
+        st.info("Upload a Moving Source image and a Fixed Reference image above (.npy, .png, .jpg, .tif) to preview and execute Panjika co-registration.")
 
 # -----------------------------------------------------------------------------
 # CLEAN ISRO FOOTER
 # -----------------------------------------------------------------------------
 st.markdown("""
 <div style="text-align: center; color: #64748B; padding: 36px 0 16px 0; font-size: 0.82rem; border-top: 1px solid #1E293B; margin-top: 40px;">
-    <b>MoonX Lunar Image Co-Registration Engine</b> · Powered by <b>Panjika Architecture</b> · Built by <b>Team X-Factor</b> for <b>ISRO Problem Statement 26166</b> · Open Source Under MIT License
+    <b>Panjika Lunar Image Co-Registration Engine</b> · Built by <b>Team X-Factor</b> for <b>ISRO Problem Statement 26166</b> · Open Source Under MIT License
 </div>
 """, unsafe_allow_html=True)

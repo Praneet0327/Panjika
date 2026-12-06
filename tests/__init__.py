@@ -1,3 +1,3 @@
 """
-MoonX Test Suite.
+Panjika Test Suite.
 """

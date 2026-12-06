@@ -1,6 +1,6 @@
 """
-MoonX Supervised & Anti-Hallucination Fine-Tuning Engine for Processed Ground-Truth Pairs.
-Trains SelenLoFTR on:
+Panjika Supervised & Anti-Hallucination Fine-Tuning Engine for Processed Ground-Truth Pairs.
+Trains Panjika on:
   1. Real verified sub-pixel control points from 'processed/' (96 annotated scale instances).
   2. Anti-hallucination negative suppression loss on degenerate pairs (pitch-black, saturated white, low features).
   3. Continuous planetary coordinate and solar ephemeris conditioning.
@@ -19,13 +19,13 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-_repo_root = Path(__file__).resolve().parent.parent.parent
-if str(_repo_root) not in sys.path:
-    sys.path.insert(0, str(_repo_root))
+_panjika_root = Path(__file__).resolve().parent.parent
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
 
-from MoonX.data.processed_dataset import ProcessedLunarDataset, STATUS_VALID_GT
-from MoonX.models.selen_loftr import SelenLoFTR
-from MoonX.models.ephemeris_embedding import LunarGeoSolarEmbedding
+from data.processed_dataset import ProcessedLunarDataset, STATUS_VALID_GT
+from models.panjika import Panjika
+from models.ephemeris_embedding import LunarGeoSolarEmbedding
 
 
 def compute_supervised_gt_loss(
@@ -81,7 +81,7 @@ def run_fine_tuning(
     batch_size: int = 1,
     lr: float = 1e-4,
     device_str: Optional[str] = None,
-    output_checkpoint: str = "MoonX/weights/selen_loftr_processed_finetuned.pt",
+    output_checkpoint: str = "weights/panjika_processed_finetuned.pt",
 ):
     if device_str is None:
         if torch.cuda.is_available():
@@ -94,7 +94,7 @@ def run_fine_tuning(
         device = torch.device(device_str)
 
     print("================================================================================")
-    print("MOONX SUPERVISED GROUND-TRUTH & ANTI-HALLUCINATION FINE-TUNING ENGINE")
+    print("PANJIKA SUPERVISED GROUND-TRUTH & ANTI-HALLUCINATION FINE-TUNING ENGINE")
     print(f"Target Device:     {device}")
     print(f"Epochs:            {epochs} | Batch Size: {batch_size} | Learning Rate: {lr}")
     print(f"Target Output:     {output_checkpoint}")
@@ -115,10 +115,10 @@ def run_fine_tuning(
     degen_loader = DataLoader(degen_dataset, batch_size=batch_size, shuffle=True)
     degen_iter = iter(degen_loader)
 
-    model = SelenLoFTR(d_model=128, n_heads=4, num_layers=2).to(device)
+    model = Panjika(d_model=128, n_heads=4, num_layers=2).to(device)
 
     # Initialize from existing weights if present
-    base_ckpt = Path("MoonX/weights/selen_loftr_best.pt")
+    base_ckpt = Path("weights/panjika_best.pt")
     if base_ckpt.exists():
         try:
             ckpt = torch.load(base_ckpt, map_location=device, weights_only=False)

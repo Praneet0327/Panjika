@@ -1,6 +1,6 @@
 """
 Unit and Integration Tests for Radiometric Robustness, Anti-Hallucination,
-and Coordinate-Aware Footprint Conditioning in MoonX.
+and Coordinate-Aware Footprint Conditioning in Panjika.
 """
 
 import math
@@ -10,16 +10,16 @@ import torch
 import sys
 from pathlib import Path
 
-_repo_root = Path(__file__).resolve().parent.parent.parent
-if str(_repo_root) not in sys.path:
-    sys.path.insert(0, str(_repo_root))
+_panjika_root = Path(__file__).resolve().parent.parent
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
 
-from MoonX.core.multi_modal_adapter import check_radiometric_degeneracy
-from MoonX.core.pushbroom_geometry import PushbroomGeometryModel
-from MoonX.models.ephemeris_embedding import FourierEphemerisEmbedding, LunarGeoSolarEmbedding
-from MoonX.models.selen_loftr import SelenLoFTR
-from MoonX.models.selen_loftr_xfactor import SelenLoFTR_X
-from MoonX.data.processed_dataset import ProcessedLunarDataset, STATUS_VALID_GT
+from core.multi_modal_adapter import check_radiometric_degeneracy
+from core.pushbroom_geometry import PushbroomGeometryModel
+from models.ephemeris_embedding import FourierEphemerisEmbedding, LunarGeoSolarEmbedding
+from models.panjika import Panjika
+from models.panjika_xfactor import PanjikaX
+from data.processed_dataset import ProcessedLunarDataset, resolve_dataset_dir, STATUS_VALID_GT
 
 
 def test_pitch_black_degeneracy_detection():
@@ -40,8 +40,8 @@ def test_saturated_white_degeneracy_detection():
     assert "Saturated white" in degen["reason"] or "Near-zero variance" in degen["reason"]
 
 
-def test_selenloftr_rejects_pitch_black_without_hallucinating():
-    model = SelenLoFTR(d_model=64, n_heads=2, num_layers=1)
+def test_panjika_rejects_pitch_black_without_hallucinating():
+    model = Panjika(d_model=64, n_heads=2, num_layers=1)
     model.eval()
 
     # Create one valid textured synthetic image and one pitch black image
@@ -60,8 +60,8 @@ def test_selenloftr_rejects_pitch_black_without_hallucinating():
     assert len(out["confidence"]) == 0
 
 
-def test_selenloftr_rejects_saturated_white_without_hallucinating():
-    model = SelenLoFTR(d_model=64, n_heads=2, num_layers=1)
+def test_panjika_rejects_saturated_white_without_hallucinating():
+    model = Panjika(d_model=64, n_heads=2, num_layers=1)
     model.eval()
 
     white_tensor = torch.ones((1, 3, 256, 256), dtype=torch.float32)
@@ -75,8 +75,8 @@ def test_selenloftr_rejects_saturated_white_without_hallucinating():
     assert len(out["pts_B"]) == 0
 
 
-def test_selenloftr_xfactor_rejects_degenerate_inputs():
-    model = SelenLoFTR_X(d_model=64, n_heads=2, num_layers=1)
+def test_panjika_xfactor_rejects_degenerate_inputs():
+    model = PanjikaX(d_model=64, n_heads=2, num_layers=1)
     model.eval()
 
     black_tensor = torch.zeros((1, 3, 256, 256), dtype=torch.float32)
@@ -90,7 +90,7 @@ def test_selenloftr_xfactor_rejects_degenerate_inputs():
 
 
 def test_coordinate_prior_gating():
-    model = SelenLoFTR(d_model=64, n_heads=2, num_layers=1)
+    model = Panjika(d_model=64, n_heads=2, num_layers=1)
     model.eval()
 
     # Create textured synthetic image
@@ -150,6 +150,10 @@ def test_lunar_geo_solar_embedding():
 
 
 def test_processed_dataset_loader():
+    ds_dir = resolve_dataset_dir()
+    if not ds_dir.exists():
+        print("[SKIP] Optional 'processed' dataset directory not found locally.")
+        return
     ds = ProcessedLunarDataset(mode="annotated")
     assert len(ds) >= 90
     item = ds[0]
@@ -164,9 +168,9 @@ def test_processed_dataset_loader():
 if __name__ == "__main__":
     test_pitch_black_degeneracy_detection()
     test_saturated_white_degeneracy_detection()
-    test_selenloftr_rejects_pitch_black_without_hallucinating()
-    test_selenloftr_rejects_saturated_white_without_hallucinating()
-    test_selenloftr_xfactor_rejects_degenerate_inputs()
+    test_panjika_rejects_pitch_black_without_hallucinating()
+    test_panjika_rejects_saturated_white_without_hallucinating()
+    test_panjika_xfactor_rejects_degenerate_inputs()
     test_coordinate_prior_gating()
     test_footprint_disjoint_detection()
     test_lunar_geo_solar_embedding()

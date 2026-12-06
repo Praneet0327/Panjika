@@ -8,7 +8,7 @@ and Solar Ephemeris Telemetry for Train, Validation, and Test splits with zero s
 import os
 import json
 from pathlib import Path
-from typing import Optional, Dict, Any, List, Union
+from typing import Optional, Dict, Any, List, Union, Tuple
 
 import numpy as np
 import pandas as pd
@@ -17,7 +17,7 @@ from torch.utils.data import Dataset
 import cv2
 
 try:
-    from MoonX.core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
+    from core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
 except ImportError:
     from ..core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
 

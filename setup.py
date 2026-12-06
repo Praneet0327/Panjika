@@ -1,11 +1,11 @@
 from setuptools import setup, find_packages
 
 setup(
-    name="moonx",
+    name="panjika",
     version="2.0.0",
-    description="Universal Sub-Pixel Lunar Co-Registration Engine for Chandrayaan-2 Planetary Imagery (ISRO Problem 26166)",
+    description="Panjika: Universal Sub-Pixel Lunar Co-Registration Engine for Chandrayaan-2 Planetary Imagery (ISRO Problem 26166)",
     author="Praneet Singh",
-    packages=find_packages(),
+    packages=find_packages(include=["app", "app.*", "core", "core.*", "data", "data.*", "models", "models.*", "pipeline", "pipeline.*", "tools", "tools.*"]),
     python_requires=">=3.9",
     install_requires=[
         "torch>=2.0.0",

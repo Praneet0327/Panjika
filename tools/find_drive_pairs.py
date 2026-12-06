@@ -13,15 +13,15 @@ from typing import List, Dict, Any
 
 _current = Path(__file__).resolve().parent
 _repo_root = _current.parent.parent
-_moonx_root = _current.parent
+_panjika_root = _current.parent
 
 if str(_repo_root) not in sys.path:
     sys.path.insert(0, str(_repo_root))
-if str(_moonx_root) not in sys.path:
-    sys.path.insert(0, str(_moonx_root))
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
 
-from MoonX.core.pds_parser import PDSMetadataParser
-from MoonX.pipeline.register_engine import MoonXRegistrationEngine
+from core.pds_parser import PDSMetadataParser
+from pipeline.register_engine import PanjikaRegistrationEngine
 
 
 def scan_directory_for_products(root_dir: Path, max_depth: int = 4) -> List[Dict[str, Any]]:
@@ -171,7 +171,7 @@ def pair_products(products: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 def main():
     parser = argparse.ArgumentParser(description="Find and Pair Lunar Images on Google Drive / Local Storage")
     parser.add_argument("--input", default=r"G:\.shortcut-targets-by-id\1D6iCRM1ZMoqv40_UDQMlPdOPebiSXBli\chandrayaan_images", help="Root dataset folder")
-    parser.add_argument("--output", default="MoonX/catalog_discovered_pairs.json", help="Output JSON catalog of pairs")
+    parser.add_argument("--output", default="Panjika/catalog_discovered_pairs.json", help="Output JSON catalog of pairs")
     parser.add_argument("--register_top", type=int, default=0, help="Number of top pairs to automatically register")
     args = parser.parse_args()
 
@@ -191,10 +191,10 @@ def main():
 
     out_file = Path(args.output)
     if not out_file.is_absolute():
-        if args.output.startswith("MoonX/") or args.output.startswith("MoonX\\"):
+        if args.output.startswith("Panjika/") or args.output.startswith("Panjika\\"):
             out_file = _repo_root / args.output
         else:
-            out_file = _moonx_root / args.output
+            out_file = _panjika_root / args.output
     out_file.parent.mkdir(parents=True, exist_ok=True)
     with open(out_file, "w") as f:
         json.dump({"total_products": len(products), "total_pairs": len(pairs), "pairs": pairs[:500]}, f, indent=2)
@@ -202,11 +202,11 @@ def main():
 
     if args.register_top > 0 and len(pairs) > 0:
         import cv2
-        engine = MoonXRegistrationEngine()
-        reg_dir = _moonx_root / "results_discovered_pairs"
+        engine = PanjikaRegistrationEngine()
+        reg_dir = _panjika_root / "results_discovered_pairs"
         reg_dir.mkdir(parents=True, exist_ok=True)
 
-        print(f"\n=== Auto-Registering Top {args.register_top} Pairs with SelenLoFTR ===")
+        print(f"\n=== Auto-Registering Top {args.register_top} Pairs with Panjika ===")
         for p in pairs[:args.register_top]:
             print(f"\nEvaluating {p['pair_id']}: {p['sensor_A']} vs {p['sensor_B']} in {p['lat_bin']}/{p['lon_bin']}")
             imgA = cv2.imread(p['path_A'], cv2.IMREAD_UNCHANGED)

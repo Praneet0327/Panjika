@@ -1,6 +1,6 @@
 """
-MoonX: Mission-Grade Universal Lunar Co-Registration Demonstration Runner.
-Executes Panjika Architecture (SelenLoFTR) on MoonX Annotated Dataset (24 Ground-Truth Pairs).
+Panjika: Mission-Grade Universal Lunar Co-Registration Demonstration Runner.
+Executes Panjika Architecture (Panjika) on Panjika Annotated Dataset (24 Ground-Truth Pairs).
 Supports cross-sensor registration across all 4 sensor strata:
   1. Chandrayaan-2 TMC-2 vs LRO NAC
   2. Chandrayaan-2 TMC-2 vs SELENE TC (Kaguya)
@@ -9,13 +9,13 @@ Supports cross-sensor registration across all 4 sensor strata:
 
 Usage:
   # Run single pair demonstration
-  python -m MoonX.tools.run_demo_annotated_pairs --pair pair_00000 --scale scale_1km
+  python -m tools.run_demo_annotated_pairs --pair pair_00000 --scale scale_1km
 
   # Run all pairs from a specific sensor stratum
-  python -m MoonX.tools.run_demo_annotated_pairs --stratum "CH2_TMC2 vs LRO_NAC"
+  python -m tools.run_demo_annotated_pairs --stratum "CH2_TMC2 vs LRO_NAC"
 
   # Run full benchmark demonstration on all 24 pairs
-  python -m MoonX.tools.run_demo_annotated_pairs --all
+  python -m tools.run_demo_annotated_pairs --all
 """
 
 import os
@@ -41,17 +41,17 @@ if hasattr(sys.stdout, "reconfigure"):
         pass
 
 _curr = Path(__file__).resolve().parent
-_moonx_dir = _curr.parent
-_repo_root = _moonx_dir.parent
+_panjika_dir = _curr.parent
+_repo_root = _panjika_dir.parent
 
 if str(_repo_root) not in sys.path:
     sys.path.insert(0, str(_repo_root))
-if str(_moonx_dir) not in sys.path:
-    sys.path.insert(0, str(_moonx_dir))
+if str(_panjika_dir) not in sys.path:
+    sys.path.insert(0, str(_panjika_dir))
 
-from MoonX.models.selen_loftr import SelenLoFTR
-from MoonX.core.anms import adaptive_non_maximal_suppression
-from MoonX.data.annotated_dataset import MoonXAnnotatedDataset
+from models.panjika import Panjika
+from core.anms import adaptive_non_maximal_suppression
+from data.annotated_dataset import PanjikaAnnotatedDataset
 
 
 def compute_mutual_information(img1: np.ndarray, img2: np.ndarray, bins: int = 64) -> float:
@@ -160,9 +160,9 @@ def make_difference_heatmap(img1: np.ndarray, img2: np.ndarray) -> np.ndarray:
 
 
 def run_single_pair(
-    model: SelenLoFTR,
+    model: Panjika,
     device: torch.device,
-    dataset: MoonXAnnotatedDataset,
+    dataset: PanjikaAnnotatedDataset,
     pair_key: str,
     scale: Optional[str] = None,
     output_dir: Optional[Path] = None,
@@ -306,7 +306,7 @@ def run_single_pair(
     gt_eval = None
     gt_info = meta.get("ground_truth")
     if gt_info is not None:
-        gt_eval = MoonXAnnotatedDataset.evaluate_ground_truth(
+        gt_eval = PanjikaAnnotatedDataset.evaluate_ground_truth(
             M_fit,
             gt_info,
             eval_coord_size=(400, 400),
@@ -376,29 +376,29 @@ def run_single_pair(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="MoonX Annotated Dataset Demonstration Runner")
+    parser = argparse.ArgumentParser(description="Panjika Annotated Dataset Demonstration Runner")
     parser.add_argument("--pair", type=str, default=None, help="Pair ID or short name (e.g. pair_00000)")
     parser.add_argument("--scale", type=str, default=None, help="Scale name (scale_1km, scale_2km, scale_5km, scale_10km)")
     parser.add_argument("--stratum", type=str, default=None, help="Filter stratum (e.g. 'CH2_TMC2 vs LRO_NAC')")
     parser.add_argument("--all", action="store_true", help="Run benchmark demonstration on all 24 pairs")
-    parser.add_argument("--output", type=str, default="MoonX/demo_results", help="Directory to save demonstration results")
+    parser.add_argument("--output", type=str, default="Panjika/demo_results", help="Directory to save demonstration results")
     parser.add_argument("--use_npy", action="store_true", help="Use native .npy raw radiometric floating-point arrays")
     args = parser.parse_args()
 
     print("\n" + "=" * 90)
-    print("🌖 MoonX: Mission-Grade Universal Lunar Co-Registration Demonstration")
-    print("   Architecture: Panjika (SelenLoFTR) | Team: X-Factor | ISRO PS 26166")
+    print("🌖 Panjika: Mission-Grade Universal Lunar Co-Registration Demonstration")
+    print("   Architecture: Panjika (Panjika) | Team: X-Factor | ISRO PS 26166")
     print("=" * 90 + "\n")
 
-    dataset = MoonXAnnotatedDataset()
+    dataset = PanjikaAnnotatedDataset()
     pairs = dataset.list_pairs(stratum_filter=args.stratum)
-    print(f"Discovered {len(pairs)} ground-truth pairs in MoonX Annotated Dataset.")
+    print(f"Discovered {len(pairs)} ground-truth pairs in Panjika Annotated Dataset.")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'})")
 
-    weights_path = _moonx_dir / "weights" / "selen_loftr_best.pt"
-    model = SelenLoFTR(d_model=128, n_heads=4, num_layers=2).to(device)
+    weights_path = _panjika_dir / "weights" / "panjika_best.pt"
+    model = Panjika(d_model=128, n_heads=4, num_layers=2).to(device)
     if weights_path.exists():
         ckpt = torch.load(str(weights_path), map_location=device, weights_only=False)
         model.load_state_dict(ckpt.get("model_state_dict", ckpt), strict=False)
@@ -454,7 +454,7 @@ def main():
     # Display Pretty Markdown Table
     cols_display = ["short_id", "stratum", "scale", "n_inliers", "inlier_ratio_pct", "held_out_rmse_px", "held_out_rmse_m", "gt_rmse_px", "gt_rmse_m", "status"]
     print("\n" + "=" * 90)
-    print("DEMONSTRATION RESULTS SUMMARY (MOONX ANNOTATED DATASET):")
+    print("DEMONSTRATION RESULTS SUMMARY (PANJIKA ANNOTATED DATASET):")
     print("=" * 90)
     print(df[cols_display].to_string(index=False))
 

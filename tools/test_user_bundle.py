@@ -16,12 +16,12 @@ import xml.etree.ElementTree as ET
 
 _current = Path(__file__).resolve().parent
 _repo_root = _current.parent.parent
-_moonx_root = _current.parent
+_panjika_root = _current.parent
 
 if str(_repo_root) not in sys.path:
     sys.path.insert(0, str(_repo_root))
-if str(_moonx_root) not in sys.path:
-    sys.path.insert(0, str(_moonx_root))
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
 
 if hasattr(sys.stdout, "reconfigure"):
     try:
@@ -29,12 +29,12 @@ if hasattr(sys.stdout, "reconfigure"):
     except Exception:
         pass
 
-from MoonX.core.pds_parser import PDSMetadataParser
-from MoonX.pipeline.register_engine import MoonXRegistrationEngine
-from MoonX.models.selen_loftr import SelenLoFTR
-from MoonX.core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
-from MoonX.core.anms import adaptive_non_maximal_suppression
-from MoonX.models.transformation import RobustAffineEstimator
+from core.pds_parser import PDSMetadataParser
+from pipeline.register_engine import PanjikaRegistrationEngine
+from models.panjika import Panjika
+from core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
+from core.anms import adaptive_non_maximal_suppression
+from models.transformation import RobustAffineEstimator
 
 
 def parse_bundle_metadata(xml_path: Path):
@@ -50,17 +50,17 @@ def parse_bundle_metadata(xml_path: Path):
 
 
 def run_bundle_evaluation(target_bundle: Optional[str] = None):
-    bundle_dir = Path(target_bundle) if target_bundle else (_moonx_root / "data" / "bundle_test")
-    out_dir = _moonx_root / "results_user_bundle"
+    bundle_dir = Path(target_bundle) if target_bundle else (_panjika_root / "data" / "bundle_test")
+    out_dir = _panjika_root / "results_user_bundle"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print("=====================================================================")
-    print("[MoonX] / SelenLoFTR: Chandrayaan-2 OHRC Bundle Evaluation")
+    print("[Panjika] / Panjika: Chandrayaan-2 OHRC Bundle Evaluation")
     print(f"Target Bundle: {bundle_dir}")
     print("=====================================================================\n")
 
     # 1. Inspect extracted XMLs
-    xml_dir = _moonx_root / "data" / "bundle_test"
+    xml_dir = _panjika_root / "data" / "bundle_test"
     xml1_p = xml_dir / "ch2_ohr_ncp_20210405T1606536730_d_img_d18.xml"
     xml2_p = xml_dir / "ch2_ohr_ncp_20210405T1606537227_d_img_d18.xml"
 
@@ -115,14 +115,14 @@ def run_bundle_evaluation(target_bundle: Optional[str] = None):
     print(f"Physical Overlap:      {meta_summary['overlap_analysis']['mutual_ground_overlap_pct']}% (Swath length = {meta_summary['overlap_analysis']['swath_length_km']} km, Offset = {meta_summary['overlap_analysis']['along_track_offset_m']} m)\n")
 
     # 2. Run Full-Swath Strip Co-Registration on the Browse Optical Rasters (9369 x 1200)
-    print("--- 2. Running Full-Swath Strip Registration with SelenLoFTR ---")
+    print("--- 2. Running Full-Swath Strip Registration with Panjika ---")
     img1_p = xml_dir / "ch2_ohr_ncp_20210405T1606536730_b_brw_d18.png"
     img2_p = xml_dir / "ch2_ohr_ncp_20210405T1606537227_b_brw_d18.png"
 
     img_src = cv2.imread(str(img1_p), cv2.IMREAD_UNCHANGED)
     img_ref = cv2.imread(str(img2_p), cv2.IMREAD_UNCHANGED)
 
-    engine = MoonXRegistrationEngine()
+    engine = PanjikaRegistrationEngine()
     sv_src = [math.sin(math.radians(269.65)), math.cos(math.radians(269.65)),
               math.sin(math.radians(14.06)), math.cos(math.radians(75.94))]
     sv_ref = sv_src

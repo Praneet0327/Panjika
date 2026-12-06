@@ -13,9 +13,14 @@ from typing import Dict, Any, List, Optional
 import numpy as np
 import cv2
 
-from ..core.pds_parser import PDSMetadataParser
-from ..core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
-from ..core.multi_modal_adapter import SensorModalityNormalizer
+try:
+    from core.pds_parser import PDSMetadataParser
+    from core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
+    from core.multi_modal_adapter import SensorModalityNormalizer
+except ImportError:
+    from ..core.pds_parser import PDSMetadataParser
+    from ..core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
+    from ..core.multi_modal_adapter import SensorModalityNormalizer
 
 
 class DatasetPreprocessor:
@@ -23,7 +28,7 @@ class DatasetPreprocessor:
     Automates preprocessing across the local Google Drive or on-disk dataset folders.
     """
 
-    def __init__(self, dataset_root: str, output_root: str = "./preprocessed_moonx"):
+    def __init__(self, dataset_root: str, output_root: str = "./preprocessed_panjika"):
         self.dataset_root = Path(dataset_root)
         self.output_root = Path(output_root)
         self.output_root.mkdir(parents=True, exist_ok=True)

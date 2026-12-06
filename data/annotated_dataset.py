@@ -1,5 +1,5 @@
 """
-MoonX Annotated Dataset Loader & Ground-Truth Evaluator.
+Panjika Annotated Dataset Loader & Ground-Truth Evaluator.
 Handles the 24 curated and ground-truth annotated lunar pairs across 4 sensor strata:
   1. Chandrayaan-2 TMC-2 vs LRO NAC
   2. Chandrayaan-2 TMC-2 vs SELENE TC (Kaguya)
@@ -22,29 +22,43 @@ import numpy as np
 import cv2
 
 
-class MoonXAnnotatedDataset:
+class PanjikaAnnotatedDataset:
     """
-    Manager for the MoonX Annotated Dataset containing 24 multi-modal ground-truth pairs.
+    Manager for the Panjika Annotated Dataset containing 24 multi-modal ground-truth pairs.
     """
 
-    def __init__(self, root_dir: Optional[Union[str, Path]] = None):
+    def __init__(self, root_dir: Optional[Union[str, Path]] = None, require_exists: bool = True):
         if root_dir is None:
-            candidates = [
-                Path(r"C:\Users\prane\Desktop\Selenographia\MoonX Annotated Dataset"),
+            env_dir = os.environ.get("PANJIKA_DATASET_DIR")
+            candidates = []
+            if env_dir:
+                candidates.append(Path(env_dir))
+            candidates.extend([
+                Path(__file__).resolve().parent.parent.parent / "Panjika Annotated Dataset",
                 Path(__file__).resolve().parent.parent.parent / "MoonX Annotated Dataset",
+                Path(__file__).resolve().parent.parent / "Panjika Annotated Dataset",
+                Path(__file__).resolve().parent / "Panjika Annotated Dataset",
                 Path(__file__).resolve().parent / "MoonX Annotated Dataset",
-            ]
+                Path(r"C:\Users\prane\Desktop\Selenographia\Panjika Annotated Dataset"),
+                Path(r"C:\Users\prane\Desktop\Selenographia\MoonX Annotated Dataset"),
+            ])
             for cand in candidates:
                 if cand.exists():
                     root_dir = cand
                     break
 
-        if root_dir is None or not Path(root_dir).exists():
-            raise FileNotFoundError(f"Could not find MoonX Annotated Dataset directory at {root_dir}")
-
-        self.root_dir = Path(root_dir)
         self.pairs_index: Dict[str, Dict[str, Any]] = {}
         self.hash_to_pair: Dict[str, Dict[str, Any]] = {}
+
+        if root_dir is None or not Path(root_dir).exists():
+            if require_exists:
+                raise FileNotFoundError(f"Could not find Panjika Annotated Dataset directory at {root_dir}")
+            self.root_dir = None
+            self.available = False
+            return
+
+        self.root_dir = Path(root_dir)
+        self.available = True
         self._build_index()
 
     def _build_index(self):
@@ -178,7 +192,7 @@ class MoonXAnnotatedDataset:
         """
         pair_info = self.get_pair(pair_key)
         if pair_info is None:
-            raise KeyError(f"Pair '{pair_key}' not found in MoonX Annotated Dataset.")
+            raise KeyError(f"Pair '{pair_key}' not found in Panjika Annotated Dataset.")
 
         scales = pair_info["scales"]
         if scale is None or scale not in scales:

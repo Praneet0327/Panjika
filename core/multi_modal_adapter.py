@@ -232,7 +232,7 @@ def check_radiometric_degeneracy(
 
 class SensorModalityNormalizer:
     """
-    Unified entry point for ingesting any lunar sensor image into MoonX format.
+    Unified entry point for ingesting any lunar sensor image into Panjika format.
     """
 
     def __init__(self):

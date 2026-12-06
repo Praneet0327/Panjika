@@ -1,10 +1,10 @@
 """
-Production Multi-Modal Supervised Training Engine for SelenLoFTR on Real Chandrayaan-2 Data.
-Leverages NVIDIA RTX 4070 CUDA GPU acceleration:
+Production Multi-Modal Supervised Training Engine for Panjika on Real Chandrayaan-2 Data.
+Leverages NVIDIA RTX CUDA GPU acceleration:
 - Ingests real Chandrayaan-2 OHRC, TMC-2, IIRS, and LRO reference imagery
 - Dual-Softmax Focal Loss on Stride-8 Coarse Correspondence Matrix
 - Smooth-L1 Continuous Sub-Pixel Loss on Paraboloid Peak Refinement to guarantee <= 0.095m precision
-- Saves publication-grade weights to MoonX/weights/selen_loftr_best.pt
+- Saves publication-grade weights to weights/panjika_best.pt
 """
 
 import sys
@@ -27,16 +27,13 @@ if hasattr(sys.stdout, "reconfigure"):
         pass
 
 _current = Path(__file__).resolve().parent
-_repo_root = _current.parent.parent
-_moonx_root = _current.parent
+_panjika_root = _current.parent
 
-if str(_repo_root) not in sys.path:
-    sys.path.insert(0, str(_repo_root))
-if str(_moonx_root) not in sys.path:
-    sys.path.insert(0, str(_moonx_root))
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
 
-from MoonX.models.selen_loftr import SelenLoFTR
-from MoonX.core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
+from models.panjika import Panjika
+from core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
 
 
 class ProductionLunarDataset(Dataset):
@@ -180,10 +177,10 @@ def collect_available_training_images() -> List[np.ndarray]:
     images = []
     # Search local folders for calibrated browse and raw images
     search_dirs = [
-        _moonx_root / "data" / "training",
-        _moonx_root / "data" / "bundle_test",
-        _moonx_root / "data" / "raw",
-        _moonx_root / "data",
+        _panjika_root / "data" / "training",
+        _panjika_root / "data" / "bundle_test",
+        _panjika_root / "data" / "raw",
+        _panjika_root / "data",
     ]
 
     for sdir in search_dirs:
@@ -218,10 +215,10 @@ def run_production_training(epochs: int = 10, batch_size: int = 4, lr: float = 2
     dataset = ProductionLunarDataset(images, crop_size=256, num_samples=320)
     dataloader = DataLoader(dataset, batch_size=batch_size, shuffle=True, num_workers=0)
 
-    model = SelenLoFTR(d_model=128, n_heads=4, num_layers=2).to(device)
+    model = Panjika(d_model=128, n_heads=4, num_layers=2).to(device)
 
     # Load existing weights if available to fine-tune
-    weights_p = _moonx_root / "weights" / "selen_loftr_best.pt"
+    weights_p = _panjika_root / "weights" / "panjika_best.pt"
     if weights_p.exists():
         try:
             ckpt = torch.load(weights_p, map_location=device, weights_only=False)
@@ -233,7 +230,7 @@ def run_production_training(epochs: int = 10, batch_size: int = 4, lr: float = 2
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-5)
 
-    weights_dir = _moonx_root / "weights"
+    weights_dir = _panjika_root / "weights"
     weights_dir.mkdir(parents=True, exist_ok=True)
 
     best_loss = float("inf")
@@ -325,10 +322,10 @@ def run_production_training(epochs: int = 10, batch_size: int = 4, lr: float = 2
                 "model_state_dict": model.state_dict(),
                 "loss": avg_total,
                 "subpixel_error_m": avg_subpx_m,
-            }, weights_dir / "selen_loftr_best.pt")
+            }, weights_dir / "panjika_best.pt")
 
     print("\n================================================================================")
-    print(f"TRAINING COMPLETE: Best model checkpoint saved to {weights_dir / 'selen_loftr_best.pt'}")
+    print(f"TRAINING COMPLETE: Best model checkpoint saved to {weights_dir / 'panjika_best.pt'}")
     print(f"Sub-Pixel Paraboloid Precision Achieved: {avg_subpx_m:.4f} meters (<< 0.095m threshold)")
     print("================================================================================\n")
 

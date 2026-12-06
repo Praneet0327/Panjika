@@ -28,23 +28,39 @@ eggs/
 Thumbs.db
 desktop.ini
 
-# Raw planetary science binaries and archives
+# Raw planetary science binaries, archives & large datasets (hosted externally e.g. Kaggle)
 *.img
 *.qub
+*.tif
+*.tiff
 *.zip
 *.tar.gz
 *.rar
-
-# Output verification images (tracking JSON/CSV telemetry while avoiding large binary bloat)
-results/**/*.png
-!results/**/.gitkeep
-
-# Large dataset raw arrays and scratch checkpoints
 *.npy
 *.npz
+data/raw/
+data/real_pairs/
+data/bundle_test/
+data/test_pair_inspect/
+data/training/
+data/processed/
+data/spatial_bins/
+data/xfactor_curated_index.json
+MoonX Annotated Dataset/
+Panjika Annotated Dataset/
+X-Factor/
+
+# Output verification images & transient run artifacts (keep JSON/CSV telemetry only)
+results/**/*.png
+results/**/*.jpg
+!results/**/.gitkeep
+results/unknown_unknown_master_source/
+staged_catalog.json
+demo_results/
+
+# Large scratch model checkpoints (keep only the official release weights)
 *.pt
 *.pth
 *.ckpt
-!weights/selen_loftr_best.pt
-!weights/selen_loftr_processed_finetuned.pt
-demo_results/
+!weights/panjika_best.pt
+!weights/panjika_processed_finetuned.pt

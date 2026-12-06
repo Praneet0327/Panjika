@@ -12,25 +12,41 @@ import cv2
 from pathlib import Path
 from typing import Dict, Any, Tuple, Optional, List
 
-from ..core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
-from ..core.multi_modal_adapter import SensorModalityNormalizer
-from ..core.pushbroom_geometry import CoarseDisplacementEstimator, PushbroomGeometryModel
-from ..core.scale_pyramid import ScalePyramidResampler
-from ..core.anms import adaptive_non_maximal_suppression
-from ..models.geo_loftr_lunar import LunarGeoLoFTR
-from ..models.selen_loftr import SelenLoFTR
-from ..models.transformation import (
-    RobustAffineEstimator,
-    BSplineDeformationField,
-    evaluate_held_out_registration,
-    warp_image_affine,
-)
-from .evaluation import RegistrationEvaluator
+try:
+    from core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
+    from core.multi_modal_adapter import SensorModalityNormalizer
+    from core.pushbroom_geometry import CoarseDisplacementEstimator, PushbroomGeometryModel
+    from core.scale_pyramid import ScalePyramidResampler
+    from core.anms import adaptive_non_maximal_suppression
+    from models.geo_loftr_lunar import LunarGeoLoFTR
+    from models.panjika import Panjika
+    from models.transformation import (
+        RobustAffineEstimator,
+        BSplineDeformationField,
+        evaluate_held_out_registration,
+        warp_image_affine,
+    )
+    from pipeline.evaluation import RegistrationEvaluator
+except ImportError:
+    from ..core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
+    from ..core.multi_modal_adapter import SensorModalityNormalizer
+    from ..core.pushbroom_geometry import CoarseDisplacementEstimator, PushbroomGeometryModel
+    from ..core.scale_pyramid import ScalePyramidResampler
+    from ..core.anms import adaptive_non_maximal_suppression
+    from ..models.geo_loftr_lunar import LunarGeoLoFTR
+    from ..models.panjika import Panjika
+    from ..models.transformation import (
+        RobustAffineEstimator,
+        BSplineDeformationField,
+        evaluate_held_out_registration,
+        warp_image_affine,
+    )
+    from .evaluation import RegistrationEvaluator
 
 
-class MoonXRegistrationEngine:
+class PanjikaRegistrationEngine:
     """
-    Main registration engine executing the full MoonX pipeline.
+    Main registration engine executing the full Panjika pipeline.
     """
 
     def __init__(self, device: Optional[str] = None):
@@ -46,26 +62,25 @@ class MoonXRegistrationEngine:
         self.scale_resampler = ScalePyramidResampler()
         self.geo_loftr = LunarGeoLoFTR().to(self.device)
         self.geo_loftr.eval()
-        self.selen_loftr = None
+        self.panjika_model = None
         base_dir = Path(__file__).resolve().parent.parent
         candidates = [
-            base_dir / "weights" / "selen_loftr_processed_finetuned.pt",
-            base_dir / "weights" / "selen_loftr_best.pt",
-            Path("MoonX/weights/selen_loftr_processed_finetuned.pt"),
-            Path("MoonX/weights/selen_loftr_best.pt"),
-            Path("weights/selen_loftr_best.pt"),
+            base_dir / "weights" / "panjika_processed_finetuned.pt",
+            base_dir / "weights" / "panjika_best.pt",
+            Path("weights/panjika_processed_finetuned.pt"),
+            Path("weights/panjika_best.pt"),
         ]
         ckpt_path = next((c for c in candidates if c.exists()), None)
         if ckpt_path is not None:
             try:
-                self.selen_loftr = SelenLoFTR(d_model=128, n_heads=4, num_layers=2).to(self.device)
+                self.panjika_model = Panjika(d_model=128, n_heads=4, num_layers=2).to(self.device)
                 ckpt = torch.load(ckpt_path, map_location=self.device, weights_only=False)
-                self.selen_loftr.load_state_dict(ckpt.get("model_state_dict", ckpt))
-                self.selen_loftr.eval()
-                print(f"[MoonX] Loaded SelenLoFTR model from {ckpt_path.name}")
+                self.panjika_model.load_state_dict(ckpt.get("model_state_dict", ckpt))
+                self.panjika_model.eval()
+                print(f"[Panjika] Loaded Panjika model from {ckpt_path.name}")
             except Exception as e:
-                print(f"[MoonX WARNING] Failed to load SelenLoFTR: {e}")
-                self.selen_loftr = None
+                print(f"[Panjika WARNING] Failed to load Panjika: {e}")
+                self.panjika_model = None
 
         self.affine_estimator = RobustAffineEstimator(ransac_threshold_px=3.0)
 
@@ -105,9 +120,9 @@ class MoonXRegistrationEngine:
             t_src_1ch = torch.from_numpy(rot_src).unsqueeze(0).unsqueeze(0).float().to(self.device)
 
             with torch.no_grad():
-                if self.selen_loftr is not None:
+                if self.panjika_model is not None:
                     t_src_3ch = t_src_1ch.repeat(1, 3, 1, 1)
-                    out = self.selen_loftr(t_src_3ch, t_ref_3ch)
+                    out = self.panjika_model(t_src_3ch, t_ref_3ch)
                 else:
                     out = self.geo_loftr(t_src_1ch, t_ref_1ch, use_pretrained_backbone=True)
 
@@ -281,8 +296,8 @@ class MoonXRegistrationEngine:
             t_B = torch.from_numpy(np.stack([enh_B, pc_B, g_B], axis=0)).unsqueeze(0).float().to(self.device)
 
             with torch.no_grad():
-                if self.selen_loftr is not None:
-                    out = self.selen_loftr(t_A, t_B, sv_A, sv_B)
+                if self.panjika_model is not None:
+                    out = self.panjika_model(t_A, t_B, sv_A, sv_B)
                 else:
                     out = self.geo_loftr(t_A[:, :1], t_B[:, :1], sv_A, sv_B, use_pretrained_backbone=True)
 
@@ -448,7 +463,7 @@ class MoonXRegistrationEngine:
             sv_A = torch.tensor(solar_vec_A or [0.5, 0.5, 0.5, 0.86], dtype=torch.float32, device=self.device).unsqueeze(0)
             sv_B = torch.tensor(solar_vec_B or [0.5, 0.5, 0.5, 0.86], dtype=torch.float32, device=self.device).unsqueeze(0)
 
-            if self.selen_loftr is not None:
+            if self.panjika_model is not None:
                 pc_A = self.pc_extractor.compute(match_A_rot)
                 gx_A = cv2.Sobel(match_A_rot, cv2.CV_32F, 1, 0, ksize=3)
                 gy_A = cv2.Sobel(match_A_rot, cv2.CV_32F, 0, 1, ksize=3)
@@ -462,7 +477,7 @@ class MoonXRegistrationEngine:
                 t_A = torch.from_numpy(np.stack([match_A_rot, pc_A, grad_A], axis=0)).unsqueeze(0).float().to(self.device)
                 t_B = torch.from_numpy(np.stack([match_B, pc_B, grad_B], axis=0)).unsqueeze(0).float().to(self.device)
                 with torch.no_grad():
-                    loftr_out = self.selen_loftr(t_A, t_B, sv_A, sv_B)
+                    loftr_out = self.panjika_model(t_A, t_B, sv_A, sv_B)
             else:
                 t_A = torch.from_numpy(match_A_rot).unsqueeze(0).unsqueeze(0).float().to(self.device)
                 t_B = torch.from_numpy(match_B).unsqueeze(0).unsqueeze(0).float().to(self.device)

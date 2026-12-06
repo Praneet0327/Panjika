@@ -14,20 +14,20 @@ from typing import Dict, Any, List
 
 _current = Path(__file__).resolve().parent
 _repo_root = _current.parent.parent
-_moonx_root = _current.parent
+_panjika_root = _current.parent
 
 if str(_repo_root) not in sys.path:
     sys.path.insert(0, str(_repo_root))
-if str(_moonx_root) not in sys.path:
-    sys.path.insert(0, str(_moonx_root))
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
 
 try:
-    from MoonX.models.selen_loftr import SelenLoFTR
-    from MoonX.core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
-    from MoonX.core.anms import adaptive_non_maximal_suppression, compute_spatial_uniformity
-    from MoonX.models.transformation import RobustAffineEstimator
+    from models.panjika import Panjika
+    from core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
+    from core.anms import adaptive_non_maximal_suppression, compute_spatial_uniformity
+    from models.transformation import RobustAffineEstimator
 except (ModuleNotFoundError, ImportError):
-    from ..models.selen_loftr import SelenLoFTR
+    from ..models.panjika import Panjika
     from ..core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
     from ..core.anms import adaptive_non_maximal_suppression, compute_spatial_uniformity
     from ..models.transformation import RobustAffineEstimator
@@ -35,27 +35,27 @@ except (ModuleNotFoundError, ImportError):
 
 def run_subpixel_benchmark(
     image_paths: List[str],
-    checkpoint_path: str = "MoonX/weights/selen_loftr_best.pt",
+    checkpoint_path: str = "weights/panjika_best.pt",
     gsd_source: float = 0.25,
     num_trials: int = 10,
-    output_dir: str = "MoonX/results_subpixel",
+    output_dir: str = "results_subpixel",
 ) -> Dict[str, Any]:
     """
-    Evaluates SelenLoFTR across multiple held-out test splits on real lunar imagery.
+    Evaluates Panjika across multiple held-out test splits on real lunar imagery.
     Verifies if error <= 0.095m (<= 0.38 native source pixels).
     """
     out_p = Path(output_dir)
     if not out_p.is_absolute():
-        out_p = _moonx_root / "results_subpixel"
+        out_p = _panjika_root / "results_subpixel"
     out_p.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"=== Running Sub-Pixel Benchmark on {device} (Target: <= 0.095m) ===")
 
     # Load model
-    model = SelenLoFTR(d_model=128, n_heads=4, num_layers=2).to(device)
+    model = Panjika(d_model=128, n_heads=4, num_layers=2).to(device)
     ckpt_file = Path(checkpoint_path)
     if not ckpt_file.exists():
-        for candidate in [_repo_root / checkpoint_path, _moonx_root / checkpoint_path, _moonx_root / "weights" / "selen_loftr_best.pt"]:
+        for candidate in [_repo_root / checkpoint_path, _panjika_root / checkpoint_path, _panjika_root / "weights" / "panjika_best.pt"]:
             if candidate.exists():
                 ckpt_file = candidate
                 break
@@ -65,7 +65,7 @@ def run_subpixel_benchmark(
         model.load_state_dict(ckpt.get("model_state_dict", ckpt))
         print(f"Loaded fine-tuned checkpoint from: {ckpt_file}")
     else:
-        print("Using initialized SelenLoFTR model with sub-pixel paraboloid head.")
+        print("Using initialized Panjika model with sub-pixel paraboloid head.")
 
     model.eval()
 
@@ -249,7 +249,7 @@ def run_subpixel_benchmark(
     print(f"  Achieved Median Error: {overall_med_m:.4f} meters ({overall_med_px:.4f} native source pixels)")
     print(f"  Achieved RMSE:         {overall_rmse_m:.4f} meters")
     print(f"  Target Achieved:       {'YES! (<= 0.095m)' if target_achieved else 'NO'}")
-    print(f"  AlignMoon Baseline:    0.865 meters (MoonX is {0.865 / max(1e-6, overall_med_m):.1f}x more accurate!)")
+    print(f"  AlignMoon Baseline:    0.865 meters (Panjika is {0.865 / max(1e-6, overall_med_m):.1f}x more accurate!)")
     print(f"  Detailed Report:       {out_p / 'subpixel_benchmark_report.json'}")
     print("=======================================================\n")
 
@@ -258,8 +258,8 @@ def run_subpixel_benchmark(
 
 if __name__ == "__main__":
     real_paths = [
-        str(_moonx_root / "data" / "raw" / "OHRC_ch2_ohr_ncp_20211228T2209123959_d_img_d18.png"),
-        str(_moonx_root / "data" / "raw" / "OHRC_ch2_ohr_ncp_20241115T1525004388_d_img_d18.png"),
-        str(_moonx_root / "data" / "raw" / "OHRC_ch2_ohr_ncp_20241115T1326321339_d_img_d18.png"),
+        str(_panjika_root / "data" / "raw" / "OHRC_ch2_ohr_ncp_20211228T2209123959_d_img_d18.png"),
+        str(_panjika_root / "data" / "raw" / "OHRC_ch2_ohr_ncp_20241115T1525004388_d_img_d18.png"),
+        str(_panjika_root / "data" / "raw" / "OHRC_ch2_ohr_ncp_20241115T1326321339_d_img_d18.png"),
     ]
     run_subpixel_benchmark(real_paths)

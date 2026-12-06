@@ -1,5 +1,5 @@
 """
-Production Sub-Pixel Lunar Co-Registration Engine (MoonX).
+Production Sub-Pixel Lunar Co-Registration Engine (Panjika).
 Handles:
 1. Intra-Sensor High-Resolution (OHRC-OHRC):
    - Coarse alignment on preview rasters.
@@ -19,7 +19,7 @@ Handles:
    - Structural Phase Congruency to overcome extreme solar azimuth reversals (Delta Azimuth > 120 deg).
    - 2D grid-based multi-chip matching across the along-track and cross-track extents.
    - Strict 10-split 70/30 held-out validation.
-4. Generates formal scientific outputs in MoonX/results/{pair_name}/:
+4. Generates formal scientific outputs in results/{pair_name}/:
    - registered_source_onto_master.png
    - red_cyan_anaglyph_highres.png
    - checkerboard_overlay_highres.png
@@ -36,10 +36,16 @@ import cv2
 import torch
 from scipy.interpolate import Rbf
 
-from ..core.universal_loader import UniversalLunarProduct, UniversalLunarDatasetPair
-from ..core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
-from ..pipeline.register_engine import MoonXRegistrationEngine
-from ..models.transformation import RobustAffineEstimator, ThinPlateSplineWarp, warp_image_affine
+try:
+    from core.universal_loader import UniversalLunarProduct, UniversalLunarDatasetPair
+    from core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
+    from pipeline.register_engine import PanjikaRegistrationEngine
+    from models.transformation import RobustAffineEstimator, ThinPlateSplineWarp, warp_image_affine
+except ImportError:
+    from ..core.universal_loader import UniversalLunarProduct, UniversalLunarDatasetPair
+    from ..core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
+    from ..pipeline.register_engine import PanjikaRegistrationEngine
+    from ..models.transformation import RobustAffineEstimator, ThinPlateSplineWarp, warp_image_affine
 
 
 def compute_held_out_error(pts_src: np.ndarray, pts_ref: np.ndarray, gsd: float,
@@ -173,7 +179,7 @@ class CrossSensorSubPixelEngine:
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.ls_norm = LommelSeeligerNormalizer()
         self.pc_ext = PhaseCongruencyExtractor(n_scales=3, n_orientations=4)
-        self.engine = MoonXRegistrationEngine(device=self.device)
+        self.engine = PanjikaRegistrationEngine(device=self.device)
 
     def register_dataset_pair(self, pair: UniversalLunarDatasetPair, output_dir: Path) -> Dict[str, Any]:
         output_dir.mkdir(parents=True, exist_ok=True)
@@ -431,7 +437,10 @@ class CrossSensorSubPixelEngine:
                 raw_conf = np.array(grid_conf, dtype=np.float32)
                 
                 if len(pts_o) > 80:
-                    from ..core.anms import adaptive_non_maximal_suppression
+                    try:
+                        from core.anms import adaptive_non_maximal_suppression
+                    except ImportError:
+                        from ..core.anms import adaptive_non_maximal_suppression
                     sel_idx = adaptive_non_maximal_suppression(pts_o, raw_conf, num_points=80)
                     pts_o = pts_o[sel_idx]
                     pts_s = pts_s[sel_idx]

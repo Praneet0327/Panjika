@@ -1,5 +1,5 @@
 """
-MoonX Deep-Space Planetary Registration Visualizer.
+Panjika Deep-Space Planetary Registration Visualizer.
 Renders mission-grade visual registration products:
   - Dense correspondence vector rays with inlier/outlier classification
   - Alternating checkerboard alignment mosaics

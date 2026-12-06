@@ -1,3 +1,3 @@
 """
-MoonX Command Line Tools.
+Panjika Command Line Tools.
 """

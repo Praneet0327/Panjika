@@ -1,6 +1,6 @@
 """
 Evaluation Engine for Hierarchical Spatial Bins Dataset (schema v9).
-Runs SelenLoFTR-X on native multi-resolution multi-sensor scale bins,
+Runs Panjika-X on native multi-resolution multi-sensor scale bins,
 validating predicted alignments against manually annotated ground-truth control points.
 """
 
@@ -15,26 +15,26 @@ import pandas as pd
 import torch
 import cv2
 
-_moonx_dir = Path(__file__).resolve().parent.parent
-_repo_root = _moonx_dir.parent
+_panjika_dir = Path(__file__).resolve().parent.parent
+_repo_root = _panjika_dir.parent
 if str(_repo_root) not in sys.path:
     sys.path.insert(0, str(_repo_root))
 
-from MoonX.data.spatial_bins_dataset import SpatialBinsDataset
-from MoonX.models.selen_loftr_xfactor import SelenLoFTR_X
-from MoonX.tools.evaluate_xfactor_benchmark import evaluate_single_pair
+from data.spatial_bins_dataset import SpatialBinsDataset
+from models.panjika_xfactor import PanjikaX
+from tools.evaluate_xfactor_benchmark import evaluate_single_pair
 
 
 def evaluate_spatial_bins(
     dataset_dir: str = r"C:\Sources\SIH 2026 Software\audit\dataset_v9_spatial_bins",
-    output_dir: str = r"C:\Sources\MoonX\results\spatial_bins_evaluation",
+    output_dir: str = r"C:\Sources\Panjika\results\spatial_bins_evaluation",
     split: str = "all",
 ):
     os.makedirs(output_dir, exist_ok=True)
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 
     print("=" * 80, flush=True)
-    print("MOONX SPATIAL BINS MULTI-RESOLUTION & GROUND-TRUTH EVALUATION", flush=True)
+    print("PANJIKA SPATIAL BINS MULTI-RESOLUTION & GROUND-TRUTH EVALUATION", flush=True)
     print(f"Dataset Path: {dataset_dir}", flush=True)
     print(f"Split: {split}", flush=True)
     print(f"Device: {device}", flush=True)
@@ -51,10 +51,10 @@ def evaluate_spatial_bins(
     print(f"[Spatial Bins Engine] Loaded {len(dataset)} scale-bin image pair instances.\n", flush=True)
 
     # Load Model
-    model = SelenLoFTR_X(d_model=128, n_heads=4, num_layers=2).to(device)
+    model = PanjikaX(d_model=128, n_heads=4, num_layers=2).to(device)
     ckpt_candidates = [
-        _moonx_dir / "weights" / "selen_loftr_xfactor_best.pt",
-        _moonx_dir / "weights" / "selen_loftr_best.pt",
+        _panjika_dir / "weights" / "panjika_xfactor_best.pt",
+        _panjika_dir / "weights" / "panjika_best.pt",
     ]
     ckpt_path = next((c for c in ckpt_candidates if c.exists()), None)
     if ckpt_path:

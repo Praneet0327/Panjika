@@ -1,3 +1,3 @@
 """
-MoonX Visualization and Studio Subsystem.
+Panjika Visualization and Studio Subsystem.
 """

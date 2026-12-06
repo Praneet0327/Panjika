@@ -1,7 +1,7 @@
 """
-Direct Evaluation of SelenLoFTR on Preprocessed X-Factor Curated Lunar Pairs.
+Direct Evaluation of Panjika on Preprocessed X-Factor Curated Lunar Pairs.
 Ingests the user's preprocessed arrays (source_ls.npy, reference_ls.npy, metadata.json) directly.
-Executes SelenLoFTR deep neural network on the NVIDIA RTX 4070 GPU.
+Executes Panjika deep neural network on the NVIDIA RTX 4070 GPU.
 Evaluates all photogrammetric registration metrics required by ISRO Problem Statement 26166:
   - Inlier Count & Inlier Ratio (%)
   - Held-out Geometric RMSE (pixels and physical meters)
@@ -26,8 +26,12 @@ import torch
 import torch.nn.functional as F
 from skimage.metrics import structural_similarity as ssim_fn
 
-from MoonX.models.selen_loftr import SelenLoFTR
-from MoonX.core.anms import adaptive_non_maximal_suppression
+_panjika_root = Path(__file__).resolve().parent.parent
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
+
+from models.panjika import Panjika
+from core.anms import adaptive_non_maximal_suppression
 
 
 def compute_mutual_information(img1: np.ndarray, img2: np.ndarray, bins: int = 64) -> float:
@@ -96,26 +100,26 @@ def load_preprocessed_array(pair_dir: Path, prefix: str) -> np.ndarray:
     return arr.astype(np.float32)
 
 
-def evaluate_selenloftr_benchmark(
+def evaluate_panjika_benchmark(
     test_csv_path: str = r"X-Factor\test.csv",
     output_dir: str = r"X-Factor\results",
-    weights_path: str = r"MoonX\weights\selen_loftr_best.pt",
+    weights_path: str = r"Panjika\weights\panjika_best.pt",
 ):
     os.makedirs(output_dir, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("\n" + "=" * 90)
-    print("SELENLOFTR DEEP MODEL EVALUATION ON PREPROCESSED X-FACTOR CURATED LUNAR PAIRS")
+    print("PANJIKA DEEP MODEL EVALUATION ON PREPROCESSED X-FACTOR CURATED LUNAR PAIRS")
     print(f"Device: {device} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'})")
     print(f"Model Checkpoint: {weights_path}")
     print("=" * 90 + "\n")
 
-    # 1. Initialize SelenLoFTR model and load trained weights
-    model = SelenLoFTR(d_model=128, n_heads=4, num_layers=2).to(device)
+    # 1. Initialize Panjika model and load trained weights
+    model = Panjika(d_model=128, n_heads=4, num_layers=2).to(device)
     ckpt = torch.load(weights_path, map_location=device, weights_only=False)
     state_dict = ckpt.get("model_state_dict", ckpt)
     model.load_state_dict(state_dict, strict=False)
     model.eval()
-    print("[SelenLoFTR] Model weights loaded successfully.\n")
+    print("[Panjika] Model weights loaded successfully.\n")
 
     # 2. Read test splits
     df_test = pd.read_csv(test_csv_path)
@@ -169,7 +173,7 @@ def evaluate_selenloftr_benchmark(
         t_s = format_tensor(src_arr)
         t_r = format_tensor(ref_arr)
 
-        # SelenLoFTR Forward Pass
+        # Panjika Forward Pass
         with torch.no_grad():
             f_fine_A, f_fine_B, f_coarse_A, f_coarse_B, match_prob = model.forward_features(t_s, t_r, sv_s, sv_r)
 
@@ -381,13 +385,13 @@ def evaluate_selenloftr_benchmark(
 
     # Compile results
     df_results = pd.DataFrame(records)
-    csv_path = Path(output_dir) / "xfactor_selenloftr_test_results.csv"
+    csv_path = Path(output_dir) / "xfactor_panjika_test_results.csv"
     df_results.to_csv(csv_path, index=False)
-    print(f"\n[DONE] Saved SelenLoFTR evaluation CSV to {csv_path}")
+    print(f"\n[DONE] Saved Panjika evaluation CSV to {csv_path}")
 
     succ_df = df_results[df_results["status"] == "SUCCESS"]
     summary = {
-        "model_architecture": "SelenLoFTR (LunarFPNBackbone + FourierEphemerisEmbedding + ParaboloidRefiner)",
+        "model_architecture": "Panjika (LunarFPNBackbone + FourierEphemerisEmbedding + ParaboloidRefiner)",
         "total_test_pairs": len(df_results),
         "successful_registrations": len(succ_df),
         "success_rate_pct": float(len(succ_df) / len(df_results) * 100.0),
@@ -435,12 +439,12 @@ def evaluate_selenloftr_benchmark(
         }
 
     summary["sensor_breakdown"] = sensor_summaries
-    json_path = Path(output_dir) / "xfactor_selenloftr_summary.json"
+    json_path = Path(output_dir) / "xfactor_panjika_summary.json"
     with open(json_path, "w") as f:
         json.dump(summary, f, indent=2)
 
     print("\n" + "=" * 90)
-    print("SELENLOFTR BENCHMARK SUMMARY (DIRECT INGESTION OF PREPROCESSED DATA)")
+    print("PANJIKA BENCHMARK SUMMARY (DIRECT INGESTION OF PREPROCESSED DATA)")
     print("=" * 90)
     print(f"Total Test Pairs: {summary['total_test_pairs']} | Successfully Registered: {summary['successful_registrations']} ({summary['success_rate_pct']:.1f}%)")
     print(f"Mean Inliers: {summary['mean_inliers']:.1f} | Median Inliers: {summary['median_inliers']:.1f}")
@@ -459,4 +463,4 @@ def evaluate_selenloftr_benchmark(
 
 
 if __name__ == '__main__':
-    evaluate_selenloftr_benchmark()
+    evaluate_panjika_benchmark()

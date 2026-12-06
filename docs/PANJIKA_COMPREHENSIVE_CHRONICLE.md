@@ -1,6 +1,6 @@
-# MoonX: The Complete Technical Chronicle & Algorithmic Compendium
+# Panjika: The Complete Technical Chronicle & Algorithmic Compendium
 **Chandrayaan-2 Multi-Modal Planetary Image Co-Registration & Geodetic Alignment System**  
-*Project Repository: `Selenographia/MoonX`*  
+*Project Repository: `Selenographia/Panjika`*  
 *Target Requirement: Sub-Pixel Geodetic Convergence $\le 0.0950\text{ meters}$ (ISRO Problem Statement 26166)*  
 *Principal Investigator & Lead Author: Praneet Singh*  
 *Document Version: 2.0 (Mission-Grade Release)*  
@@ -21,7 +21,7 @@
    - [4.1 PDS4 Binary Array Parsing & Zero-Overhead Streaming](#41-pds4-binary-array-parsing--zero-overhead-streaming)
    - [4.2 Photometric Lommel-Seeliger Equalization](#42-photometric-lommel-seeliger-equalization)
    - [4.3 Log-Gabor Illumination-Invariant Phase Congruency](#43-log-gabor-illumination-invariant-phase-congruency)
-   - [4.4 Deep Feature Matching: SelenLoFTR Architecture](#44-deep-feature-matching-selenloftr-architecture)
+   - [4.4 Deep Feature Matching: Panjika Architecture](#44-deep-feature-matching-panjika-architecture)
    - [4.5 Sub-Pixel Bicubic Window Sampling & Continuous Phase Correlation](#45-sub-pixel-bicubic-window-sampling--continuous-phase-correlation)
    - [4.6 Non-Rigid Thin-Plate Spline (TPS) Relief Deformation](#46-non-rigid-thin-plate-spline-tps-relief-deformation)
    - [4.7 Strict 10-Split 70/30 Monte Carlo Held-Out Validation](#47-strict-10-split-7030-monte-carlo-held-out-validation)
@@ -78,7 +78,7 @@ Lunar surface registration differs fundamentally from terrestrial Earth observat
 * **What We Found**:
   - `AlignMoon` contained severe architectural flaws: it relied on simulated or hardcoded return values, trained on test data without cross-validation splits, and was unable to ingest raw Chandrayaan-2 PDS4 directories.
   - Features were evaluated on the exact correspondences used to fit the transformation, artificially reporting $0.05\text{ px}$ without testing generalization on held-out lunar terrain.
-* **Action Taken**: Abandoned flawed legacy patterns and initiated `MoonX`, a mathematically rigorous planetary photogrammetry and deep-learning registration framework.
+* **Action Taken**: Abandoned flawed legacy patterns and initiated `Panjika`, a mathematically rigorous planetary photogrammetry and deep-learning registration framework.
 
 ---
 
@@ -91,7 +91,7 @@ Lunar surface registration differs fundamentally from terrestrial Earth observat
 * **The Engineering Fix**:
   - Engineered the PDS4 XML array parser (`_parse_pds4_xml` in `universal_loader.py`) to parse `<Array_2D_Image>`, `<Array_3D_Spectrum>`, `<Axis_Array>`, `data_type`, and byte `offset`.
   - Implemented zero-overhead memory-mapping (`open_raw_memmap`) using `np.memmap`.
-  - MoonX now streams native uncompressed $76,619 \times 12,000$ raw 8-bit `.img` arrays (OHRC) and 16-bit `.qub` hyperspectral cubes (IIRS) directly from disk.
+  - Panjika now streams native uncompressed $76,619 \times 12,000$ raw 8-bit `.img` arrays (OHRC) and 16-bit `.qub` hyperspectral cubes (IIRS) directly from disk.
 
 ---
 
@@ -196,7 +196,7 @@ Lunar surface registration differs fundamentally from terrestrial Earth observat
 ```
 
 ### 4.1 PDS4 Binary Array Parsing & Zero-Overhead Streaming
-Standard image libraries (`PIL`, `OpenCV`) fail on multi-gigabyte raw science arrays. MoonX directly parses the PDS4 XML structure:
+Standard image libraries (`PIL`, `OpenCV`) fail on multi-gigabyte raw science arrays. Panjika directly parses the PDS4 XML structure:
 ```xml
 <File_Area_Observational>
   <Array_2D_Image>
@@ -248,8 +248,8 @@ This extracts pure structural energy at crater rims that remains constant regard
 
 ---
 
-### 4.4 Deep Feature Matching: SelenLoFTR Architecture
-For detector-free correspondence extraction, `SelenLoFTR` uses a 3-channel input representation:
+### 4.4 Deep Feature Matching: Panjika Architecture
+For detector-free correspondence extraction, `Panjika` uses a 3-channel input representation:
 1. Channel 0: Lommel-Seeliger Normalized Reflectance.
 2. Channel 1: Log-Gabor Phase Congruency Edge Energy.
 3. Channel 2: Topographic Sobel Gradient Magnitude.
@@ -280,7 +280,7 @@ To break the integer-pixel barrier on native science data without interpolation 
 ### 4.6 Non-Rigid Thin-Plate Spline (TPS) Relief Deformation
 Because orbital pushbroom lines-of-sight intersect 3D crater topography at varying angles, a global 6-DOF affine matrix leaves $1.5 - 2.5\text{ m}$ of unmodeled topographic parallax.
 
-MoonX models this using regularized Thin-Plate Spline (TPS) radial basis functions:
+Panjika models this using regularized Thin-Plate Spline (TPS) radial basis functions:
 
 $$f(x, y) = a_0 + a_1 x + a_2 y + \sum_{i=1}^K w_i \, U\left(\|(x, y) - (x_i, y_i)\|\right)$$
 
@@ -347,7 +347,7 @@ To guarantee that sub-pixel accuracy is genuine and not an artifact of overfitti
 
 All three datasets were tested using the unified production CLI:
 ```powershell
-python -m MoonX.tools.register_any_pair --input "<path_to_lunar_product_pair>"
+python -m tools.register_any_pair --input "<path_to_lunar_product_pair>"
 ```
 
 ### Consolidated Performance Table
@@ -372,10 +372,10 @@ python -m MoonX.tools.register_any_pair --input "<path_to_lunar_product_pair>"
 
 ## 7. Archival Products & Directory Architecture
 
-To prevent repository clutter, all visual products and telemetry JSON reports are saved in dedicated subfolders under `MoonX/results/`:
+To prevent repository clutter, all visual products and telemetry JSON reports are saved in dedicated subfolders under `results/`:
 
 ```
-MoonX/results/
+results/
 ├── ohrc_ohrc_20220914_20220914/
 │   ├── subpixel_registration_report.json    <- Full numerical held-out telemetry
 │   ├── registered_source_onto_master.png    <- Ortho-rectified co-aligned raster
@@ -399,11 +399,11 @@ MoonX/results/
 
 ### Is the Model Trained or Does it Need Training?
 * **Current Status**:
-  - `SelenLoFTR` uses a deep dual-softmax transformer architecture with weights loaded from `MoonX/weights/selen_loftr_best.pt`.
+  - `Panjika` uses a deep dual-softmax transformer architecture with weights loaded from `weights/panjika_best.pt`.
   - In addition, the pipeline integrates non-learning mathematical photogrammetry (PDS4 binary streaming, bicubic fractional windowing, Hann-windowed continuous phase correlation, Log-Gabor Phase Congruency, and Thin-Plate Spline deformation).
   - This hybrid architecture is why `OHRC Pair` achieves **$0.0759\text{ meters}$** accuracy without requiring per-scene retraining.
 * **When and How to Fine-Tune Further**:
   - For cross-modal pairs (OHRC to IIRS or TMC-2), self-supervised contrastive learning can be trained by generating synthetic lighting and scale transformations on existing lunar DEMs (SLDEM2015).
   - The model can be fine-tuned using a multi-scale photometric loss:
     $$\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{coarse\_focal}} + \lambda_1 \mathcal{L}_{\text{subpixel\_paraboloid}} + \lambda_2 \mathcal{L}_{\text{ephemeris\_consistency}}$$
-  - Training scripts are prepared under `MoonX/models/train_selen_loftr.py` to enable end-to-end backpropagation across Chandrayaan-2 orbital tracks.
+  - Training scripts are prepared under `Panjika/models/train_panjika.py` to enable end-to-end backpropagation across Chandrayaan-2 orbital tracks.

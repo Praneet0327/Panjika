@@ -1,5 +1,5 @@
 """
-Supervised Fine-Tuning Engine for SelenLoFTR on Real Chandrayaan-2 Lunar Data.
+Supervised Fine-Tuning Engine for Panjika on Real Chandrayaan-2 Lunar Data.
 Supervises Coarse Dual-Softmax Match Probability with Analytical Ground-Truth Correspondence Grid
 and Minimizes Continuous Sub-Pixel Paraboloid L1 Loss to achieve <= 0.095m precision.
 """
@@ -15,8 +15,12 @@ from torch.utils.data import Dataset, DataLoader
 from pathlib import Path
 from typing import Tuple, Dict, Any, List
 
-from .selen_loftr import SelenLoFTR
-from ..core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
+try:
+    from .panjika import Panjika
+    from core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
+except ImportError:
+    from .panjika import Panjika
+    from ..core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
 
 
 class LunarFineTuningDataset(Dataset):
@@ -127,17 +131,17 @@ def compute_ground_truth_coarse_matches(M_gt: torch.Tensor, crop_size: int = 256
     return pts_A_px, pts_B_gt, valid_mask, idx_B
 
 
-def train_selen_loftr(
+def train_panjika(
     images: List[np.ndarray],
     epochs: int = 5,
     batch_size: int = 4,
     lr: float = 2e-4,
-    checkpoint_out: str = "MoonX/weights/selen_loftr_best.pt",
+    checkpoint_out: str = "weights/panjika_best.pt",
 ) -> Dict[str, Any]:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"=== Initializing Supervised SelenLoFTR Training on {device} ===")
+    print(f"=== Initializing Supervised Panjika Training on {device} ===")
 
-    model = SelenLoFTR(d_model=128, n_heads=4, num_layers=2).to(device)
+    model = Panjika(d_model=128, n_heads=4, num_layers=2).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-5)
 

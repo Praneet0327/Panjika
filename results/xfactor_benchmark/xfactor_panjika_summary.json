@@ -1,5 +1,5 @@
 {
-  "model_architecture": "SelenLoFTR (LunarFPNBackbone + FourierEphemerisEmbedding + ParaboloidRefiner)",
+  "model_architecture": "Panjika (LunarFPNBackbone + FourierEphemerisEmbedding + ParaboloidRefiner)",
   "total_test_pairs": 159,
   "successful_registrations": 116,
   "success_rate_pct": 72.95597484276729,

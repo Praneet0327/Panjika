@@ -1,5 +1,5 @@
 """
-MoonX Mission-Grade Sub-Pixel Co-Registration Engine for X-Factor Lunar Pairs.
+Panjika Mission-Grade Sub-Pixel Co-Registration Engine for X-Factor Lunar Pairs.
 Strictly executed on NVIDIA CUDA GPU.
 Processes all 159 test pairs at native full 512x512 resolution (STRICTLY NO CROPPING).
 Synthesizes:
@@ -32,9 +32,13 @@ import cv2
 import torch
 from skimage.metrics import structural_similarity as ssim_fn
 
-from MoonX.data.xfactor_dataset import XFactorDataset
-from MoonX.core.illumination import apply_clahe, PhaseCongruencyExtractor
-from MoonX.core.anms import adaptive_non_maximal_suppression
+_panjika_root = Path(__file__).resolve().parent.parent
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
+
+from data.xfactor_dataset import XFactorDataset
+from core.illumination import apply_clahe, PhaseCongruencyExtractor
+from core.anms import adaptive_non_maximal_suppression
 
 
 def compute_mutual_information(img1: np.ndarray, img2: np.ndarray, bins: int = 64) -> float:
@@ -380,7 +384,7 @@ def run_full_benchmark(output_dir: str = r"C:\Users\prane\Desktop\Selenographia\
     os.makedirs(output_dir, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("\n" + "=" * 85)
-    print("MOONX MISSION-GRADE BENCHMARK: HELD-OUT TEST EVALUATION ON FULL 512x512 NATIVE PAIRS")
+    print("PANJIKA MISSION-GRADE BENCHMARK: HELD-OUT TEST EVALUATION ON FULL 512x512 NATIVE PAIRS")
     print(f"Device: {device} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'})")
     print(f"Results Directory: {output_dir}")
     print("=" * 85 + "\n")

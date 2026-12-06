@@ -1,5 +1,5 @@
 """
-SIH 2026 Full Benchmark Evaluation Engine for MoonX.
+SIH 2026 Full Benchmark Evaluation Engine for Panjika.
 Runs registration on all 6 Chandrayaan-2 flight pairs in 'data_for_sih_2026':
   - 4 OHRC South Polar pairs (5m resampled)
   - 2 IIRS pairs (hyperspectral / multi-spectral float32)
@@ -21,14 +21,14 @@ from PIL import Image
 import cv2
 import torch
 
-_repo_root = Path(__file__).resolve().parent.parent.parent
-if str(_repo_root) not in sys.path:
-    sys.path.insert(0, str(_repo_root))
+_panjika_root = Path(__file__).resolve().parent.parent
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
 
-from MoonX.pipeline.register_engine import MoonXRegistrationEngine
-from MoonX.core.pds_parser import PDSMetadataParser
-from MoonX.core.pushbroom_geometry import PushbroomGeometryModel
-from MoonX.core.multi_modal_adapter import check_radiometric_degeneracy
+from pipeline.register_engine import PanjikaRegistrationEngine
+from core.pds_parser import PDSMetadataParser
+from core.pushbroom_geometry import PushbroomGeometryModel
+from core.multi_modal_adapter import check_radiometric_degeneracy
 
 
 def create_anaglyph(img_src_warped: np.ndarray, img_ref: np.ndarray) -> np.ndarray:
@@ -50,18 +50,18 @@ def create_anaglyph(img_src_warped: np.ndarray, img_ref: np.ndarray) -> np.ndarr
 
 def run_sih_evaluation(
     data_dir: str = "data_for_sih_2026",
-    output_dir: str = "MoonX/results/sih_2026_evaluation",
+    output_dir: str = "results/sih_2026_evaluation",
 ) -> Dict[str, Any]:
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
     print("================================================================================")
-    print("CHANDRAYAAN-2 MOONX BENCHMARK EVALUATION ENGINE: DATA_FOR_SIH_2026")
+    print("CHANDRAYAAN-2 PANJIKA BENCHMARK EVALUATION ENGINE: DATA_FOR_SIH_2026")
     print(f"Data Source: {data_dir}")
     print(f"Results Dir: {output_dir}")
     print("================================================================================\n")
 
-    engine = MoonXRegistrationEngine()
+    engine = PanjikaRegistrationEngine()
     parser = PDSMetadataParser
 
     all_pairs = []

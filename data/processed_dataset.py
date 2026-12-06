@@ -1,5 +1,5 @@
 """
-Processed Lunar Dataset Engine for MoonX.
+Processed Lunar Dataset Engine for Panjika.
 Ingests the multi-mission curated spots from 'processed/' (93 spots across scales):
   - 57 spots with validated ground-truth sub-pixel control points (97 scale instances).
   - 36 spots with unannotated / degenerate pairs (pitch-black PSRs, saturated white,
@@ -19,8 +19,12 @@ import cv2
 import torch
 from torch.utils.data import Dataset, DataLoader
 
-from MoonX.core.multi_modal_adapter import check_radiometric_degeneracy
-from MoonX.core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
+try:
+    from core.multi_modal_adapter import check_radiometric_degeneracy
+    from core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
+except ImportError:
+    from ..core.multi_modal_adapter import check_radiometric_degeneracy
+    from ..core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
 
 
 # Status classifications

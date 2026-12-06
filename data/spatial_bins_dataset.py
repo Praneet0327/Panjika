@@ -17,7 +17,7 @@ from torch.utils.data import Dataset
 import cv2
 
 try:
-    from MoonX.core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
+    from core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
 except ImportError:
     from ..core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor
 

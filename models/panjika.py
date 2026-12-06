@@ -1,5 +1,5 @@
 """
-SelenLoFTR: Lunar Geometry, Solar Ephemeris, and Sub-Pixel Continuous Paraboloid Refiner.
+Panjika: Lunar Geometry, Solar Ephemeris, and Sub-Pixel Continuous Paraboloid Refiner.
 Specifically engineered for Lunar Surface Image Co-Registration under ISRO Problem Statement 26166.
 Designed to achieve sub-pixel correlator precision <= 0.38 px (<= 0.095m on Chandrayaan-2 OHRC).
 """
@@ -181,9 +181,9 @@ class SubPixelParaboloidRefiner(nn.Module):
         return pts_A_fine, torch.stack(refined_B, dim=0) if refined_B else pts_B_fine
 
 
-class SelenLoFTR(nn.Module):
+class Panjika(nn.Module):
     """
-    SelenLoFTR: Lunar Geo-LoFTR with Continuous Sub-Pixel Paraboloid Refinement.
+    Panjika: Multi-Scale Physics-Informed Architecture with Continuous Sub-Pixel Paraboloid Refinement.
     """
 
     def __init__(self, d_model: int = 128, n_heads: int = 4, num_layers: int = 2):

@@ -6,7 +6,10 @@ Evaluates RMSE, inlier ratio, sub-pixel accuracy, and spatial uniformity.
 import math
 import numpy as np
 from typing import Dict, Any, List, Optional
-from ..core.anms import compute_spatial_uniformity
+try:
+    from core.anms import compute_spatial_uniformity
+except ImportError:
+    from ..core.anms import compute_spatial_uniformity
 
 
 class RegistrationEvaluator:

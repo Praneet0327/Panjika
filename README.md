@@ -1,4 +1,4 @@
-# MoonX: Planetary-Scale Multi-Modal Lunar Image Co-Registration Engine with Sub-Pixel Neural Paraboloid Optimization
+# Panjika: Planetary-Scale Multi-Modal Lunar Image Co-Registration Engine with Sub-Pixel Neural Paraboloid Optimization
 
 [![ISRO Problem Statement 26166](https://img.shields.io/badge/ISRO-Problem%2026166-blue.svg)](https://www.isro.gov.in/)
 [![Sub-Pixel Precision](https://img.shields.io/badge/Precision-%E2%89%A4%200.0759m%20%7C%200.480px-brightgreen.svg)]()
@@ -21,7 +21,7 @@
 
 In planetary science, establishing automated, sub-pixel co-registration across multi-agency lunar missions (**ISRO Chandrayaan-2**, **ISRO Chandrayaan-1**, **JAXA Kaguya / SELENE**, and **NASA Lunar Reconnaissance Orbiter**) is critical for landing site characterization, water ice prospecting at the lunar south pole, digital elevation model (DEM) generation, and multi-temporal geomorphological change detection.
 
-**MoonX** is a complete, mission-grade, autonomous planetary co-registration framework. Engineered from the ground up to solve ISRO Problem Statement 26166, MoonX achieves held-out sub-pixel geodetic accuracy (**$\mathbf{0.480\,\text{px}}$ / $\mathbf{4.68\,\text{m}}$** across multi-sensor orbital archives, reaching **$\mathbf{0.0759\,\text{m}}$** on native uncompressed PDS4 high-resolution rasters) on full native $512 \times 512$ arrays without cropping or downsampling.
+**Panjika** (*literally meaning "registration / almanac" in Hindi*) is a complete, mission-grade, autonomous planetary co-registration framework. Engineered from the ground up to solve ISRO Problem Statement 26166, Panjika achieves held-out sub-pixel geodetic accuracy (**$\mathbf{0.480\,\text{px}}$ / $\mathbf{4.68\,\text{m}}$** across multi-sensor orbital archives, reaching **$\mathbf{0.0759\,\text{m}}$** on native uncompressed PDS4 high-resolution rasters) on full native $512 \times 512$ arrays without cropping or downsampling.
 
 ---
 
@@ -55,21 +55,21 @@ Co-registering high-resolution lunar orbital data poses harsh physical challenge
 
 ---
 
-## 3. The Research Evolution: How Continuous Improvement Led to SelenLoFTR
+## 3. The Research Evolution: How Continuous Improvement Led to Panjika
 
-MoonX's architecture was not born overnight. It is the result of continuous empirical diagnosis, root-cause failure analysis, and iterative architectural breakthroughs:
+Panjika's architecture was not born overnight. It is the result of continuous empirical diagnosis, root-cause failure analysis, and iterative architectural breakthroughs:
 
 ```mermaid
 flowchart TD
     A["Phase 1: Classical Baselines<br>(SIFT, ORB, Phase Correlation)"] -->|Zero-scattering shadow inversion causes 100% descriptor collapse| B["Phase 2: Standard Deep Matchers<br>(LoFTR, SuperPoint, SuperGlue)"]
-    B -->|Unconstrained attention hallucinates across repetitive crater rims; multi-spectral domain shifts| C["Phase 3: SelenLoFTR Architectural Innovations"]
+    B -->|Unconstrained attention hallucinates across repetitive crater rims; multi-spectral domain shifts| C["Phase 3: Panjika Architectural Innovations"]
     C --> C1["1. Lommel-Seeliger + Log-Gabor Phase Congruency"]
     C --> C2["2. 4D Continuous Fourier Ephemeris Embedding"]
     C --> C3["3. Linear Transformer Dual-Softmax Cross-Attention"]
     C --> C4["4. Continuous 2D Paraboloid Sub-Pixel Peak Refiner"]
     C --> C5["5. Physical Ephemeris Search Bounding (R <= 75 px)"]
     C --> C6["6. Two-Tier Disjoint-Terrain Rejection Engine"]
-    C1 & C2 & C3 & C4 & C5 & C6 --> D["MoonX: Verified Sub-Pixel Multi-Modal Engine<br>(0.48 px / 4.68 m Overall Median RMSE)"]
+    C1 & C2 & C3 & C4 & C5 & C6 --> D["Panjika: Verified Sub-Pixel Multi-Modal Engine<br>(0.48 px / 4.68 m Overall Median RMSE)"]
 ```
 
 ### Phase 1: Classical Baselines & Why They Failed
@@ -82,7 +82,7 @@ flowchart TD
   2. Unconstrained $4096 \times 4096$ coarse attention matrices caused matches to snap to distant craters 300 pixels away, producing held-out RMSEs exceeding $22\,\text{pixels}$.
   3. Re-processing already preprocessed arrays produced floating-point `NaN`s that poisoned the attention softmax.
 
-### Phase 3: The SelenLoFTR Innovations That Solved the Problem
+### Phase 3: The Panjika Innovations That Solved the Problem
 By systematically addressing each failure mode, six breakthrough mechanisms were introduced:
 
 1. **Photometric Standardization (Lommel-Seeliger Scattering Law)**:
@@ -106,7 +106,7 @@ By systematically addressing each failure mode, six breakthrough mechanisms were
    Mutual Nearest Neighbor (MNN) consensus guarantees unambiguous coarse tie-points.
 
 5. **Continuous 2D Paraboloid Sub-Pixel Peak Refinement**:
-   Standard matchers round to integer pixel grids, bounding accuracy to $\ge 0.5\,\text{px}$. MoonX fits an analytical 2D second-order paraboloid surface over fine $5 \times 5$ correlation patches:
+   Standard matchers round to integer pixel grids, bounding accuracy to $\ge 0.5\,\text{px}$. Panjika fits an analytical 2D second-order paraboloid surface over fine $5 \times 5$ correlation patches:
    $$S(x, y) = a x^2 + b y^2 + c x y + d x + e y + f$$
    The continuous analytical extremum is solved via closed-form linear least-squares:
    $$\begin{bmatrix} \Delta x^* \\ \Delta y^* \end{bmatrix} = -\begin{bmatrix} 2a & c \\ c & 2b \end{bmatrix}^{-1} \begin{bmatrix} d \\ e \end{bmatrix}$$
@@ -116,21 +116,21 @@ By systematically addressing each failure mode, six breakthrough mechanisms were
    By bounding candidate correspondences to orbital physical ephemeris tolerances ($R \le 75\,\text{px}$), the model prevents hallucinating matches across repetitive crater rims 300px away.
 
 7. **Two-Tier Disjoint-Terrain Rejection Engine**:
-   If two images of completely different places on the Moon are provided (e.g. North Pole vs South Pole), MoonX does **not** hallucinate a false alignment. It detects disjoint terrain at two levels:
+   If two images of completely different places on the Moon are provided (e.g. North Pole vs South Pole), Panjika does **not** hallucinate a false alignment. It detects disjoint terrain at two levels:
    - *Tier 1 (Geodetic Overlap)*: If metadata is available and great-circle centroid distance exceeds threshold with zero polygon intersection, it immediately flags `DISJOINT_TERRAIN_NO_OVERLAP`.
    - *Tier 2 (Consensus Gating)*: If un-georeferenced images are provided, RANSAC consensus gating detects that inlier count $< 4$ or inlier ratio $< 5.0\%$, halting the warp and alerting the user that the scenes are disjoint.
 
 ---
 
-## 4. SelenLoFTR: Formal Neural Architecture & Tensor Flow
+## 4. Panjika: Formal Neural Architecture & Tensor Flow
 
-Developed as an independent doctoral-level research contribution to planetary photogrammetry, **SelenLoFTR** introduces a physics-embedded, multi-scale convolutional-transformer architecture engineered specifically for the extreme optical physics and morphological symmetries of the lunar regolith.
+Developed as an independent doctoral-level research contribution to planetary photogrammetry, **Panjika** introduces a physics-embedded, multi-scale convolutional-transformer architecture engineered specifically for the extreme optical physics and morphological symmetries of the lunar regolith.
 
 ### A. Architectural Schematic & Information Flow
 
 ```
 ========================================================================================================================
-                                             SELENLOFTR NEURAL SYSTEM ARCHITECTURE
+                                             PANJIKA NEURAL SYSTEM ARCHITECTURE
 ========================================================================================================================
 
    [INPUT RASTERS]                                                                     [SOLAR EPHEMERIS VECTORS]
@@ -306,7 +306,7 @@ The convolutional FPN backbone (`LunarFPNBackbone`) extracts multi-scale scale-i
 
 ## 5. Dual-Nature Ingestion Pipeline: Architectural Flexibility
 
-A defining engineering triumph of MoonX is its **Dual-Nature Ingestion Architecture**, which allows the system to seamlessly switch between operational planetary flight archives and curated machine learning benchmarks:
+A defining engineering triumph of Panjika is its **Dual-Nature Ingestion Architecture**, which allows the system to seamlessly switch between operational planetary flight archives and curated machine learning benchmarks:
 
 ```mermaid
 graph LR
@@ -325,24 +325,24 @@ graph LR
 
     A5 --> C["Unified Native Tensor Formatting (B, 3, 512, 512)"]
     B4 --> C
-    C --> D["SelenLoFTR Neural Core Forward Pass"]
+    C --> D["Panjika Neural Core Forward Pass"]
     D --> E["Sub-Pixel Registration Products & Telemetry"]
 ```
 
 ### Why This Dual Nature is Scientifically & Practically Vital:
 1. **Operational Mission Readiness (ISRO ISSDC / NASA PDS)**:
-   - Space agencies store uncompressed telemetry in multi-gigabyte files ($76,000 \times 12,000$ pixels). MoonX ingests raw `.xml` labels and streams pixels via memory-mapped pointers (`np.memmap`) with **zero RAM overhead**, automatically handling Ascending vs Descending orbit heading inversions (`cv2.flip(arr, -1)`).
+   - Space agencies store uncompressed telemetry in multi-gigabyte files ($76,000 \times 12,000$ pixels). Panjika ingests raw `.xml` labels and streams pixels via memory-mapped pointers (`np.memmap`) with **zero RAM overhead**, automatically handling Ascending vs Descending orbit heading inversions (`cv2.flip(arr, -1)`).
 2. **High-Throughput ML Benchmark Bypass (X-Factor / Kaggle / Academic Corpus)**:
-   - When evaluating on pre-calibrated datasets (such as the 1,122 pair X-Factor corpus), MoonX detects pre-normalized arrays (`source_ls.npy`, `reference_ls.npy`) and **bypasses the raw I/O and filtering pipeline**.
+   - When evaluating on pre-calibrated datasets (such as the 1,122 pair X-Factor corpus), Panjika detects pre-normalized arrays (`source_ls.npy`, `reference_ls.npy`) and **bypasses the raw I/O and filtering pipeline**.
    - This bypass prevents the catastrophic double-filtering floating-point `NaN` explosion that plagued earlier baselines, executing pure in-VRAM inference in **$< 1.3\,\text{seconds / pair}$**.
 3. **Model Flexibility**:
-   - The same trained weights (`selen_loftr_best.pt`) operate with identical mathematical precision on raw PDS4 flight streams and normalized scientific arrays alike, proving universal generalization across the planetary data lifecycle.
+   - The same trained weights (`panjika_best.pt`) operate with identical mathematical precision on raw PDS4 flight streams and normalized scientific arrays alike, proving universal generalization across the planetary data lifecycle.
 
 ---
 
-## 6. Why MoonX is Unique (What No One Else Has)
+## 6. Why Panjika is Unique (What No One Else Has)
 
-| Architectural Capability | Standard SIFT / ORB | Terrestrial LoFTR / SuperGlue | MoonX SelenLoFTR |
+| Architectural Capability | Standard SIFT / ORB | Terrestrial LoFTR / SuperGlue | Panjika Panjika |
 | :--- | :---: | :---: | :---: |
 | **Dual-Nature Ingestion Interface** | ❌ None | ❌ None | ✅ **Raw PDS4 Streaming + Fast-Track Array Bypass** |
 | **Lunar Regolith Photometric Law** | ❌ None | ❌ None | ✅ **Lommel-Seeliger scattering normalization** |
@@ -413,7 +413,7 @@ Tested on native uncompressed PDS4 science archives ($76,000 \times 12,000$ line
 ## 8. Mathematical Foundations
 
 ### A. Lommel-Seeliger Photometric Scattering
-Lunar regolith possesses a strongly backscattering photometric function. MoonX standardizes all radiance measurements by removing low-frequency solar incidence gradients:
+Lunar regolith possesses a strongly backscattering photometric function. Panjika standardizes all radiance measurements by removing low-frequency solar incidence gradients:
 $$I_{\text{norm}}(x, y) = I(x, y) \cdot \frac{\cos(i) + \cos(e)}{\cos(i)}$$
 
 ### B. 2D Log-Gabor Phase Congruency
@@ -421,7 +421,7 @@ Phase congruency isolates structural edge and ridge features where Fourier compo
 $$PC(x, y) = \frac{\sum_o \sum_s W_o(x, y) \lfloor A_{so}(x, y) \Delta\Phi_{so}(x, y) - T_o \rfloor}{\sum_o \sum_s A_{so}(x, y) + \epsilon}$$
 
 ### C. Continuous 2D Paraboloid Sub-Pixel Optimization
-Given discrete fine correlation patch $C \in \mathbb{R}^{5 \times 5}$ centered at $(\hat{x}, \hat{y})$, MoonX fits a continuous bivariate quadratic surface:
+Given discrete fine correlation patch $C \in \mathbb{R}^{5 \times 5}$ centered at $(\hat{x}, \hat{y})$, Panjika fits a continuous bivariate quadratic surface:
 $$f(u, v) = a u^2 + b v^2 + c u v + d u + e v + f$$
 Solving the linear normal equations $\mathbf{X} \boldsymbol{\beta} = \mathbf{y}$ yields the parameter vector $\boldsymbol{\beta} = [a, b, c, d, e, f]^T$. Setting gradient $\nabla f = \mathbf{0}$:
 $$\begin{bmatrix} 2a & c \\ c & 2b \end{bmatrix} \begin{bmatrix} u^* \\ v^* \end{bmatrix} = -\begin{bmatrix} d \\ e \end{bmatrix} \implies \begin{bmatrix} u^* \\ v^* \end{bmatrix} = \frac{1}{4ab - c^2} \begin{bmatrix} c e - 2b d \\ c d - 2a e \end{bmatrix}$$
@@ -436,13 +436,15 @@ To mathematically prevent data leakage:
 
 ---
 
-## 9. Interactive Deep-Space Web Application (MoonX Studio)
+## 9. Interactive Deep-Space Web Application (Panjika Studio)
 
-MoonX includes an interactive visual application designed with a deep-space obsidian aesthetic:
+Panjika includes an interactive visual application designed with a deep-space obsidian aesthetic:
 
 ```bash
-# Launch MoonX Studio
-streamlit run MoonX/app/moonx_studio.py
+# Launch Panjika Studio
+streamlit run app/panjika_studio.py
+# or
+python panjika_studio.py
 ```
 
 ### Key Interactive Features:
@@ -472,29 +474,29 @@ streamlit run MoonX/app/moonx_studio.py
 ### Environment Setup
 ```bash
 # Clone the repository
-git clone https://github.com/Praneet0327/MoonX.git
-cd MoonX
+git clone https://github.com/Praneet0327/MoonX.git Panjika
+cd Panjika
 
 # Create and activate conda environment
-conda create -n moonx python=3.10 -y
-conda activate moonx
+conda create -n panjika python=3.10 -y
+conda activate panjika
 
 # Install production dependencies
 pip install -r requirements.txt
 
-# Install MoonX in editable mode
+# Install Panjika in editable mode
 pip install -e .
 ```
 
 ### Quickstart: Register ANY Pair via Universal CLI
-MoonX automatically handles both raw PDS4 archives (with `.xml` and `.img`/`.qub`) and curated `.npy`/`.png` pairs:
+Panjika automatically handles both raw PDS4 archives (with `.xml` and `.img`/`.qub`) and curated `.npy`/`.png` pairs:
 
 ```bash
 # Register a curated pair folder
-python -m MoonX.tools.register_any_pair --input "data/pair_01080"
+python register.py --input "data/pair_01080"
 
 # Register a raw PDS4 archive pair
-python -m MoonX.tools.register_any_pair --input "data/ohrc_bundle" --output "results/my_ohrc_run"
+python register.py --input "data/ohrc_bundle" --output "results/my_ohrc_run"
 ```
 
 ### Self-Contained Unit & Synthetic Test Suite
@@ -505,12 +507,21 @@ python -m unittest discover -s tests
 
 ---
 
+### Optional Datasets (Hosted Separately)
+Large multi-mission satellite rasters (`.npy`, `.tif`, `.img`) are **not tracked in Git** to keep the repository fast and lightweight. See [data/README.md](data/README.md) for instructions on attaching the **Panjika Annotated Dataset** or **X-Factor Curated Pairs** (e.g., via Kaggle). Panjika Studio works immediately without any dataset download via **Custom Upload Mode**.
+
+### Detailed Technical Documentation
+- [docs/PANJIKA_ARCHITECTURE.md](docs/PANJIKA_ARCHITECTURE.md) — Layer-by-layer neural architecture, Fourier ephemeris conditioning, and tensor flow
+- [docs/PANJIKA_COMPREHENSIVE_CHRONICLE.md](docs/PANJIKA_COMPREHENSIVE_CHRONICLE.md) — Historical forensics, PDS4 pushbroom geometry, and domain findings
+- [results/xfactor_benchmark/BENCHMARK_REPORT.md](results/xfactor_benchmark/BENCHMARK_REPORT.md) — Full 159-pair held-out multi-sensor benchmark
+- [results/sih_2026_evaluation/README.md](results/sih_2026_evaluation/README.md) — ISRO SIH 2026 evaluation report
+
 ## 11. Project Structure
 
 ```
-MoonX/
+Panjika/
 ├── app/
-│   ├── moonx_studio.py           # Deep-Space interactive Streamlit web dashboard
+│   ├── panjika_studio.py           # Deep-Space interactive Streamlit web dashboard
 │   ├── visualizer.py             # Anaglyph, checkerboard & correspondence rendering
 ├── core/
 │   ├── universal_loader.py       # PDS4 XML parser & memory-mapped binary streaming
@@ -520,27 +531,34 @@ MoonX/
 │   ├── scale_pyramid.py          # Ground-resolution scale matching
 │   └── anms.py                   # Adaptive Non-Maximal Suppression
 ├── models/
-│   ├── selen_loftr.py            # Complete SelenLoFTR neural architecture
-│   ├── selen_loftr_xfactor.py    # Production multi-mission evaluation module
+│   ├── panjika.py            # Complete Panjika neural architecture
+│   ├── panjika_xfactor.py    # Production multi-mission evaluation module
 │   ├── transformation.py         # Robust Affine RANSAC & Thin-Plate Spline (TPS)
 │   ├── ephemeris_embedding.py    # 4D Solar ephemeris continuous Fourier embedding
 │   ├── dual_softmax.py           # Dual-softmax linear cross-attention layer
-│   └── train_selen_loftr.py      # Deep fine-tuning engine
+│   └── train_panjika.py      # Deep fine-tuning engine
 ├── pipeline/
 │   ├── cross_sensor_subpixel.py  # Unified 3-Mode Sub-Pixel Co-Registration Engine
 │   ├── register_engine.py        # Coarse-to-fine orientation & attention matcher
 │   └── evaluation.py             # Metrics: RMSE, CE90, SSIM, MI, Shannon Entropy
 ├── tools/
 │   ├── register_any_pair.py      # Universal mission-grade registration CLI
-│   ├── run_selenloftr_on_preprocessed.py # Held-out benchmark evaluation runner
+│   ├── run_panjika_on_preprocessed.py # Held-out benchmark evaluation runner
 │   ├── compare_raw_vs_preprocessed.py    # Verification of Lommel-Seeliger impact
 │   ├── benchmark_subpixel.py     # Sub-pixel accuracy benchmark runner
 │   └── preprocess_dataset.py     # Batch PDS4 dataset preprocessor
+├── data/
+│   ├── annotated_dataset.py           # Curated ground-truth & overlap index loader
+│   ├── panjika_annotated_index.json # Lightweight metadata/hash index
+│   └── README.md                      # Dataset schema & Kaggle setup guide
+├── docs/
+│   ├── PANJIKA_ARCHITECTURE.md        # Deep architecture specification
+│   └── PANJIKA_COMPREHENSIVE_CHRONICLE.md # Domain engineering chronicle
 ├── tests/
 │   ├── test_core.py              # Unit tests for photogrammetry core
 │   └── test_synthetic_pair.py    # End-to-end synthetic warp validation
 ├── weights/
-│   └── selen_loftr_best.pt       # Pre-trained SelenLoFTR neural checkpoint (5.58 MB)
+│   └── panjika_best.pt       # Pre-trained Panjika neural checkpoint (5.58 MB)
 ├── results/                      # Archival output directories per pair
 ├── requirements.txt              # Production dependency specifications
 ├── pyproject.toml                # Standard PEP 517 build definition
@@ -558,11 +576,11 @@ Independent Research under ISRO Problem Statement 26166.
 
 Distributed under the **MIT License**. See [LICENSE](LICENSE) for more information.
 
-If you use MoonX in your research or mission operations, please cite:
+If you use Panjika in your research or mission operations, please cite:
 
 ```bibtex
-@software{singh2026moonx,
-  title = {MoonX: Planetary-Scale Multi-Modal Lunar Image Co-Registration Engine with Sub-Pixel Neural Paraboloid Optimization},
+@software{singh2026panjika,
+  title = {Panjika: Planetary-Scale Multi-Modal Lunar Image Co-Registration Engine with Sub-Pixel Neural Paraboloid Optimization},
   author = {Singh, Praneet},
   year = {2026},
   publisher = {GitHub},

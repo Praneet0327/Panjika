@@ -20,18 +20,18 @@ if hasattr(sys.stdout, "reconfigure"):
 
 _current = Path(__file__).resolve().parent
 _repo_root = _current.parent.parent
-_moonx_root = _current.parent
+_panjika_root = _current.parent
 
 if str(_repo_root) not in sys.path:
     sys.path.insert(0, str(_repo_root))
-if str(_moonx_root) not in sys.path:
-    sys.path.insert(0, str(_moonx_root))
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
 
-from MoonX.pipeline.register_engine import MoonXRegistrationEngine
-from MoonX.core.multi_modal_adapter import IIRSAdapter, SensorModalityNormalizer
-from MoonX.core.scale_pyramid import ScalePyramidResampler
-from MoonX.core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
-from MoonX.models.transformation import RobustAffineEstimator, evaluate_held_out_registration, warp_image_affine
+from pipeline.register_engine import PanjikaRegistrationEngine
+from core.multi_modal_adapter import IIRSAdapter, SensorModalityNormalizer
+from core.scale_pyramid import ScalePyramidResampler
+from core.illumination import LommelSeeligerNormalizer, PhaseCongruencyExtractor, apply_clahe
+from models.transformation import RobustAffineEstimator, evaluate_held_out_registration, warp_image_affine
 
 
 def parse_pds_xml(xml_path: Path) -> dict:
@@ -89,15 +89,15 @@ def extract_raw_iirs_vnir(qub_path: Path, start_line: int, end_line: int, num_ba
 
 
 def run_registration_on_test_pair(target_dir: Optional[str] = None):
-    pair_dir = Path(target_dir) if target_dir else (_moonx_root / "data" / "test_pair")
+    pair_dir = Path(target_dir) if target_dir else (_panjika_root / "data" / "test_pair")
     iir_dir = pair_dir / "ch2_iir_nri_20211221T0324126144_d_img_hw1"
     ohr_dir = pair_dir / "ch2_ohr_ncp_20210405T1606536730_d_img_d18"
     
-    out_dir = _moonx_root / "results_test_pair_iirs_ohrc"
+    out_dir = _panjika_root / "results_test_pair_iirs_ohrc"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print("=====================================================================")
-    print("[MoonX] Multi-Modal Cross-Sensor Co-Registration: IIRS <-> OHRC")
+    print("[Panjika] Multi-Modal Cross-Sensor Co-Registration: IIRS <-> OHRC")
     print(f"Target Pair: {pair_dir}")
     print("=====================================================================\n")
 
@@ -229,9 +229,9 @@ def run_registration_on_test_pair(target_dir: Optional[str] = None):
     cv2.imwrite(str(out_dir / "iir_phase_congruency.png"), (iir_pc * 255).astype(np.uint8))
     cv2.imwrite(str(out_dir / "ohr_phase_congruency.png"), (ohr_pc * 255).astype(np.uint8))
 
-    # 4. Multi-Modal Co-Registration via MoonX Engine
-    print("--- 4. Running Multi-Modal Registration with SelenLoFTR ---")
-    engine = MoonXRegistrationEngine()
+    # 4. Multi-Modal Co-Registration via Panjika Engine
+    print("--- 4. Running Multi-Modal Registration with Panjika ---")
+    engine = PanjikaRegistrationEngine()
     engine.affine_estimator.ransac_threshold_px = 5.0
 
     sv_iir = [

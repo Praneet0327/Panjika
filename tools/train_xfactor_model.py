@@ -1,7 +1,7 @@
 """
-100% GPU-Accelerated Fine-Tuning Engine for SelenLoFTR-X on X-Factor Benchmark.
+100% GPU-Accelerated Fine-Tuning Engine for Panjika-X on X-Factor Benchmark.
 NVIDIA CUDA Native execution with PyTorch FP16 Automatic Mixed Precision (AMP).
-Synthesizes the mathematical and photogrammetric principles of AlignMoon, MoonX, and MBL-Mars:
+Synthesizes the mathematical and photogrammetric principles of AlignMoon, Panjika, and MBL-Mars:
   - Operates strictly on full 512x512 resolution (zero cropping).
   - 100% in-VRAM GPU spatial transformations (F.affine_grid & F.grid_sample).
   - Exact LoFTR Dual-Softmax Cross-Entropy loss on positive match correspondences.
@@ -24,8 +24,12 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from MoonX.data.xfactor_dataset import XFactorDataset, collate_variable_resolution
-from MoonX.models.selen_loftr_xfactor import SelenLoFTR_X
+_panjika_root = Path(__file__).resolve().parent.parent
+if str(_panjika_root) not in sys.path:
+    sys.path.insert(0, str(_panjika_root))
+
+from data.xfactor_dataset import XFactorDataset, collate_variable_resolution
+from models.panjika_xfactor import PanjikaX
 
 
 def generate_gpu_perturbation(
@@ -140,7 +144,7 @@ def train_xfactor_model(
     epochs: int = 5,
     batch_size: int = 2,
     lr: float = 1e-4,
-    checkpoint_dir: str = r"C:\Users\prane\Desktop\Selenographia\MoonX\weights",
+    checkpoint_dir: str = r"C:\Users\prane\Desktop\Selenographia\Panjika\weights",
 ):
     os.makedirs(checkpoint_dir, exist_ok=True)
     xfactor_weights_dir = r"C:\Users\prane\Desktop\Selenographia\X-Factor\weights"
@@ -153,25 +157,25 @@ def train_xfactor_model(
     gpu_name = torch.cuda.get_device_name(0)
     total_mem = torch.cuda.get_device_properties(0).total_memory / (1024**3)
     print("=" * 80, flush=True)
-    print(f"[MoonX GPU Accelerated Engine] Active GPU: {gpu_name} ({total_mem:.2f} GB VRAM)", flush=True)
-    print(f"[MoonX GPU Accelerated Engine] Pure in-VRAM GPU Spatial Transformations", flush=True)
-    print(f"[MoonX GPU Accelerated Engine] Mixed Precision FP16 Enabled (PyTorch AMP)", flush=True)
-    print(f"[MoonX GPU Accelerated Engine] Resolution: FULL 512x512 (Zero Cropping)", flush=True)
+    print(f"[Panjika GPU Accelerated Engine] Active GPU: {gpu_name} ({total_mem:.2f} GB VRAM)", flush=True)
+    print(f"[Panjika GPU Accelerated Engine] Pure in-VRAM GPU Spatial Transformations", flush=True)
+    print(f"[Panjika GPU Accelerated Engine] Mixed Precision FP16 Enabled (PyTorch AMP)", flush=True)
+    print(f"[Panjika GPU Accelerated Engine] Resolution: FULL 512x512 (Zero Cropping)", flush=True)
     print("=" * 80, flush=True)
 
     # Initialize model
-    model = SelenLoFTR_X(d_model=128, n_heads=4, num_layers=2).to(device)
+    model = PanjikaX(d_model=128, n_heads=4, num_layers=2).to(device)
 
     # Transfer pre-trained weights if available
-    pretrained_path = os.path.join(checkpoint_dir, "selen_loftr_best.pt")
+    pretrained_path = os.path.join(checkpoint_dir, "panjika_best.pt")
     if os.path.exists(pretrained_path):
         try:
             ckpt = torch.load(pretrained_path, map_location=device, weights_only=False)
             state_dict = ckpt["model_state_dict"] if "model_state_dict" in ckpt else ckpt
             model.load_state_dict(state_dict, strict=False)
-            print(f"[MoonX] Pre-trained weights loaded from {pretrained_path}", flush=True)
+            print(f"[Panjika] Pre-trained weights loaded from {pretrained_path}", flush=True)
         except Exception as e:
-            print(f"[MoonX] Note: Initializing clean weights ({e})", flush=True)
+            print(f"[Panjika] Note: Initializing clean weights ({e})", flush=True)
 
     # Datasets and Loaders
     train_dataset = XFactorDataset(split="train")
@@ -185,8 +189,8 @@ def train_xfactor_model(
     scaler = torch.amp.GradScaler("cuda")
 
     best_val_loss = float("inf")
-    best_checkpoint_path = os.path.join(checkpoint_dir, "selen_loftr_xfactor_best.pt")
-    xfactor_best_path = os.path.join(xfactor_weights_dir, "selen_loftr_xfactor_best.pt")
+    best_checkpoint_path = os.path.join(checkpoint_dir, "panjika_xfactor_best.pt")
+    xfactor_best_path = os.path.join(xfactor_weights_dir, "panjika_xfactor_best.pt")
 
     print(f"Dataset Size: {len(train_dataset)} Train Pairs | {len(val_dataset)} Validation Pairs", flush=True)
     print(f"Total Epochs: {epochs} | Batch Size: {batch_size} | Gradient Updates per Epoch: {len(train_loader)}", flush=True)
@@ -265,7 +269,7 @@ def train_xfactor_model(
                 "model_state_dict": model.state_dict(),
                 "val_loss": val_loss,
                 "train_loss": train_loss,
-                "architecture": "SelenLoFTR_X",
+                "architecture": "PanjikaX",
                 "resolution": 512,
             }
             torch.save(ckpt_data, best_checkpoint_path)
@@ -274,7 +278,7 @@ def train_xfactor_model(
             print(f"--> [MIRRORED TO X-FACTOR] Saved to: {xfactor_best_path}", flush=True)
         print("-" * 80 + "\n", flush=True)
 
-    print("\n[MoonX GPU] Fine-Tuning Complete! Best Validation Loss:", best_val_loss, flush=True)
+    print("\n[Panjika GPU] Fine-Tuning Complete! Best Validation Loss:", best_val_loss, flush=True)
     return best_checkpoint_path
 
 

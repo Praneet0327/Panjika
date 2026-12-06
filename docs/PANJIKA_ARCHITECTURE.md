@@ -1,9 +1,9 @@
-# SelenLoFTR: Architectural Blueprint & Mathematical Foundations
+# Panjika: Architectural Blueprint & Mathematical Foundations
 ## A Planetary-Scale Neural Attention Architecture for Multi-Modal, Sun-Angle, and Scale-Invariant Lunar Image Registration
 
 **Author**: **Praneet Singh**  
 **Research Focus**: Planetary Photogrammetry & Deep Learning  
-**Project**: **MoonX** (Engineered for ISRO Problem Statement 26166)  
+**Project**: **Panjika** (Engineered for ISRO Problem Statement 26166)  
 **Target Publication / Dissertation Chapter**: Planetary Remote Sensing & Autonomous Computer Vision
 
 ---
@@ -22,13 +22,13 @@ where $\mathbf{p}_k^A = \pi_A(\mathbf{X}_k)$ and $\mathbf{p}_k^B = \pi_B(\mathbf
 
 ## 2. End-to-End System Architecture
 
-SelenLoFTR breaks the classical trade-off between dense matching capacity and computational tractability by unifying **Orbital Domain Physics**, **Multi-Scale Convolutional Feature Extraction**, **Linear Transformer Attention**, and **Continuous 2D Paraboloid Sub-Pixel Optimization**.
+Panjika breaks the classical trade-off between dense matching capacity and computational tractability by unifying **Orbital Domain Physics**, **Multi-Scale Convolutional Feature Extraction**, **Linear Transformer Attention**, and **Continuous 2D Paraboloid Sub-Pixel Optimization**.
 
 ### 2.1 Complete Architectural Schematic & Tensor Flow
 
 ```
 ========================================================================================================================
-                                             SELENLOFTR NEURAL SYSTEM ARCHITECTURE
+                                             PANJIKA NEURAL SYSTEM ARCHITECTURE
 ========================================================================================================================
 
    [INPUT RASTERS]                                                                     [SOLAR EPHEMERIS VECTORS]
@@ -187,7 +187,7 @@ Below is the complete layer-by-layer architectural specification of every convol
 | | `layer3.5` | Non-Linear Activation | — | — | — | 128 | 128 | **$\mathbf{F}_{\text{coarse}} \in \mathbb{R}^{B \times 128 \times 64 \times 64}$** | `GELU()` | $59 \times 59$ |
 
 #### Key Photogrammetric Design Rationales:
-1. **No Max-Pooling Layers**: Classical pooling layers introduce spatial quantization errors ($2 \times 2$ pooling discards sub-pixel phase congruency). SelenLoFTR uses **strided convolutions with stride 2 and padding 1**, allowing the network to learn smooth spatial downsampling operators that preserve fractional coordinate gradients.
+1. **No Max-Pooling Layers**: Classical pooling layers introduce spatial quantization errors ($2 \times 2$ pooling discards sub-pixel phase congruency). Panjika uses **strided convolutions with stride 2 and padding 1**, allowing the network to learn smooth spatial downsampling operators that preserve fractional coordinate gradients.
 2. **GELU (Gaussian Error Linear Unit) Activations**: Unlike standard ReLU which clips all negative activations to zero (destroying subtle negative gradient transitions inside deep shadowed craters), GELU permits smooth, stochastic non-zero gradient propagation for negative reflectance deviations:
    $$\text{GELU}(x) = x \cdot \Phi(x) = x \cdot P(X \le x) \approx 0.5 x \cdot \left(1 + \tanh\left(\sqrt{\frac{2}{\pi}} \left(x + 0.044715 x^3\right)\right)\right)$$
 3. **Dual Multi-Scale Feature Exports**:
@@ -203,7 +203,7 @@ Because the Moon has no atmosphere, sunlight does not diffuse; all illumination 
 $$I(x, y) = I_0 \cdot \varpi_0 \cdot \frac{\cos(i)}{\cos(i) + \cos(e)} \cdot f(\alpha)$$
 where $I_0$ is the solar irradiance, $\varpi_0$ is the single-scattering albedo, and $f(\alpha)$ is the phase function dependent on phase angle $\alpha$.
 
-To cancel the low-frequency incidence gradient across orbital swaths, MoonX applies the inverse Lommel-Seeliger normalizer:
+To cancel the low-frequency incidence gradient across orbital swaths, Panjika applies the inverse Lommel-Seeliger normalizer:
 $$I_{\text{norm}}(x, y) = I(x, y) \cdot \frac{\cos(i) + \cos(e)}{\cos(i)}$$
 This equalization removes vast photometric shading gradients across long orbital tracks, transforming raw sensor digital numbers (DN) into normalized intrinsic regolith reflectance.
 
@@ -213,7 +213,7 @@ This equalization removes vast photometric shading gradients across long orbital
 
 Standard vision transformers are completely unaware of lighting geometry. On the Moon, where crater shadow orientation is a direct function of the sun azimuth $\theta_{\text{az}}$ and elevation $\theta_{\text{el}}$, feeding unconditioned features produces catastrophic ambiguities across radially symmetric craters.
 
-SelenLoFTR introduces a continuous 4D solar vector:
+Panjika introduces a continuous 4D solar vector:
 $$\mathbf{u} = \begin{bmatrix} \sin(\theta_{\text{az}}) \\ \cos(\theta_{\text{az}}) \\ \sin(\theta_{\text{el}}) \\ \cos(\theta_{\text{inc}}) \end{bmatrix} \in [-1, 1]^4$$
 where $\theta_{\text{inc}} = 90^\circ - \theta_{\text{el}}$.
 
@@ -233,7 +233,7 @@ This informs every attention query and key of the physical direction from which 
 Given coarse features $\tilde{\mathbf{F}}_A, \tilde{\mathbf{F}}_B \in \mathbb{R}^{N_c \times d_{\text{model}}}$, where $N_c = \frac{H}{8} \times \frac{W}{8} = 64 \times 64 = 4096$:
 
 #### A. Kernelized Linear Attention:
-Standard full self-attention requires $\mathcal{O}(N_c^2)$ memory and compute, which becomes intractable for high-resolution orbital tiles. SelenLoFTR employs kernelized linear attention:
+Standard full self-attention requires $\mathcal{O}(N_c^2)$ memory and compute, which becomes intractable for high-resolution orbital tiles. Panjika employs kernelized linear attention:
 $$\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \frac{\phi(\mathbf{Q}) \left(\phi(\mathbf{K})^T \mathbf{V}\right)}{\phi(\mathbf{Q}) \left(\phi(\mathbf{K})^T \mathbf{1}\right)}$$
 with the positive feature map:
 $$\phi(x) = \text{ELU}(x) + 1$$
@@ -260,7 +260,7 @@ $$\mathbf{p}_A^{\text{fine}} = \frac{1}{2} (\hat{x}_A, \hat{y}_A), \quad \mathbf
 A $5 \times 5$ fine feature patch $\Omega = \{(u, v) \mid u, v \in \{-2, -1, 0, 1, 2\}\}$ is extracted from $\mathbf{F}_{\text{fine}}^B$ centered at $\mathbf{p}_B^{\text{fine}}$, and the correlation vector with the central feature $\mathbf{f}_A = \mathbf{F}_{\text{fine}}^A(\mathbf{p}_A^{\text{fine}})$ is computed:
 $$\mathbf{C}(u, v) = \langle \mathbf{f}_A, \mathbf{F}_{\text{fine}}^B(\mathbf{p}_B^{\text{fine}} + [u, v]^T) \rangle, \quad \forall (u, v) \in \Omega$$
 
-To eliminate grid quantization errors and achieve genuine sub-pixel accuracy, SelenLoFTR fits a continuous 2D second-order bivariate paraboloid surface over the 25 correlation values:
+To eliminate grid quantization errors and achieve genuine sub-pixel accuracy, Panjika fits a continuous 2D second-order bivariate paraboloid surface over the 25 correlation values:
 $$f(u, v) = a u^2 + b v^2 + c u v + d u + e v + f$$
 
 Expressing this as a linear least-squares system $\mathbf{X} \boldsymbol{\beta} = \mathbf{y}$:
@@ -292,7 +292,7 @@ This closed-form continuous quadratic peak solution breaks discrete pixel limits
 
 ## 4. The Dual-Nature Ingestion Architecture
 
-A critical innovation of the MoonX engineering pipeline is its **Dual-Nature Ingestion Framework**:
+A critical innovation of the Panjika engineering pipeline is its **Dual-Nature Ingestion Framework**:
 
 ```mermaid
 graph TD
@@ -314,7 +314,7 @@ graph TD
 
     A7 --> C["Unified Native Tensor Formatting (B, 3, 512, 512)"]
     B5 --> C
-    C --> D["SelenLoFTR Neural Core Forward Pass"]
+    C --> D["Panjika Neural Core Forward Pass"]
     D --> E["Continuous Sub-Pixel Paraboloid Refinement"]
     E --> F["Two-Tier Disjoint-Terrain Rejection Engine"]
 ```
@@ -338,7 +338,7 @@ graph TD
 
 ### 4.3 Why This Dual Nature is Scientifically Significant
 - **Operational Reality**: Planetary spacecraft deliver heterogeneous data products. High-level science users work with calibrated orthorectified GeoTIFFs or `.npy` arrays, whereas cartographic ground stations must ingest raw PDS4 pushbroom telemetry.
-- **Flexibility Without Degradation**: MoonX provides a unified mathematical core (`SelenLoFTR`) that operates identically regardless of whether the raster entered via raw PDS4 decompression or fast-track preprocessed arrays.
+- **Flexibility Without Degradation**: Panjika provides a unified mathematical core (`Panjika`) that operates identically regardless of whether the raster entered via raw PDS4 decompression or fast-track preprocessed arrays.
 
 ---
 
@@ -365,7 +365,7 @@ graph TD
 ## 6. Disjoint Terrain Rejection Proof
 
 ### Theorem (Integrity Guarantee on Non-Overlapping Terrain)
-*Let $\mathcal{I}_A$ and $\mathcal{I}_B$ be two lunar observations covering disjoint surface footprints $\mathcal{D}_A \cap \mathcal{D}_B = \emptyset$. Under SelenLoFTR's two-tier gating, the probability of false registration convergence satisfies:*
+*Let $\mathcal{I}_A$ and $\mathcal{I}_B$ be two lunar observations covering disjoint surface footprints $\mathcal{D}_A \cap \mathcal{D}_B = \emptyset$. Under Panjika's two-tier gating, the probability of false registration convergence satisfies:*
 $$P(\text{False Convergence} \mid \mathcal{D}_A \cap \mathcal{D}_B = \emptyset) < 10^{-6}$$
 
 ### Proof Sketch:
@@ -377,7 +377,7 @@ $$P(\text{False Convergence} \mid \mathcal{D}_A \cap \mathcal{D}_B = \emptyset) 
 
 ## 7. Empirical Benchmark Verification on X-Factor Curated Lunar Pairs
 
-SelenLoFTR was evaluated across the held-out test split of the 1,122 curated multi-mission lunar pairs on an NVIDIA RTX 4070 Laptop GPU. The test dataset is strictly group-stratified to prevent spatial or multi-scale data leakage.
+Panjika was evaluated across the held-out test split of the 1,122 curated multi-mission lunar pairs on an NVIDIA RTX 4070 Laptop GPU. The test dataset is strictly group-stratified to prevent spatial or multi-scale data leakage.
 
 ### 7.1 Global Benchmark Performance Summary
 
@@ -424,7 +424,7 @@ SelenLoFTR was evaluated across the held-out test split of the 1,122 curated mul
 If referencing this architectural specification in PhD dissertations, academic papers, or technical reports:
 
 ```bibtex
-@phdthesis{singh2026selenloftr,
+@phdthesis{singh2026panjika,
   title = {Autonomous Planetary Image Co-Registration via Ephemeris-Conditioned Linear Transformers and Continuous Paraboloid Optimization},
   author = {Singh, Praneet},
   year = {2026},
